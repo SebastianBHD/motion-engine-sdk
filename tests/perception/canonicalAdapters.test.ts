@@ -135,11 +135,10 @@ describe("RuntimeBodyAdapter", () => {
     expect(c.rejectedReason).toBe("noBody");
   });
 
-  it("does not read MotionFrame hold/fade: a vanished body is invalid even while the puppet holds it", () => {
+  it("has no hold/fade: a body that vanishes in this step is invalid immediately", () => {
     const p = new MotionPipeline();
     p.step(rawFrame(0));
-    const { observation, frame } = p.step(rawFrame(33, { body: null }));
-    expect(frame.body.leftElbow.confidence).toBeGreaterThan(0); // puppet hold
+    const { observation } = p.step(rawFrame(33, { body: null }));
     expect(canonicalBodyFromObservation(observation).joints.some((j) => j.valid)).toBe(false);
   });
 

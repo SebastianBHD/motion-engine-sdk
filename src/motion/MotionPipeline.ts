@@ -1,49 +1,28 @@
 import type { RawTrackingFrame } from "@/tracking/types/RawTrackingFrame";
 import { MotionNormalizer, type NormalizerOptions } from "./normalization/MotionNormalizer";
-import {
-  MotionSmoother,
-  smoothingParamsFromAmount,
-  type ContinuityParams,
-  type SmoothingParams,
-} from "./smoothing/MotionSmoother";
-import type { MotionFrame, MotionObservation } from "./types";
+import type { MotionObservation } from "./types";
 
-/** Both outputs of one step: the raw-normalized observation and the puppet frame. */
-export type MotionPipelineStep = { observation: MotionObservation; frame: MotionFrame };
+/** One step's output: the normalized, unsmoothed observation. */
+export type MotionPipelineStep = { observation: MotionObservation };
 
 /**
- * RawTrackingFrame → MotionNormalizer → MotionObservation → MotionSmoother → MotionFrame.
+ * RawTrackingFrame → MotionNormalizer → MotionObservation.
  *
- * `step` exposes BOTH the unsmoothed observation (future ML branch) and the
- * smoothed puppet frame. Both stages are replaceable; this class only wires them.
+ * The observation is what the Body Actions runtime and the public output stage consume. There is no smoothing here:
+ * consumer-facing filtering lives in the output stage, downstream of every model input.
  */
 export class MotionPipeline {
   readonly normalizer: MotionNormalizer;
-  readonly smoother: MotionSmoother;
 
-  constructor(
-    options: {
-      normalizer?: Partial<NormalizerOptions>;
-      smoothing?: SmoothingParams;
-      continuity?: Partial<ContinuityParams>;
-    } = {},
-  ) {
+  constructor(options: { normalizer?: Partial<NormalizerOptions> } = {}) {
     this.normalizer = new MotionNormalizer(options.normalizer);
-    this.smoother = new MotionSmoother(options.smoothing ?? smoothingParamsFromAmount(0.5), options.continuity);
   }
 
   step(raw: RawTrackingFrame): MotionPipelineStep {
-    const observation = this.normalizer.normalize(raw);
-    return { observation, frame: this.smoother.process(observation) };
-  }
-
-  /** Puppet frame only (convenience). */
-  process(raw: RawTrackingFrame): MotionFrame {
-    return this.step(raw).frame;
+    return { observation: this.normalizer.normalize(raw) };
   }
 
   reset(): void {
     this.normalizer.reset();
-    this.smoother.reset();
   }
 }

@@ -1,10 +1,9 @@
 /**
- * Structural helpers over the motion domain: iterate hand joints in a fixed
- * order, read finger chains generically. Shared by smoothing, retargeting and
- * (later) ML preprocessing so nobody hand-rolls these traversals.
+ * Test helpers over the motion domain: iterate hand joints in a fixed order,
+ * read finger chains generically.
  */
-import type { FingerName, HandPose, Joint } from "./types";
-import { FINGER_NAMES } from "./types";
+import type { FingerName, HandPose, Joint } from "@/motion/types";
+import { FINGER_NAMES } from "@/motion/types";
 
 /** Four joints of a finger from base to tip, uniform for thumb and fingers. */
 export function fingerChain(hand: HandPose, finger: FingerName): [Joint, Joint, Joint, Joint] {

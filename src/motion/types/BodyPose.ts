@@ -54,6 +54,6 @@ export type BodyJointName = (typeof BODY_JOINT_NAMES)[number];
 /**
  * Full-body pose. Positions are canonical meters RELATIVE TO THE PELVIS
  * (pelvis ≈ origin), so the representation does not depend on where the
- * person stands in the image. Global translation lives in `MotionFrame.root`.
+ * person stands in the image. Global translation lives in `MotionObservation.root`.
  */
 export type BodyPose = Record<BodyJointName, Joint>;

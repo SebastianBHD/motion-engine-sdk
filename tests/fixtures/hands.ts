@@ -1,7 +1,7 @@
 /** Tracker-agnostic hand candidates / bodies placed in image space, for side-tracking tests. */
 import type { Vec2 } from "@/math/types";
 import { createNeutralHandPose } from "@/motion/neutral";
-import { handJointList } from "@/motion/topology";
+import { handJointList } from "./topology";
 import type { HandCandidate } from "@/tracking/handAssignment";
 import { assessHandQuality } from "@/tracking/handQuality";
 import { BODY_KEYPOINT_NAMES, HAND_KEYPOINT_NAMES } from "@/tracking/types/keypoints";

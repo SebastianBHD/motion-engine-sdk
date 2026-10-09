@@ -1,9 +1,8 @@
 /**
  * The tracking loop: video frame → MotionTracker → MotionPipeline → MotionStore.
  *
- * Runs once per NEW camera frame (requestVideoFrameCallback where available,
- * otherwise requestAnimationFrame + currentTime change detection), fully
- * decoupled from the 3D render loop. Depends only on the MotionTracker
+ * Runs once per NEW video frame (requestVideoFrameCallback where available,
+ * otherwise requestAnimationFrame + currentTime change detection). Depends only on the MotionTracker
  * interface — it does not know which provider is behind it.
  *
  * Owns step identity: every start() opens a new session (new sessionId,
@@ -33,7 +32,7 @@ export class TrackingRuntime {
   private running = false;
   private sessionId: string | null = null;
   private frameIndex = 0;
-  /** Last error thrown by the tracker, surfaced by the debug UI. */
+  /** Last error thrown by the tracker. */
   lastError: string | null = null;
   readonly diagnostics = new TrackingDiagnostics();
 
@@ -94,9 +93,9 @@ export class TrackingRuntime {
         const sessionId = this.sessionId!;
         const raw = await this.tracker.processFrame(video, { timestamp, frameIndex: this.frameIndex++, sessionId });
         if (this.running && sessionId === this.sessionId) {
-          const { observation, frame } = this.pipeline.step(raw);
+          const { observation } = this.pipeline.step(raw);
           this.diagnostics.record(observation);
-          this.store.publish(frame, raw, observation);
+          this.store.publish(raw, observation);
         }
         this.lastError = null;
       } catch (err) {

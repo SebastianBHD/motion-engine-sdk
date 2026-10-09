@@ -1,31 +1,27 @@
 /**
- * Holds the latest high-frequency data OUTSIDE React state, so tracking at
- * ~30 Hz and rendering at ~60 Hz never re-render the component tree.
- * Consumers read it in their own loops (render loop, overlay, debug polling).
+ * Holds the latest high-frequency tracking data outside any framework state and fans it out to listeners
+ * (the perception runtimes and the public output stage).
  *
  *  - `raw`         tracker contract output (image-space keypoints, hand metadata)
- *  - `observation` normalized, UNSMOOTHED (future ML branch)
- *  - `motion`      smoothed MotionFrame (puppet branch)
+ *  - `observation` normalized, UNSMOOTHED body/hands in canonical space
  */
-import type { MotionFrame, MotionObservation } from "@/motion/types";
+import type { MotionObservation } from "@/motion/types";
 import type { RawTrackingFrame } from "@/tracking/types/RawTrackingFrame";
 
-export type MotionListener = (motion: MotionFrame, raw: RawTrackingFrame, observation: MotionObservation) => void;
+export type MotionListener = (raw: RawTrackingFrame, observation: MotionObservation) => void;
 
 export class MotionStore {
-  motion: MotionFrame | null = null;
   observation: MotionObservation | null = null;
   raw: RawTrackingFrame | null = null;
   /** Incremented on every new frame. */
   version = 0;
   private listeners = new Set<MotionListener>();
 
-  publish(motion: MotionFrame, raw: RawTrackingFrame, observation: MotionObservation): void {
-    this.motion = motion;
+  publish(raw: RawTrackingFrame, observation: MotionObservation): void {
     this.raw = raw;
     this.observation = observation;
     this.version++;
-    for (const l of this.listeners) l(motion, raw, observation);
+    for (const l of this.listeners) l(raw, observation);
   }
 
   subscribe(listener: MotionListener): () => void {
@@ -34,7 +30,6 @@ export class MotionStore {
   }
 
   clear(): void {
-    this.motion = null;
     this.raw = null;
     this.observation = null;
     this.version++;

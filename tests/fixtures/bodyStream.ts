@@ -10,7 +10,7 @@
  */
 import type { Vec3 } from "@/math/types";
 import { MotionPipeline } from "@/motion/MotionPipeline";
-import type { MotionFrame, MotionObservation } from "@/motion/types";
+import type { MotionObservation } from "@/motion/types";
 import type { RawTrackingFrame } from "@/tracking/types/RawTrackingFrame";
 import { BODY_KEYPOINT_NAMES } from "@/tracking/types/keypoints";
 import { rawBody, rawFrame, rawHand } from "./raw";
@@ -53,7 +53,7 @@ export type BodyStreamOptions = {
   wave?: boolean;
 };
 
-export type StreamFrame = { raw: RawTrackingFrame; observation: MotionObservation; motion: MotionFrame };
+export type StreamFrame = { raw: RawTrackingFrame; observation: MotionObservation };
 
 const LEGS = new Set(["leftKnee", "rightKnee", "leftAnkle", "rightAnkle", "leftHeel", "rightHeel", "leftFootIndex", "rightFootIndex"]);
 
@@ -89,7 +89,7 @@ export function bodyStream(options: BodyStreamOptions = {}): StreamFrame[] {
     }
     const raw = rawFrame(t, { sessionId: o.sessionId, body, frameIndex: frameIndex++, hands: o.hands ? [rawHand("left"), rawHand("right")] : [] });
     const step = pipeline.step(raw);
-    out.push({ raw, observation: step.observation, motion: step.frame });
+    out.push({ raw, observation: step.observation });
     t += 1000 / 30 + (rand() - 0.5) * 2 * o.jitterMs + (rand() < o.longFrameRate ? 40 : 0);
   }
   return out;

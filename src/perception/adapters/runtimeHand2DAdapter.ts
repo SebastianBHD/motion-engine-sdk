@@ -12,7 +12,7 @@
  *    the shared CanonicalHand2D rule only.
  *  - Every reported hand is represented (≤ 2: the tracker keeps at most one per side). Slot order
  *    is assigned later by preprocessing from wrist image x, never from `side`.
- *  - Does NOT read MotionObservation / MotionFrame / the 3D CanonicalHand path.
+ *  - Does NOT read MotionObservation / the 3D CanonicalHand path.
  */
 import type { RawHand, RawTrackingFrame } from "@/tracking/types/RawTrackingFrame";
 import { canonicalHand2D, canonicalHand2DFrame, type CanonicalHand2D, type CanonicalHand2DFrame } from "../canonical/canonicalHand2D";

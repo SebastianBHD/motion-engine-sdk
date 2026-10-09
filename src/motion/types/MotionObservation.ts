@@ -4,8 +4,8 @@
  * Canonical axes and units (see motion/canonicalCoordinates.ts), pelvis-relative body,
  * hands anchored at the body wrist — but NOT smoothed and WITHOUT any
  * hold / fade / placeholder continuity. A part that was not observed in this
- * step is `null`. This is the stream a future ML branch must consume; the
- * puppet consumes MotionFrame (smoothed) instead.
+ * step is `null`. This is the stream the perception models and the public
+ * output stage consume.
  *
  * Semantics of confidences:
  *  - body joints: the tracker's per-landmark visibility (MEASURED);
@@ -24,7 +24,17 @@ import type {
 } from "@/tracking/types/RawTrackingFrame";
 import type { BodyPose } from "./BodyPose";
 import type { HandPose } from "./HandPose";
-import type { RootMotion } from "./MotionFrame";
+import type { Vec3 } from "@/math/types";
+
+/**
+ * Approximate global position of the pelvis, camera-relative, canonical axes,
+ * meters. Monocular estimate: x/y are reasonable, z (distance) is a coarse
+ * pinhole guess. Not metric depth.
+ */
+export type RootMotion = {
+  position: Vec3;
+  confidence: number;
+};
 
 /** Where the hand's 3D shape was placed in body space this step. */
 export type HandAnchor =

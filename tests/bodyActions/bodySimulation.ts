@@ -74,21 +74,21 @@ export async function simulate(stream: StreamFrame[], o: SimulationOptions = {})
   if (o.trackingMode) trackingMode.set(o.trackingMode);
   if (o.hz !== undefined) runtime.configure({}, o.hz);
   const store = new MotionStore();
-  store.subscribe((_m, raw, observation) => runtime.push(observation, raw));
+  store.subscribe((raw, observation) => runtime.push(observation, raw));
   let hands: HandGestureRuntime | null = null;
   const handInputs: Float32Array[] = [];
   if (o.withHands) {
     hands = new HandGestureRuntime(() => fakeHandBackend(handInputs), async () => structuredClone(HAND_METADATA), () => now);
     await hands.initialize();
     const h = hands;
-    store.subscribe((_m, raw) => h.push(raw));
+    store.subscribe((raw) => h.push(raw));
   }
   const records: BodyWindowRecord[] = [];
   runtime.addDiagnosticListener(e => { if (e.kind === "window") records.push(e.record); });
   const rawStates: (string | null)[] = [];
   const end = stream.at(-1)!.observation.timestamp + 300;
   type Ev = { at: number; order: number; run: () => void | Promise<void> };
-  const events: Ev[] = stream.map(f => ({ at: f.observation.timestamp + delay, order: 0, run: () => store.publish(f.motion, f.raw, f.observation) }));
+  const events: Ev[] = stream.map(f => ({ at: f.observation.timestamp + delay, order: 0, run: () => store.publish(f.raw, f.observation) }));
   for (let t = phase; t <= end; t += pollMs) events.push({ at: t, order: 1, run: async () => { runtime.tick(true); await settle(runtime); rawStates.push(runtime.getSnapshot().raw ? runtime.getSnapshot().rawWindow!.key : null); } });
   if (hands) { const h = hands; for (let t = 5; t <= end; t += 33) events.push({ at: t, order: 2, run: async () => { h.tick(true); for (let i = 0; i < 5; i++) await Promise.resolve(); } }); }
   for (const m of o.modeChanges ?? []) events.push({ at: m.at, order: 0.5, run: () => trackingMode.set(m.mode) });

@@ -5,7 +5,7 @@
 import type { MPHandResult, MPLandmark, MPPoseResult } from "@/tracking/mediapipe/MediaPipeAdapter";
 import { MP_POSE_INDEX } from "@/tracking/mediapipe/landmarkMapping";
 import { createNeutralHandPose } from "@/motion/neutral";
-import { handJointList } from "@/motion/topology";
+import { handJointList } from "./topology";
 
 /**
  * A person facing an UNMIRRORED camera. In image space their anatomical left

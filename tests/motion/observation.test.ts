@@ -1,37 +1,32 @@
 /**
- * MotionObservation contract: pre-smoothing, complete hand geometry + metadata,
- * step identity — and MotionFrame remains the (unchanged) puppet branch.
+ * MotionObservation contract: unsmoothed, complete hand geometry + metadata, step identity.
  */
 import { describe, expect, it } from "vitest";
 import { distance, sub } from "@/math/vec3";
 import { MotionPipeline } from "@/motion/MotionPipeline";
-import { handJointList } from "@/motion/topology";
+import { handJointList } from "../fixtures/topology";
 import { HAND_KEYPOINT_NAMES } from "@/tracking/types/keypoints";
 import { TrackingDiagnostics } from "@/runtime/TrackingDiagnostics";
 import { newSessionId } from "@/runtime/TrackingRuntime";
 import { rawBody, rawFrame, rawHand } from "../fixtures/raw";
 
 describe("MotionObservation", () => {
-  it("is emitted alongside MotionFrame and is NOT smoothed (the frame is)", () => {
+  it("is NOT smoothed: it follows the tracker exactly, frame by frame", () => {
     const p = new MotionPipeline();
     let last!: ReturnType<MotionPipeline["step"]>;
-    // Jittering left elbow: the observation must follow it exactly, the smoothed frame must not.
     for (let i = 0; i < 20; i++) {
       const jitter = i % 2 ? 0.03 : -0.03;
       last = p.step(rawFrame(i * 33, { body: rawBody({ leftElbow: { x: 0.22 + jitter, y: 0.22, z: 0 } }) }));
     }
     expect(last.observation.body!.leftElbow.position.x).toBeCloseTo(0.22 + 0.03);
-    expect(Math.abs(last.frame.body.leftElbow.position.x - 0.22)).toBeLessThan(0.02);
   });
 
-  it("has no hold/fade: a missing body/hand is null in the observation while the frame holds it", () => {
+  it("has no hold/fade: a body/hand missing in this step is null", () => {
     const p = new MotionPipeline();
     p.step(rawFrame(0, { hands: [rawHand("left")] }));
-    const { observation, frame } = p.step(rawFrame(33, { body: null, hands: [] }));
+    const { observation } = p.step(rawFrame(33, { body: null, hands: [] }));
     expect(observation.body).toBeNull();
     expect(observation.leftHand).toBeNull();
-    expect(frame.leftHand).not.toBeNull(); // puppet continuity (hold) unchanged
-    expect(frame.tracking.state).toBe("partial");
   });
 
   it("preserves all 21 hand landmarks with the tracker's exact 3D shape (translation only)", () => {
@@ -83,24 +78,6 @@ describe("MotionObservation", () => {
   it("session ids are unique", () => {
     const ids = new Set(Array.from({ length: 50 }, () => newSessionId(1234)));
     expect(ids.size).toBe(50);
-  });
-});
-
-describe("puppet branch after a hand side correction", () => {
-  it("drops the held copy on the old side immediately (no gesture shown on both arms)", () => {
-    const p = new MotionPipeline();
-    const asSide = (side: "left" | "right") => ({ ...rawHand(side), track: { trackId: 7, sideMethod: "body" as const, trackAgeFrames: 3, sideSwitched: false } });
-    for (let i = 0; i < 3; i++) p.step(rawFrame(i * 33, { hands: [asSide("right")] }));
-    const { frame } = p.step(rawFrame(99, { hands: [{ ...asSide("left"), track: { ...asSide("left").track, sideSwitched: true } }] }));
-    expect(frame.leftHand).not.toBeNull();
-    expect(frame.rightHand).toBeNull(); // previously held for hold+fade (~1.25 s)
-  });
-
-  it("a different physical hand disappearing is still held normally", () => {
-    const p = new MotionPipeline();
-    p.step(rawFrame(0, { hands: [rawHand("left"), rawHand("right")] })); // track ids 1 and 2
-    const { frame } = p.step(rawFrame(33, { hands: [rawHand("left")] }));
-    expect(frame.rightHand).not.toBeNull();
   });
 });
 

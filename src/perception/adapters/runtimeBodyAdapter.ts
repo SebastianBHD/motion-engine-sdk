@@ -1,7 +1,7 @@
 /**
  * RuntimeBodyAdapter: MotionObservation → CanonicalBodyFrame (BODY_SCHEMA_VERSION 1).
  *
- * Consumes ONLY the unsmoothed observation (never MotionFrame): no hold, no fade,
+ * Consumes ONLY the unsmoothed observation: no hold, no fade,
  * no placeholders. Source-specific policy lives here and nowhere else:
  *
  *  - joint valid  ⇔ finite ∧ visibility ≥ RUNTIME_BODY_MIN_VISIBILITY (same rule as

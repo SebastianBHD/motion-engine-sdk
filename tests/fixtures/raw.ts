@@ -1,7 +1,7 @@
 /** Tracker-agnostic RawTrackingFrame fixtures built from canonical positions. */
 import type { Vec3 } from "@/math/types";
 import { createNeutralBodyPose, createNeutralHandPose } from "@/motion/neutral";
-import { handJointList } from "@/motion/topology";
+import { handJointList } from "./topology";
 import { BODY_KEYPOINT_NAMES, HAND_KEYPOINT_NAMES } from "@/tracking/types/keypoints";
 import { assessHandQuality } from "@/tracking/handQuality";
 import type { RawBody, RawHand, RawKeypoint, RawTrackingFrame } from "@/tracking/types/RawTrackingFrame";

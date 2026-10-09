@@ -1,6 +1,6 @@
 /**
- * THE canonical coordinate system of the motion domain. Every MotionFrame (and
- * every RawTrackingFrame `world` value) uses it. No other module may
+ * THE canonical coordinate system of the motion domain. Every MotionObservation
+ * (and every RawTrackingFrame `world` value) uses it. No other module may
  * reinterpret axes.
  *
  *   Handedness : right-handed
