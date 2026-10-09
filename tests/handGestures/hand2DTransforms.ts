@@ -1,12 +1,12 @@
 /**
- * Deterministic CanonicalHand2D transforms for (future) training augmentation. They act on the
+ * Test helper (not SDK code): deterministic CanonicalHand2D transforms, used to build golden inputs. They act on the
  * image-space points; features are then RECOMPUTED by the normal preprocessing (never patched).
  * Nothing here is random: a caller decides whether and with which parameters to apply them.
  * Validity is re-evaluated by the shared rule for every transformed hand.
  */
 import type { Vec2 } from "@/math/types";
-import { canonicalHand2D, canonicalHand2DFrame, type CanonicalHand2DFrame } from "./canonicalHand2D";
-import { HAND_JOINT_INDEX } from "./canonicalHandSpec";
+import { canonicalHand2D, canonicalHand2DFrame, type CanonicalHand2DFrame } from "@/perception/canonical/canonicalHand2D";
+import { HAND_JOINT_INDEX } from "@/perception/canonical/canonicalHandSpec";
 
 const mapPoints = (frame: CanonicalHand2DFrame, f: (p: Vec2) => Vec2): CanonicalHand2DFrame =>
   canonicalHand2DFrame(frame.sampleId, frame.hands.map((h) => canonicalHand2D(h.joints.map(f))));

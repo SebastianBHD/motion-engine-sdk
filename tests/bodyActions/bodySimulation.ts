@@ -8,15 +8,11 @@ import { MotionStore } from "@/runtime/MotionStore";
 import { BodyActionRuntime } from "@/perception/bodyActions/runtime/BodyActionRuntime";
 import type { BodyActionBackend } from "@/perception/bodyActions/runtime/OnnxBodyActionBackend";
 import type { BodyWindowRecord } from "@/perception/bodyActions/diagnostics/diagnosticEvents";
-import { BodyDiagnosticRecorder } from "@/perception/bodyActions/diagnostics/BodyDiagnosticRecorder";
-import type { BodyDiagnosticRecording } from "@/perception/bodyActions/diagnostics/recording";
 import { HandGestureRuntime } from "@/perception/handGestures/runtime/HandGestureRuntime";
 import type { HandGestureBackend } from "@/perception/handGestures/runtime/OnnxHandGestureBackend";
 import type { StreamFrame } from "../fixtures/bodyStream";
 import type { TrackingMode } from "@/motion/trackingMode";
 import { TrackingModeStore } from "@/runtime/TrackingModeStore";
-import type { ConsoleStore } from "@/ui/console/ConsoleStore";
-import { attachRuntimeLogger } from "@/ui/console/runtimeLogger";
 
 export const BODY_METADATA = JSON.parse(readFileSync("public/models/body-actions-v1/body_action_lstm_v1.metadata.json", "utf8"));
 const HAND_METADATA = JSON.parse(readFileSync("public/models/hand-gestures/hand_gesture_mlp_v1.metadata.json", "utf8"));
@@ -46,15 +42,13 @@ const fakeHandBackend = (inputs: Float32Array[]): HandGestureBackend => ({
 
 export type SimulationOptions = {
   pollMs?: number; pollPhaseMs?: number; hz?: number; backend?: BodyActionBackend;
-  record?: string; withHands?: boolean; deliveryDelayMs?: number;
+  withHands?: boolean; deliveryDelayMs?: number;
   trackingMode?: TrackingMode;
   /** TrackingMode switches at virtual times (applied to the shared store between observations, like a UI click). */
   modeChanges?: { at: number; mode: TrackingMode }[];
-  /** Attach the Developer Console logger (passive) to this run. */
-  logTo?: ConsoleStore;
 };
 export type SimulationResult = {
-  runtime: BodyActionRuntime; records: BodyWindowRecord[]; recording: BodyDiagnosticRecording | null;
+  runtime: BodyActionRuntime; records: BodyWindowRecord[];
   rawStates: (string | null)[]; hands: HandGestureRuntime | null;
   /** Every Hand model input, in order. */
   handInputs: Float32Array[];
@@ -89,20 +83,16 @@ export async function simulate(stream: StreamFrame[], o: SimulationOptions = {})
     const h = hands;
     store.subscribe((_m, raw) => h.push(raw));
   }
-  if (o.logTo) attachRuntimeLogger({ console: o.logTo, body: runtime, hands: hands ?? new HandGestureRuntime(() => fakeHandBackend([]), async () => structuredClone(HAND_METADATA), () => now), motion: store, trackingMode });
   const records: BodyWindowRecord[] = [];
   runtime.addDiagnosticListener(e => { if (e.kind === "window") records.push(e.record); });
-  const recorder = o.record ? new BodyDiagnosticRecorder(runtime, () => now) : null;
   const rawStates: (string | null)[] = [];
   const end = stream.at(-1)!.observation.timestamp + 300;
   type Ev = { at: number; order: number; run: () => void | Promise<void> };
   const events: Ev[] = stream.map(f => ({ at: f.observation.timestamp + delay, order: 0, run: () => store.publish(f.motion, f.raw, f.observation) }));
   for (let t = phase; t <= end; t += pollMs) events.push({ at: t, order: 1, run: async () => { runtime.tick(true); await settle(runtime); rawStates.push(runtime.getSnapshot().raw ? runtime.getSnapshot().rawWindow!.key : null); } });
   if (hands) { const h = hands; for (let t = 5; t <= end; t += 33) events.push({ at: t, order: 2, run: async () => { h.tick(true); for (let i = 0; i < 5; i++) await Promise.resolve(); } }); }
-  if (recorder) events.push({ at: 0, order: -1, run: () => recorder.start(o.record!, "synthetic deterministic stream (tests)") });
   for (const m of o.modeChanges ?? []) events.push({ at: m.at, order: 0.5, run: () => trackingMode.set(m.mode) });
   events.sort((a, b) => a.at - b.at || a.order - b.order);
   for (const e of events) { now = e.at; await e.run(); }
-  const recording = recorder ? recorder.stop() : null;
-  return { runtime, records, recording, rawStates, hands, handInputs, bodyCalls };
+  return { runtime, records, rawStates, hands, handInputs, bodyCalls };
 }

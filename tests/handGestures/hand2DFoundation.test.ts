@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { canonicalHand2D, canonicalHand2DFrame, HAND_2D, hand2DPalmScale } from "@/perception/canonical/canonicalHand2D";
-import { mirrorCanonicalHand2DFrame, scaleCanonicalHand2DFrame } from "@/perception/canonical/canonicalHand2DTransforms";
+import { mirrorCanonicalHand2DFrame, scaleCanonicalHand2DFrame } from "./hand2DTransforms";
 import { CANONICAL_HAND_JOINTS, CANONICAL_HAND_JOINT_COUNT } from "@/perception/canonical/canonicalHandSpec";
 import {
   buildHandGestureStaticFeatures,

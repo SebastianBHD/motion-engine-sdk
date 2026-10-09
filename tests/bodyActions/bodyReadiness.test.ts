@@ -252,21 +252,13 @@ describe("mode transitions", () => {
   });
 });
 
-describe("recorder carries tracking mode and readiness", () => {
-  it("28/29. exports mode, readiness policy/transitions and per-window gate; recording stays passive", async () => {
+describe("window gate records carry tracking mode and readiness", () => {
+  it("28/29. every window gate outcome is recorded with its full gate, under mode changes and readiness transitions", async () => {
     const stream = phases({ opts: UPPER_ONLY, ms: 2000 }, { opts: FULL, ms: 3000 });
-    const changes = [{ at: 5800, mode: "upperBody" as const }];
-    const [plain, rec] = await Promise.all([simulate(stream, { modeChanges: changes }), simulate(stream, { modeChanges: changes, record: "idle_standing" })]);
-    const r = JSON.parse(JSON.stringify(rec.recording));
-    expect(r).toMatchObject({ version: 3, trackingMode: "fullBody", readinessPolicy: { enterMs: 400, exitMs: 300, requiresRoot: true }, trackingModeChanges: [{ mode: "upperBody", atMs: 5800 }] });
-    expect(JSON.stringify(r)).not.toMatch(/captureMode|capture_mode/);
-    expect(r.readinessPolicy.requiredJoints).toEqual([...CANONICAL_BODY_JOINTS]);
-    expect(r.readinessTransitions.map((x: { transition: { to: string } }) => x.transition.to)).toEqual(expect.arrayContaining(["acquiring", "ready", "disabled"]));
-    const statuses = new Set(r.windows.map((w: { status: string }) => w.status));
+    const { records } = await simulate(stream, { modeChanges: [{ at: 5800, mode: "upperBody" as const }] });
+    const statuses = new Set(records.map(w => w.status));
     for (const s of ["blocked_not_ready", "blocked_incomplete_window", "inferred", "blocked_tracking_mode"]) expect(statuses).toContain(s);
-    for (const w of r.windows) expect(Object.keys(w.gate).sort()).toEqual(["allowed", "blockedReason", "incompleteJoints", "missingJoints", "missingRegions", "readiness", "rootSteps", "rootValid", "trackingMode", "windowClean"]);
-    const strip = (xs: typeof plain.records) => xs.map(w => [w.id.key, w.status, w.tensorHash, w.logits, w.gate.allowed]);
-    expect(strip(rec.records)).toEqual(strip(plain.records));
-    expect(rec.bodyCalls).toEqual(plain.bodyCalls);
+    for (const w of records) expect(Object.keys(w.gate).sort()).toEqual(["allowed", "blockedReason", "incompleteJoints", "missingJoints", "missingRegions", "readiness", "rootSteps", "rootValid", "trackingMode", "windowClean"]);
+    expect(records.filter(w => w.gate.trackingMode === "upperBody").every(w => w.status === "blocked_tracking_mode")).toBe(true);
   });
 });

@@ -1,7 +1,7 @@
 /**
  * Body runtime regression: polling/cadence never change model input, RAW persists between valid inference
- * opportunities, Body is unaffected by the Hand runtime and by the diagnostic recorder, recordings reproduce
- * their tensors, motion diagnostics are deterministic.
+ * opportunities, and Body is unaffected by the Hand runtime.
+ * Motion diagnostics are deterministic.
  */
 import { describe, expect, it } from "vitest";
 import { BODY_ACTION_SPEC } from "@/perception/bodyActions/model/contract";
@@ -14,7 +14,6 @@ import { gridTimeMs } from "@/perception/temporal/grid";
 import type { CanonicalBodyFrame } from "@/perception/canonical/types";
 import { rawStaleAfterMs } from "@/perception/bodyActions/runtime/BodyActionRuntime";
 import type { BodyWindowRecord } from "@/perception/bodyActions/diagnostics/diagnosticEvents";
-import { expandBodyFrame, parseBodyRecording } from "@/perception/bodyActions/diagnostics/recording";
 import { hzForWindowStep, windowStepForHz } from "@/perception/bodyActions/runtime/windowSchedule";
 import { bodyStream } from "../fixtures/bodyStream";
 import { BODY_METADATA, fakeBodyBackend, simulate } from "./bodySimulation";
@@ -150,44 +149,6 @@ describe("determinism and isolation", () => {
     expect(both.hands!.getSnapshot().completed).toBeGreaterThan(10); // the Hand runtime really ran alongside
     expect(strip(both.records)).toEqual(strip(alone.records));
     expect(both.runtime.getSnapshot().counters).toEqual(alone.runtime.getSnapshot().counters);
-  });
-
-  it("the diagnostic recorder does not alter inference", async () => {
-    const plain = await simulate(flicker);
-    const recorded = await simulate(flicker, { record: "idle_standing" });
-    expect(strip(recorded.records)).toEqual(strip(plain.records));
-    expect(recorded.runtime.getSnapshot().counters).toEqual(plain.runtime.getSnapshot().counters);
-    expect(recorded.recording!.windows).toHaveLength(plain.records.length);
-  });
-});
-
-describe("diagnostic recording reproduces its windows", () => {
-  it("JSON export → frames → frozen preprocessing + encoder reproduces every tensor hash and motion value", async () => {
-    const { recording } = await simulate(flicker, { record: "idle_standing", hz: 5 });
-    const rec = parseBodyRecording(JSON.parse(JSON.stringify(recording)));
-    expect(rec).toMatchObject({ label: "idle_standing", labelGroup: "negative", expectedModelLabel: null, runtime: { windowStep: 3 } });
-    expect(rec.windows.length).toBeGreaterThan(5);
-    const sessions = new Map(rec.sessions.map(s => [s.sessionId, s]));
-    for (const w of rec.windows.filter(x => x.tensorHash)) {
-      const s = sessions.get(w.id.sessionId)!;
-      const frames = s.frames.filter(f => f.t <= w.cutoffMs).map(f => expandBodyFrame(f, s.sessionId));
-      const win = buildBodyWindow(frames, s.anchorMs, w.id.endGridIndex, BODY_ACTION_SPEC)!;
-      expect(fnv1aFloat32(encodeBodyActionInput(win.tensors, STATS))).toBe(w.tensorHash);
-      expect(bodyMotionDiagnostics(win.tensors, 2)).toEqual(w.motion);
-    }
-  });
-
-  it("a recording started mid-session carries the pre-roll needed to rebuild its first windows", async () => {
-    const half = flicker.filter(f => f.observation.timestamp < 4000);
-    const { runtime } = await simulate(half);
-    const { BodyDiagnosticRecorder } = await import("@/perception/bodyActions/diagnostics/BodyDiagnosticRecorder");
-    const recorder = new BodyDiagnosticRecorder(runtime, () => 0);
-    recorder.start("idle standing");
-    const rec = recorder.stop()!;
-    expect(rec.label).toBe("idle_standing");
-    const frames = rec.sessions[0].frames;
-    expect(frames.length).toBeGreaterThan(60); // ≥ 2 s of retained history
-    expect(frames.at(-1)!.t - frames[0].t).toBeGreaterThan(2000 + 150);
   });
 });
 

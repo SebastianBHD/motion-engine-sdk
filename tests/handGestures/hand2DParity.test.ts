@@ -12,7 +12,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import type { Vec2 } from "@/math/types";
 import { canonicalHand2D, canonicalHand2DFrame, HAND_2D, type CanonicalHand2DFrame } from "@/perception/canonical/canonicalHand2D";
-import { mirrorCanonicalHand2DFrame, scaleCanonicalHand2DFrame } from "@/perception/canonical/canonicalHand2DTransforms";
+import { mirrorCanonicalHand2DFrame } from "./hand2DTransforms";
 import { CANONICAL_HAND_JOINTS } from "@/perception/canonical/canonicalHandSpec";
 import { buildHandGestureStaticFeatures, HAND_GESTURE_FEATURE_LAYOUT, HAND_GESTURE_FEATURE_NAMES } from "@/perception/handGestures/model/hand2DFeatures";
 import { HAND_GESTURE_2D_CONTRACT_VERSIONS, HAND_GESTURE_FEATURES_VERSION } from "@/perception/versions";
@@ -81,29 +81,6 @@ describe("hand-gesture 2D golden fixtures", () => {
       check(`${c.name}.json`, { fixture: c.name, description: c.description, versions: HAND_GESTURE_2D_CONTRACT_VERSIONS, input, expected: run(input) });
     });
   }
-  it("augmentation-parity.json (reference for training-time feature-space transforms in Python)", () => {
-    // Base F, plus F RECOMPUTED by the production path after the canonical mirror / anisotropic transforms.
-    // research/hand-gestures/training/hand_mlp_augment.py must reproduce `mirrored` and `scaled` from `base` alone.
-    const SCALES: [number, number][] = [[1, 1.15], [1.15, 1], [0.87, 1], [1, 0.87], [1.1, 0.9]];
-    const frames = [
-      ...CASES.filter((c) => ["single-upright", "single-rotated", "single-outside-image", "two-hands-reversed-input"].includes(c.name)).map((c) => ({ name: c.name, frame: c.frame })),
-      { name: "two-hands-rotated", frame: make("two-hands-rotated", imageHand({ wrist: { x: 0.3, y: 0.4 }, size: 0.05, angleDeg: 110 }), imageHand({ wrist: { x: 0.7, y: 0.65 }, size: 0.08, angleDeg: -60, pose: "thumbRaised" })) },
-    ];
-    const f = (fr: CanonicalHand2DFrame) => Array.from(buildHandGestureStaticFeatures(fr).features);
-    check("augmentation-parity.json", {
-      fixture: "augmentation-parity",
-      description: "F before/after mirrorCanonicalHand2DFrame and scaleCanonicalHand2DFrame({sx, sy}), all recomputed by R1",
-      versions: HAND_GESTURE_2D_CONTRACT_VERSIONS,
-      scales: SCALES,
-      cases: frames.map(({ name, frame }) => ({
-        name,
-        base: f(frame),
-        mirrored: f(mirrorCanonicalHand2DFrame(frame)),
-        scaled: SCALES.map(([sx, sy]) => f(scaleCanonicalHand2DFrame(frame, { sx, sy }))),
-      })),
-    });
-  });
-
   it("every case exercises what it claims", () => {
     const out = Object.fromEntries(CASES.map((c) => [c.name, run(frameJson(c.frame))]));
     expect(out["two-hands-reversed-input"].slotHandIndices).toEqual([1, 0]);

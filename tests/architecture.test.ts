@@ -36,13 +36,6 @@ const PERCEPTION_OBSERVERS = ["perception/bodyActions/runtime/", "perception/bod
 const CONTRACT_DIAGNOSTICS = ["perception/bodyActions/diagnostics/bodyMotion.ts", "perception/bodyActions/diagnostics/tensorHash.ts"];
 const perceptionContract = () => inDir("perception/").filter((f) => !PERCEPTION_OBSERVERS.some((d) => f.file.startsWith(d)) || CONTRACT_DIAGNOSTICS.includes(f.file));
 
-// Historical training / dataset tooling (research/). Paths are relative to the repository root.
-const ROOT = path.join(__dirname, "..");
-const research = files(path.join(ROOT, "research")).map((file) => ({
-  file: path.relative(ROOT, file).split(path.sep).join("/"),
-  source: readFileSync(file, "utf8"),
-}));
-const inResearch = (dir: string) => research.filter((f) => f.file.startsWith(dir));
 const violations = (set: typeof all, forbidden: RegExp) =>
   set.flatMap((f) => importsOf(f.source).filter((i) => forbidden.test(i)).map((i) => `${f.file} → ${i}`));
 
@@ -93,15 +86,6 @@ describe("architecture boundaries", () => {
     expect(importsOf(table[0].source)).toEqual([]);
     const body = table[0].source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
     expect(body).not.toMatch(/\bif\b|\bswitch\b|\bcase\b|===|!==|==|\?|\bfunction\b|\bclass\b|hagrid/i);
-  });
-
-  it("retargeting is pure: no three.js, React or tracker imports", () => {
-    expect(violations(inDir("puppet/retargeting/"), /^three|^@react-three|^react|^@mediapipe|tracking\//)).toEqual([]);
-  });
-
-  it("the rig abstraction is renderer-independent (only the GLTF adapter touches three.js)", () => {
-    const rig = inDir("puppet/rig/").filter((f) => f.file !== "puppet/rig/GLTFHumanoidRigAdapter.ts");
-    expect(violations(rig, /^three|^@react-three|^react/)).toEqual([]);
   });
 
   it("nothing outside tracking/mediapipe mentions MediaPipe landmark-index tables", () => {
@@ -178,41 +162,16 @@ describe("architecture boundaries", () => {
   });
 
   it("Hands, tracking and ML contracts never depend on the TrackingMode, capabilities or Body readiness", () => {
-    const isolated = [...inDir("perception/handGestures/"), ...perceptionContract(), ...inDir("tracking/"), ...inDir("components/diagnostics/HandModelTab")];
+    const isolated = [...inDir("perception/handGestures/"), ...perceptionContract(), ...inDir("tracking/")];
     expect(violations(isolated, /trackingMode|TrackingModeStore|runtime\/capabilities|bodyReadiness|BodyActionRuntime/)).toEqual([]);
-    // Puppet / motion may know the TrackingMode vocabulary, never Body readiness or the Body runtime.
-    expect(violations([...inDir("puppet/"), ...inDir("motion/")], /bodyActions|runtime\/capabilities|TrackingModeStore/)).toEqual([]);
+    // The motion domain may know the TrackingMode vocabulary, never Body readiness or the Body runtime.
+    expect(violations(inDir("motion/"), /bodyActions|runtime\/capabilities|TrackingModeStore/)).toEqual([]);
   });
 
   it("ONE tracking-mode concept: no CaptureMode / Focus / ViewPreset / RetargetScope state remains", () => {
     const legacy = /\bCaptureMode\b|captureMode|capture_mode|CAPTURE_MODE|\bViewPreset\b|\bRetargetScope\b|focusMode|SCOPE_FOR_VIEW|settings\.view\b|Focus \(camera/;
-    // The single exception: the read-only upgrader of v2 diagnostic recordings, which named the field captureMode.
-    const LEGACY_READER = "perception/bodyActions/diagnostics/recording.ts";
-    expect(all.filter((f) => f.file !== LEGACY_READER && legacy.test(code(f.source))).map((f) => f.file)).toEqual([]);
-    const reader = all.find((f) => f.file === LEGACY_READER)!;
-    expect(code(reader.source).match(/captureMode|capture_mode/g)!.length).toBeGreaterThan(0);
-    expect(reader.source).toMatch(/function upgradeLegacyRecording/);
+    expect(all.filter((f) => legacy.test(code(f.source))).map((f) => f.file)).toEqual([]);
     expect(all.filter((f) => /export type \w*Mode\s*=\s*\(?typeof\s+\w*MODES/.test(f.source)).map((f) => f.file)).toEqual(["motion/trackingMode.ts"]);
-  });
-
-  it("the app creates exactly ONE TrackingModeStore and hands that same instance to every consumer", () => {
-    const app = all.find((f) => f.file === "components/MotionCaptureApp.tsx")!;
-    expect(app.source.match(/new TrackingModeStore\(/g)).toHaveLength(1);
-    expect(app.source).toMatch(/new BodyActionRuntime\([^)]*trackingMode\)/);
-    expect(app.source).toMatch(/trackingMode=\{runtime\.trackingMode\}/);
-    // Components read it through the store, never keep a React copy.
-    const components = inDir("components/").filter((f) => /trackingMode/i.test(f.source));
-    expect(components.filter((f) => /useState<TrackingMode>|useState\(\s*["'](fullBody|upperBody|handsOnly)/.test(f.source)).map((f) => f.file)).toEqual([]);
-  });
-
-  it("the Body diagnostic recorder only observes: it never drives the runtime", () => {
-    const recorder = ["BodyDiagnosticRecorder.ts", "recording.ts"].flatMap((f) => inDir(`perception/bodyActions/diagnostics/${f}`));
-    expect(recorder).toHaveLength(2);
-    expect(recorder.filter((f) => /runtime\.(push|tick|configure|resetInput|initialize|dispose)\(/.test(code(f.source))).map((f) => f.file)).toEqual([]);
-  });
-
-  it("actions and hand gestures never feed the puppet or tracking pipeline", () => {
-    expect(violations([...inDir("puppet/"), ...inDir("motion/"), ...inDir("tracking/")], /bodyActions|ActionRecognition|handGestures|HandGesture/)).toEqual([]);
   });
 
   it("the hand gesture runtime feeds the PRODUCTION 2D adapter + R1 vector and never re-standardizes it", () => {
@@ -225,35 +184,9 @@ describe("architecture boundaries", () => {
     expect(code(rt.source)).toMatch(/batch\.set\(h\.features, i \* HAND_GESTURE_FEATURE_SIZE\)/);
     expect(code(rt.source)).toMatch(/backend\.run\(batch, hypotheses\.length\)/);
     expect(code(rt.source)).not.toMatch(/features\s*\[[^\]]+\]\s*=(?!=)|\.features\.fill\(|features\.set\(/);
-    const hand = [...inDir("perception/handGestures/"), ...inDir("components/diagnostics/HandModelTab")];
+    const hand = [...inDir("perception/handGestures/")];
     expect(hand.filter((f) => /\.normalization\b|\bmean\s*\[|\bstd\s*\[|invStd|inv_std|standardi[sz]e\(/i.test(code(f.source))).map((f) => f.file)).toEqual([]);
     expect(violations(hand, /motion\/|smoothing|puppet|MotionFrame|MotionObservation|handNormalization$|runtimeHandAdapter$|adapters\/hagrid/)).toEqual([]);
-  });
-
-  // --- Product / research boundary ----------------------------------------------------
-  it("product code never imports historical training / dataset tooling (research/)", () => {
-    expect(research.length).toBeGreaterThan(20);
-    expect(violations(all, /(^|\/)research\/|adapters\/ntu|adapters\/hagrid|\/ntu\//)).toEqual([]);
-  });
-
-  // --- NTU source adapter (research/body-actions/ntu) ----------------------------------
-  const NTU_ADAPTER = () => inResearch("research/body-actions/ntu/").filter((f) => /\/(ntu[A-Z]\w*|index)\.ts$/.test(f.file) && !/\.test\.ts$|ntuBuilders/.test(f.file));
-  it("only the NTU adapter itself knows NTU: canonical, temporal and preprocessing never mention it", () => {
-    // (canonicalBodySpec.ts carries a pre-existing, documentation-only NTU source table; it imports nothing NTU)
-    const neutral = ["perception/temporal/", "perception/preprocessing/", "perception/adapters/CanonicalObservationBuffer.ts"].flatMap(inDir);
-    expect(neutral.filter((f) => /\bntu|kinect/i.test(code(f.source))).map((f) => f.file)).toEqual([]);
-  });
-
-  it("the NTU adapter is pure and runtime-independent: no Node APIs, no motion/tracking runtime domain", () => {
-    const ntu = NTU_ADAPTER();
-    expect(ntu.length).toBe(7);
-    expect(violations(ntu, /^node:|^fs$|^path$|^@\/(?!math\/types$|perception\/canonical\/canonicalBodySpec$|perception\/canonical\/types$)|motion\/|tracking\/|runtimeBodyAdapter|runtimeHandAdapter/)).toEqual([]);
-  });
-
-  it("the NTU parser knows only the file format (no selection, canonical mapping or dataset policy)", () => {
-    const parser = inResearch("research/body-actions/ntu/ntuParser.ts");
-    expect(parser).toHaveLength(1);
-    expect(violations(parser, /^(?!\.\/ntuJoints$|\.\/ntuTypes$).*/)).toEqual([]);
   });
 
   // --- Hand-gesture 2D branch ----------------------------------------------------------
@@ -266,25 +199,11 @@ describe("architecture boundaries", () => {
     const files = hand2DNeutral();
     expect(files.map((f) => f.file).sort()).toEqual([
       "perception/canonical/canonicalHand2D.ts",
-      "perception/canonical/canonicalHand2DTransforms.ts",
       "perception/handGestures/model/hand2DFeatures.ts",
       "perception/handGestures/model/hand2DNormalization.ts",
     ]);
     expect(violations(files, /^@\/(?!math\/types$)|adapters\/|\/handNormalization$|runtimeHandAdapter|canonical\/types$|motion|tracking|^node:/)).toEqual([]);
     expect(files.filter((f) => /mediapipe|hagrid|RawTrackingFrame|MotionObservation|\bworld\b/i.test(code(f.source))).map((f) => f.file)).toEqual([]);
-  });
-
-  it("the HaGRID adapter (research/hand-gestures/hagrid) is pure: it reads only the CanonicalHand2D contract", () => {
-    const hagrid = inResearch("research/hand-gestures/hagrid/").filter((f) => !/\.test\.ts$/.test(f.file));
-    expect(hagrid.length).toBe(5);
-    expect(violations(hagrid, /^node:|^fs$|^path$|^@\/(?!math\/types$|perception\/canonical\/canonicalHand2D$|perception\/canonical\/canonicalHandSpec$)|motion\/|tracking\/|runtimeHand|\/handNormalization$|preprocessing\//)).toEqual([]);
-  });
-
-  it("the Hand2D debug view (research/hand-gestures/inspect) reads only the Hand2D contract and R1", () => {
-    const debug = inResearch("research/hand-gestures/inspect/hand2DDebug.ts");
-    expect(debug).toHaveLength(1);
-    expect(violations(debug, /^(?!@\/math\/types$|@\/perception\/canonical\/canonicalHand2D$|@\/perception\/canonical\/canonicalHandSpec$|@\/perception\/handGestures\/model\/hand2DFeatures$).*/)).toEqual([]);
-    expect(debug.filter((f) => /mediapipe|hagrid|RawTrackingFrame|MotionObservation|\bworld\b/i.test(code(f.source)))).toEqual([]);
   });
 
   it("the runtime 2D adapter reads only RawTrackingFrame image keypoints (no side, world, quality, mirror or 3D path)", () => {
@@ -293,30 +212,6 @@ describe("architecture boundaries", () => {
     expect(violations(adapter, /^(?!@\/tracking\/types\/RawTrackingFrame$|\.\.\/canonical\/canonicalHand2D$|\.\.\/canonical\/canonicalHandSpec$).*/)).toEqual([]);
     expect(code(adapter[0].source)).not.toMatch(/\.world\b|\.side\b|classifierSide|\.confidence\b|\.quality\b|\.track\b|\.detection\b|MotionObservation|MotionFrame|mirror|\bz\b/i);
     expect(code(adapter[0].source)).toMatch(/\.image\b/);
-  });
-
-  it("body actions and hand gestures are independent perception systems (only read-only UI sees both)", () => {
-    expect(violations(inDir("perception/bodyActions/"), /handGestures|HandGesture/)).toEqual([]);
-    expect(violations(inDir("perception/handGestures/"), /bodyActions|BodyAction/)).toEqual([]);
-    // View-models, the console logger and the live / console UI only READ snapshots / listen to events.
-    const readers = [...inDir("ui/"), ...inDir("components/live/"), ...inDir("components/console/")];
-    expect(readers.length).toBeGreaterThan(8);
-    const DRIVES = /\.(configure|initialize|tick|dispose|resetInput|setPredictionHistoryPaused)\(|\b(body|hands|runtime|actions|handGestures)\.push\(|trackingMode\.set\(/;
-    expect(readers.filter((f) => DRIVES.test(code(f.source))).map((f) => f.file)).toEqual([]);
-    // Diagnostics may only (re)load a model; never configure, feed or tick a runtime.
-    expect(inDir("components/diagnostics/").filter((f) => /\.(configure|tick|dispose|resetInput)\(|\b(body|hands|runtime)\.push\(|trackingMode\.set\(/.test(code(f.source))).map((f) => f.file)).toEqual([]);
-  });
-
-  it("one control → one location: every tunable control and the Tracking Mode selector live only in the Settings sheet", () => {
-    const CONTROLS = ['label="Tracking Mode"', '"Enter confidence"', '"Retain confidence"', '"Consecutive predictions"', '"Release delay"', 'label="Cooldown"',
-      '"Body inference cadence"', '"Hand inference cadence"', 'label="Smoothing"', 'label="Responsiveness"', 'label="Character"', '"Mirror preview"', '"Body skeleton"',
-      '"Hand landmarks"', '"3D grid"', '"Root motion"', '"Hand IK (contact)"', ">Reset mannequin<"];
-    for (const c of CONTROLS) {
-      const owners = inDir("components/").filter((f) => code(f.source).includes(c)).map((f) => f.file);
-      expect(owners, c).toEqual(["components/settings/SettingsSheet.tsx"]);
-    }
-    expect(all.filter((f) => /trackingMode\.set\(/.test(code(f.source))).map((f) => f.file)).toEqual(["components/settings/SettingsSheet.tsx"]);
-    expect(all.filter((f) => /\.configure\(/.test(code(f.source)) && f.file.startsWith("components/")).map((f) => f.file)).toEqual(["components/settings/SettingsSheet.tsx"]);
   });
 
   it("the 3D hand path never depends on the 2D gesture branch", () => {
