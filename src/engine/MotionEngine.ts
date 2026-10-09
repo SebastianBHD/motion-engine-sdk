@@ -225,15 +225,23 @@ export class MotionEngine {
     }));
 
     // Models load in parallel with MediaPipe; a model failure only disables that module (reported via "error").
+    const tracker = this.tracker;
     const models = Promise.all([this.body?.initialize(), this.hands?.initialize()]);
+    const disposedMeanwhile = () => {
+      // dispose() ran while loading (e.g. React StrictMode effects): release what finished initializing after it.
+      tracker.dispose();
+      return new MotionEngineError("engine-disposed", "The engine was disposed while loading.");
+    };
     try {
-      await this.tracker.initialize();
+      await tracker.initialize();
     } catch (error) {
       await models.catch(() => {});
+      if (this.isDisposed()) throw disposedMeanwhile();
       this.teardown();
       throw this.fail(this.trackerError(error));
     }
     await models;
+    if (this.isDisposed()) throw disposedMeanwhile();
     this.refreshModules();
     if (this.state === "loading") this.setState("ready");
   }
@@ -313,6 +321,10 @@ export class MotionEngine {
   }
 
   // ------------------------------------------------------------------------------------------------ internals
+  private isDisposed(): boolean {
+    return this.state === "disposed";
+  }
+
   private assertUsable() {
     if (this.state === "disposed") throw new MotionEngineError("engine-disposed", "The engine has been disposed.");
   }

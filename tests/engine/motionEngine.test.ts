@@ -395,3 +395,19 @@ describe("stop / dispose / subscriptions", () => {
     spy.mockRestore();
   });
 });
+
+describe("dispose during load (React StrictMode mount → unmount → mount)", () => {
+  it("rejects with engine-disposed and releases the tracker that finished initializing afterwards", async () => {
+    let release!: () => void;
+    const tracker = new FakeTracker();
+    tracker.initialize = () => new Promise<void>((r) => { tracker.initialized++; release = r; });
+    const r = rig({}, { tracker });
+    const loading = r.engine.load();
+    r.engine.dispose();
+    const disposedBefore = tracker.disposed;
+    release();
+    await expect(loading).rejects.toMatchObject({ code: "engine-disposed" });
+    expect(tracker.disposed).toBeGreaterThan(disposedBefore); // disposed again after its late initialization
+    expect(r.engine.getState()).toBe("disposed");
+  });
+});
