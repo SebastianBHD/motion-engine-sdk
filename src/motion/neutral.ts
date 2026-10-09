@@ -1,6 +1,6 @@
 /**
  * Placeholder poses used ONLY where nothing has been observed yet. Every joint
- * produced here has confidence 0, so consumers (retargeting, ML) know it is not
+ * produced here has confidence 0, so consumers know it is not
  * a measurement. Canonical axes, pelvis origin, meters; relaxed standing pose.
  */
 import type { BodyJointName, BodyPose, HandPose, HandSide, Joint } from "./types";

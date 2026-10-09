@@ -3,8 +3,8 @@
  *
  * A low-pass filter whose cutoff rises with signal speed: heavy smoothing when
  * a joint is (nearly) still → kills jitter; light smoothing during fast motion
- * → low lag. That trade-off is exactly what live retargeting needs, which is
- * why it is preferred over a fixed exponential moving average.
+ * → low lag. Used by the public output stage before differentiating positions
+ * into velocities (a fixed moving average would either lag or stay noisy).
  */
 import type { Vec3 } from "@/math/types";
 

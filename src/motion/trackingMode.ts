@@ -1,11 +1,10 @@
 /**
- * TrackingMode — the ONE user choice of what the camera is used for. It drives, from one authoritative store
- * (runtime/TrackingModeStore): what the puppet imitates and how the 3D camera frames it, and which models may run
- * (runtime/capabilities.ts: Body Actions V1 needs fullBody; Hand Gestures run in every mode).
+ * TrackingMode — what the camera is used for, held by one authoritative store (runtime/TrackingModeStore). In V1 it
+ * decides which models may run (runtime/capabilities.ts); tracking itself is identical in every mode:
  *
- *   fullBody   puppet imitates everything · full-body camera · Body Actions V1 allowed (readiness-gated)
- *   upperBody  torso, head, arms, hands; legs/root held still · upper-body camera · Body Actions V1 off
- *   handsOnly  hands + fingers on a fixed presentation pose · camera follows the hands · Body Actions V1 off
+ *   fullBody   Body Actions V1 allowed (readiness-gated) · Hand Gestures V1
+ *   upperBody  Body Actions V1 off · Hand Gestures V1
+ *   handsOnly  Body Actions V1 off · Hand Gestures V1 (pose still runs: it improves left/right hand assignment)
  *
  * Pure domain vocabulary: no tracker, renderer or runtime imports.
  */

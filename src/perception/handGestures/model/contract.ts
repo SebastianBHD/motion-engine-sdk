@@ -1,7 +1,7 @@
 /**
- * Hand Gestures V1 — the frozen output-class contract of the static hand-gesture model
- * (research/hand-gestures/docs/hand-gestures-v1-dataset.md). Source-neutral: which dataset labels feed each class is
- * dataset policy (the HaGRID export), not part of this contract.
+ * Hand Gestures V1 — the frozen output-class contract of the static hand-gesture model (trained on HaGRIDv2
+ * annotations). Source-neutral: which dataset labels fed each class was training-data policy, not part of this
+ * contract.
  *
  * This is the ONLY source file allowed to spell gesture class names (tests/architecture.test.ts):
  * it is a label table for a learned model, never a rule that recognises a gesture.

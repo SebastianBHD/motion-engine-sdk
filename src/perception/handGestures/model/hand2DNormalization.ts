@@ -15,7 +15,7 @@
  *                          upside down stay distinguishable.
  *
  * Validity is the shared CanonicalHand2D rule; an invalid hand yields null (→ zeros + mask 0).
- * Not invariant to anisotropic x/y scaling (unknown source aspect): see research/hand-gestures/docs/hand-gestures-v1-design.md §6.
+ * Not invariant to anisotropic x/y scaling (the training images' source aspect is unknown).
  */
 import type { Vec2 } from "@/math/types";
 import { type CanonicalHand2D, hand2DPalmScale, norm2 } from "../../canonical/canonicalHand2D";

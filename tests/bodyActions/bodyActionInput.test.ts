@@ -18,7 +18,7 @@ describe("body action metadata and compatibility", () => {
   it("accepts the actual encoded model through compatibility checks", () => {
     expect(checkModelCompatibility(metadata)).toEqual({ compatible: true, problems: [] });
     expect(metadata.outputLabels).toHaveLength(17);
-    // class table ↔ output labels (the frozen NTU manifest is checked in research/body-actions/manifests.test.ts)
+    // class table ↔ output labels (both frozen in the shipped metadata; see also bodyActionLabels.test.ts)
     expect(metadata.classes!.map(c => c.name)).toEqual(metadata.outputLabels);
   });
   it.each([null, {}, [], { ...metadata, inputs: null }, { ...metadata, inputEncoding: null }])("rejects malformed metadata %j", value => {

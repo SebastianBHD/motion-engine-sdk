@@ -1,7 +1,7 @@
 /**
- * The single authoritative TrackingMode (session-local; the project has no preference storage). Everything that
- * depends on the mode reads it from here — puppet scope, 3D camera framing, Body Actions capability/readiness and
- * the UI — so no component or runtime keeps its own copy. Changing it never touches the camera or MediaPipe.
+ * The single authoritative TrackingMode of one engine. Everything that depends on the mode (Body Actions
+ * capability/readiness, module status, the public trackingMode event) reads it from here, so nothing keeps its own
+ * copy. Changing it never touches the camera or MediaPipe.
  */
 import { DEFAULT_TRACKING_MODE, isTrackingMode, type TrackingMode } from "@/motion/trackingMode";
 

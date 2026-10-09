@@ -1,7 +1,6 @@
 /**
  * Diagnostic-only tensor fingerprint: FNV-1a (32 bit) over the little-endian float32 bytes.
- * Identical in Python (`research/body-actions/training/body_recording.py::fnv1a_float32`), so a recorded
- * model input can be checked against an offline reproduction without storing the whole tensor.
+ * Lets a model input be compared with a reproduction (tests) without storing the whole tensor.
  * Never used by preprocessing or inference.
  */
 export function fnv1aFloat32(data: Float32Array): string {

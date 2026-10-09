@@ -95,5 +95,5 @@ export function bodyStream(options: BodyStreamOptions = {}): StreamFrame[] {
   return out;
 }
 
-/** FNV-1a (32 bit) over the raw little-endian float32 bytes. Mirrored in Python (research/body-actions/training/body_recording.py). */
+/** FNV-1a (32 bit) over the raw little-endian float32 bytes. */
 export { fnv1aFloat32 } from "@/perception/bodyActions/diagnostics/tensorHash";

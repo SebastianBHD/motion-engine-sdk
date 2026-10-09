@@ -1,5 +1,5 @@
 /**
- * Hand Gesture MLP V1 sidecar (public/models/hand-gestures/hand_gesture_mlp_v1.metadata.json) → validated contract.
+ * Hand Gesture MLP V1 sidecar (assets/models/hand-gestures/hand_gesture_mlp_v1.metadata.json) → validated contract.
  * Fails closed: any mismatch with the runtime's class contract, F = 92 layout, CanonicalHand2D / R1 versions or the
  * embedded-normalization assumption throws, listing every problem.
  *

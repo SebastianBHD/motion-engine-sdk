@@ -5,8 +5,7 @@
  * shoulderCenter, yaw-normalized; mask [T,15]; root [T,3]; rootMask [T]). Only VALID entries are used; adjacent
  * pairs require both ends valid. Nothing here feeds preprocessing, inference or the acceptance policy.
  *
- * Mirrored operation-by-operation in Python (`research/body-actions/training/body_recording.py::body_motion`); float64
- * math, sums in timestep/joint order, |v| = sqrt(x² + y² + z²).
+ * Deterministic: float64 math, sums in timestep/joint order, |v| = sqrt(x² + y² + z²).
  */
 import { BODY_JOINT_INDEX, CANONICAL_BODY_JOINT_COUNT } from "../../canonical/canonicalBodySpec";
 import { CANONICAL_RATE_HZ } from "../../constants";
