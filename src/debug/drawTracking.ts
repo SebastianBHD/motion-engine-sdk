@@ -1,5 +1,5 @@
 /**
- * Optional developer helper (import from "motion-engine-sdk/debug"): draws a public TrackingFrame onto a 2D canvas
+ * Optional developer helper (entry point: motion-engine-sdk/debug): draws a public TrackingFrame onto a 2D canvas
  * laid over the video preview. Not used by the engine; the core SDK stays headless.
  *
  * Colors encode the SUBJECT'S anatomical side (left = amber, right = cyan), so left/right semantics stay verifiable

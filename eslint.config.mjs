@@ -3,7 +3,7 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import tseslint from "typescript-eslint";
 
 export default defineConfig([
-  globalIgnores(["dist/**", "node_modules/**", "public/mediapipe/**", "public/onnxruntime/**", "test-results/**", "playwright-report/**"]),
+  globalIgnores(["dist/**", "node_modules/**", "examples/*/public/**", "test-results/**", "playwright-report/**", ".cache/**"]),
   js.configs.recommended,
   ...tseslint.configs.recommended,
   // Plain ES modules (Node scripts, Web Worker modules) run in environments whose globals ESLint cannot infer.

@@ -1,11 +1,42 @@
 {
   "name": "motion-engine-sdk",
   "version": "0.1.0",
+  "description": "Framework-agnostic browser SDK: webcam/video → MediaPipe tracking → Body Actions V1 + Hand Gestures V1, entirely on-device.",
   "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./debug": {
+      "types": "./dist/debug.d.ts",
+      "import": "./dist/debug.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "motion-engine-sdk": "./bin/motion-engine-sdk.mjs"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
+    "build": "npm run build:assets && tsup",
     "build:assets": "node scripts/stage-assets.mjs",
+    "prepack": "npm run build",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:browser": "playwright test",
     "typecheck": "tsc --noEmit",
     "lint": "eslint"
   },
@@ -18,8 +49,10 @@
     "@types/node": "^22.20.4",
     "eslint": "^9",
     "onnxruntime-web": "1.30.0",
+    "tsup": "^8.5.1",
     "typescript": "^5",
     "typescript-eslint": "^8.71.1",
+    "vite": "^8.3.0",
     "vitest": "^5.0.1"
   }
 }

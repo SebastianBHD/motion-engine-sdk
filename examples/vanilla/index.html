@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Motion Engine SDK — vanilla example</title>
+    <style>
+      body { font: 14px/1.4 system-ui, sans-serif; margin: 16px; background: #0f1115; color: #e5e7eb; }
+      .stage { position: relative; width: 640px; max-width: 100%; aspect-ratio: 16 / 9; background: #000; }
+      .stage video, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+      .stage video { transform: scaleX(-1); } /* selfie preview: a DISPLAY choice only */
+      dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; }
+      dt { color: #9ca3af; }
+      button { margin-right: 8px; }
+    </style>
+  </head>
+  <body>
+    <h1>Motion Engine SDK</h1>
+    <p>
+      <button id="start">Start webcam</button>
+      <button id="stop">Stop</button>
+      <select id="mode" aria-label="Tracking mode"></select>
+    </p>
+    <div class="stage">
+      <video id="preview" muted playsinline autoplay></video>
+      <canvas id="overlay" width="1280" height="720"></canvas>
+    </div>
+    <dl>
+      <dt>Engine</dt><dd id="state">idle</dd>
+      <dt>Modules</dt><dd id="modules">–</dd>
+      <dt>Body action</dt><dd id="body">–</dd>
+      <dt>Readiness</dt><dd id="readiness">–</dd>
+      <dt>Hand gestures</dt><dd id="hands">–</dd>
+      <dt>Right index tip</dt><dd id="tip">–</dd>
+      <dt>Last error</dt><dd id="error">–</dd>
+    </dl>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

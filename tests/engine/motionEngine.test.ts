@@ -6,7 +6,7 @@
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createMotionEngine, MotionEngine } from "@/engine/MotionEngine";
-import type { EngineDeps } from "@/engine/deps";
+import { withEngineDeps, type EngineDeps } from "@/engine/deps";
 import { MotionEngineError } from "@/engine/errors";
 import type { MotionEngineEventName, MotionEngineEvents, MotionEngineOptions } from "@/engine/types";
 import { BODY_ACTIONS_V1_LABELS } from "@/perception/bodyActions/model/labels";
@@ -107,7 +107,7 @@ function rig(options: MotionEngineOptions = {}, overrides: Partial<EngineDeps> &
     documentBase: "https://app.test/",
     ...overrides,
   };
-  const engine = new MotionEngine(options, deps);
+  const engine = withEngineDeps(deps, () => new MotionEngine(options));
   const events: Rig["events"] = {};
   for (const name of ["state", "error", "tracking", "modules", "trackingMode", "bodyReadiness", "bodyActionStart", "bodyActionEnd", "handGestureStart", "handGestureEnd", "bodyPrediction", "handPrediction"] as const) {
     engine.on(name, (e) => { ((events[name] ??= []) as unknown[]).push(e); });

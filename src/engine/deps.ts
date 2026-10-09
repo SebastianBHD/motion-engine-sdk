@@ -26,3 +26,22 @@ export interface EngineDeps {
   /** Base for resolving relative asset URLs when there is no document. */
   documentBase?: string;
 }
+
+let pending: EngineDeps | null = null;
+
+/** @internal Constructs an engine with test seams, without exposing them on the public constructor. */
+export function withEngineDeps<T>(deps: EngineDeps, create: () => T): T {
+  pending = deps;
+  try {
+    return create();
+  } finally {
+    pending = null;
+  }
+}
+
+/** @internal Called once by the MotionEngine constructor. */
+export function takeEngineDeps(): EngineDeps {
+  const deps = pending ?? {};
+  pending = null;
+  return deps;
+}

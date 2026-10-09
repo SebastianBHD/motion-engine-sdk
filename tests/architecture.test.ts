@@ -3,7 +3,7 @@
  * scanning the source tree. If one of these fails, the architecture — not the
  * test — is what needs fixing.
  */
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -244,5 +244,37 @@ describe("architecture boundaries", () => {
   it("every runtime asset URL goes through the asset resolver (no hard-coded root asset paths)", () => {
     const ROOT_ASSET = /["'`]\/(mediapipe|onnxruntime|models|workers)\/|["'`]\/[\w-]+\.worker\.mjs/;
     expect(all.filter((f) => ROOT_ASSET.test(code(f.source))).map((f) => f.file)).toEqual([]);
+  });
+
+  // --- SDK boundaries ------------------------------------------------------------------------------------------
+  it("the SDK never imports React, Next.js, Three.js or any UI framework", () => {
+    expect(violations(all, /^react($|\/|-dom)|^next($|\/)|^three($|\/)|^@react-three\/|^vue|^svelte|^@angular\//)).toEqual([]);
+  });
+
+  it("perception (model code) never imports the consumer-facing output stage or the engine", () => {
+    expect(violations(inDir("perception/"), /(^|\/)output\/|(^|\/)engine\/|^@\/(output|engine|debug)(\/|$)/)).toEqual([]);
+    // tracking and motion feed perception: they must not depend on it, nor on the public output
+    expect(violations([...inDir("tracking/"), ...inDir("motion/")], /perception\/|(^|\/)output\/|(^|\/)engine\//)).toEqual([]);
+  });
+
+  it("the public contract modules expose only SDK-owned types (no MediaPipe, ONNX Runtime, raw tracking or tensors)", () => {
+    const PUBLIC = ["index.ts", "engine/types.ts", "engine/errors.ts", "output/types.ts", "output/viewport.ts", "debug/index.ts", "debug/drawTracking.ts"];
+    const files = all.filter((f) => PUBLIC.includes(f.file));
+    expect(files).toHaveLength(PUBLIC.length);
+    const allowed = /^(\.\/|\.\.\/)(engine\/(MotionEngine|errors|assets|types)|output\/(viewport|types)|perception\/bodyActions\/model\/labels|perception\/handGestures\/model\/contract|debug\/drawTracking|errors|types|viewport|drawTracking|MotionEngine|assets)$|^@\/(motion\/trackingMode|perception\/bodyActions\/model\/labels|perception\/handGestures\/model\/contract|output\/types|output\/viewport)$/;
+    const bad = files.flatMap((f) => importsOf(f.source).filter((i) => !allowed.test(i)).map((i) => `${f.file} → ${i}`));
+    expect(bad).toEqual([]);
+    expect(files.filter((f) => /onnxruntime|@mediapipe|RawTrackingFrame|MotionObservation|Canonical\w*Frame|Float32Array/.test(code(f.source))).map((f) => f.file)).toEqual([]);
+  });
+
+  it("the debug helper consumes only the public TrackingFrame", () => {
+    expect(violations(inDir("debug/"), /^(?!\.\.\/output\/(types|viewport)$|\.\/drawTracking$).*/)).toEqual([]);
+  });
+
+  it("no application-specific behaviour or research tooling lives in this repository", () => {
+    const appWords = /puppet|retarget|mannequin|characterById|CharacterRig|\bglb\b|\bvrm\b|netflix|spell|DeveloperConsole|useState|useEffect/i;
+    expect(all.filter((f) => appWords.test(code(f.source))).map((f) => f.file)).toEqual([]);
+    expect(existsSync(path.join(__dirname, "../research"))).toBe(false);
+    expect(existsSync(path.join(__dirname, "../src/components"))).toBe(false);
   });
 });

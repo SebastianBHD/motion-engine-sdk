@@ -33,7 +33,7 @@ import type { RawTrackingFrame } from "@/tracking/types/RawTrackingFrame";
 import type { MotionTracker } from "@/tracking/types/MotionTracker";
 import { resolveAssetUrls, type AssetUrls } from "./assets";
 import { BodyActionEvents, type BodyTransition } from "./bodyActionEvents";
-import type { CameraLike, EngineDeps } from "./deps";
+import { takeEngineDeps, type CameraLike, type EngineDeps } from "./deps";
 import { Emitter } from "./emitter";
 import { MotionEngineError, modelError, type MotionEngineErrorCode } from "./errors";
 import { HandGestureAcceptance, type HandGestureTransition } from "./handGestureAcceptance";
@@ -134,11 +134,11 @@ export class MotionEngine {
   private trackingErrorMessage: string | null = null;
   private startToken = 0;
 
-  /** Use createMotionEngine(). (`deps` is an internal test seam.) */
-  constructor(options?: MotionEngineOptions, /** @internal */ deps: EngineDeps = {}) {
+  /** Prefer createMotionEngine(). */
+  constructor(options?: MotionEngineOptions) {
     this.options = resolveOptions(options);
-    this.deps = deps;
-    this.camera = deps.camera ?? new CameraManager();
+    this.deps = takeEngineDeps();
+    this.camera = this.deps.camera ?? new CameraManager();
     this.modeStore = new TrackingModeStore(this.options.trackingMode);
     this.acceptance = new HandGestureAcceptance(this.options.handAcceptance);
     this.modules = {
