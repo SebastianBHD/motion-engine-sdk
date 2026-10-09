@@ -13,7 +13,9 @@
     "allowJs": false,
     "types": ["node"],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "motion-engine-sdk": ["./src/index.ts"],
+      "motion-engine-sdk/debug": ["./src/debug/index.ts"]
     }
   },
   "include": ["src/**/*.ts", "tests/**/*.ts", "examples/**/*.ts", "*.ts", "*.mts"],
