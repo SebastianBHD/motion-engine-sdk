@@ -22,7 +22,7 @@ import { buildHandGesturePrediction, type HandGestureInputSummary, type HandGest
 import { buildHandGestureStaticFeatures, HAND_GESTURE_FEATURE_SIZE } from "@/perception/handGestures/model/hand2DFeatures";
 import type { Vec2 } from "@/math/types";
 import type { RawTrackingFrame } from "@/tracking/types/RawTrackingFrame";
-import { type HandGestureBackend, type HandGestureBackendInfo, loadHandGestureMetadata, OnnxHandGestureBackend } from "./OnnxHandGestureBackend";
+import type { HandGestureBackend, HandGestureBackendInfo } from "./OnnxHandGestureBackend";
 
 export const HAND_GESTURE_DEFAULT_HZ = 12;
 export const HAND_GESTURE_HZ_RANGE = [1, 30] as const;
@@ -142,8 +142,8 @@ export class HandGestureRuntime {
   private batchStats: Record<number, { n: number; avgMs: number }> = {};
 
   constructor(
-    private readonly backendFactory: () => HandGestureBackend = () => new OnnxHandGestureBackend(),
-    private readonly loadMetadata: () => Promise<unknown> = loadHandGestureMetadata,
+    private readonly backendFactory: () => HandGestureBackend,
+    private readonly loadMetadata: () => Promise<unknown>,
     private readonly now: () => number = () => performance.now(),
   ) {}
 

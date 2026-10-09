@@ -1,7 +1,7 @@
 import type { PoseLandmarker } from "@mediapipe/tasks-vision";
 import type { MPPoseResult } from "./MediaPipeAdapter";
 import { loadVisionFileset } from "./fileset";
-import { MEDIAPIPE_WASM_PATH, POSE_MODELS, type PoseModelVariant } from "./config";
+import type { PoseModelVariant } from "./config";
 
 /** Thin lifecycle wrapper around MediaPipe's PoseLandmarker (VIDEO mode, 1 person). */
 export class MediaPipePoseTracker {
@@ -9,16 +9,18 @@ export class MediaPipePoseTracker {
   delegate: "GPU" | "CPU" = "CPU";
 
   constructor(
-    private readonly model: PoseModelVariant,
+    private readonly wasmPath: string,
+    private readonly modelUrl: string,
+    readonly model: PoseModelVariant,
     private readonly preferGpu: boolean,
   ) {}
 
   async initialize(): Promise<void> {
     const { PoseLandmarker } = await import("@mediapipe/tasks-vision");
-    const fileset = await loadVisionFileset(MEDIAPIPE_WASM_PATH);
+    const fileset = await loadVisionFileset(this.wasmPath);
     const create = (delegate: "GPU" | "CPU") =>
       PoseLandmarker.createFromOptions(fileset, {
-        baseOptions: { modelAssetPath: POSE_MODELS[this.model], delegate },
+        baseOptions: { modelAssetPath: this.modelUrl, delegate },
         runningMode: "VIDEO",
         numPoses: 1,
         minPoseDetectionConfidence: 0.5,

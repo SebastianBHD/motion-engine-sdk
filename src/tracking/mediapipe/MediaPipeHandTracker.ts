@@ -1,21 +1,24 @@
 import type { HandLandmarker } from "@mediapipe/tasks-vision";
 import type { MPHandResult } from "./MediaPipeAdapter";
 import { loadVisionFileset } from "./fileset";
-import { HAND_MODEL, MEDIAPIPE_WASM_PATH } from "./config";
 
 /** Thin lifecycle wrapper around MediaPipe's HandLandmarker (VIDEO mode, 2 hands). */
 export class MediaPipeHandTracker {
   private landmarker: HandLandmarker | null = null;
   delegate: "GPU" | "CPU" = "CPU";
 
-  constructor(private readonly preferGpu: boolean) {}
+  constructor(
+    private readonly wasmPath: string,
+    private readonly modelUrl: string,
+    private readonly preferGpu: boolean,
+  ) {}
 
   async initialize(): Promise<void> {
     const { HandLandmarker } = await import("@mediapipe/tasks-vision");
-    const fileset = await loadVisionFileset(MEDIAPIPE_WASM_PATH);
+    const fileset = await loadVisionFileset(this.wasmPath);
     const create = (delegate: "GPU" | "CPU") =>
       HandLandmarker.createFromOptions(fileset, {
-        baseOptions: { modelAssetPath: HAND_MODEL, delegate },
+        baseOptions: { modelAssetPath: this.modelUrl, delegate },
         runningMode: "VIDEO",
         numHands: 2,
         minHandDetectionConfidence: 0.5,

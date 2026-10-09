@@ -8,6 +8,8 @@ import { handResult, syntheticHand, syntheticPose } from "../fixtures/mediapipe"
 import type { MPHandResult, MPPoseResult } from "@/tracking/mediapipe/MediaPipeAdapter";
 import { MediaPipeMotionTracker, type Detector } from "@/tracking/mediapipe/MediaPipeMotionTracker";
 
+const TEST_ASSETS = { wasmPath: "https://test/mediapipe/wasm", poseModels: { full: "https://test/pose_full.task", lite: "https://test/pose_lite.task" }, handModel: "https://test/hand.task" };
+
 class FakeVideo {
   videoWidth = 1280;
   videoHeight = 720;
@@ -57,7 +59,7 @@ describe("MediaPipeMotionTracker — one immutable frame per step", () => {
   it("passes the SAME pinned VideoFrame to pose and hands, then closes it", async () => {
     const poseCalls: unknown[] = [];
     const handCalls: unknown[] = [];
-    const tracker = new MediaPipeMotionTracker({}, {
+    const tracker = new MediaPipeMotionTracker({ assets: TEST_ASSETS }, {
       pose: fakeDetector<MPPoseResult>(syntheticPose(), poseCalls),
       hands: fakeDetector<MPHandResult>(handResult(syntheticHand({ x: 0.65, y: 0.58 }, "Left")), handCalls),
     });
@@ -72,7 +74,7 @@ describe("MediaPipeMotionTracker — one immutable frame per step", () => {
   });
 
   it("releases the frame even when a detector throws", async () => {
-    const tracker = new MediaPipeMotionTracker({}, {
+    const tracker = new MediaPipeMotionTracker({ assets: TEST_ASSETS }, {
       pose: fakeDetector<MPPoseResult>(null, []),
       hands: fakeDetector<MPHandResult>(null, [], { throws: true }),
     });
@@ -84,7 +86,7 @@ describe("MediaPipeMotionTracker — one immutable frame per step", () => {
     delete g.VideoFrame;
     const calls: unknown[] = [];
     const video = new FakeVideo();
-    const tracker = new MediaPipeMotionTracker({}, {
+    const tracker = new MediaPipeMotionTracker({ assets: TEST_ASSETS }, {
       pose: fakeDetector<MPPoseResult>(null, calls),
       hands: fakeDetector<MPHandResult>(null, calls),
     });
@@ -94,7 +96,7 @@ describe("MediaPipeMotionTracker — one immutable frame per step", () => {
   });
 
   it("can be disabled by option (shareFrame: false)", async () => {
-    const tracker = new MediaPipeMotionTracker({ shareFrame: false }, {
+    const tracker = new MediaPipeMotionTracker({ assets: TEST_ASSETS, shareFrame: false }, {
       pose: fakeDetector<MPPoseResult>(null, []),
       hands: fakeDetector<MPHandResult>(null, []),
     });
@@ -104,7 +106,7 @@ describe("MediaPipeMotionTracker — one immutable frame per step", () => {
   });
 
   it("resetSession() restarts hand tracks (new track ids, age 1)", async () => {
-    const tracker = new MediaPipeMotionTracker({}, {
+    const tracker = new MediaPipeMotionTracker({ assets: TEST_ASSETS }, {
       pose: fakeDetector<MPPoseResult>(null, []),
       hands: fakeDetector<MPHandResult>(handResult(syntheticHand({ x: 0.7, y: 0.5 }, "Right")), []),
     });

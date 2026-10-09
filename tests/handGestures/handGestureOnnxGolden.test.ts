@@ -10,8 +10,8 @@ import * as ort from "onnxruntime-web";
 import { beforeAll, describe, expect, it } from "vitest";
 import { HAND_GESTURES_V1_LABELS } from "@/perception/handGestures/model/contract";
 
-const MODEL = "public/models/hand-gestures/hand_gesture_mlp_v1.onnx";
-const META = JSON.parse(readFileSync("public/models/hand-gestures/hand_gesture_mlp_v1.metadata.json", "utf8"));
+const MODEL = "assets/models/hand-gestures/hand_gesture_mlp_v1.onnx";
+const META = JSON.parse(readFileSync("assets/models/hand-gestures/hand_gesture_mlp_v1.metadata.json", "utf8"));
 const FEATURES = JSON.parse(readFileSync("tests/fixtures/hand-gestures/runtime-features.json", "utf8")).cases as { name: string; features: number[] }[];
 const GOLDEN = JSON.parse(readFileSync("tests/fixtures/hand-gestures/golden-logits.json", "utf8")) as {
   modelSha256: string; tolerance: number; cases: { name: string; logits: number[]; top1: string }[];

@@ -7,7 +7,7 @@ import { rawBody, rawFrame } from "../fixtures/raw";
 import { CanonicalObservationBuffer } from "@/perception/adapters/CanonicalObservationBuffer";
 import { summarizeBodyWindow } from "@/perception/bodyActions/model/windowDiagnostics";
 import { CONSERVATIVE_DECISION_SETTINGS, DEFAULT_DECISION_SETTINGS } from "@/perception/bodyActions/model/decision";
-const metadata = JSON.parse(readFileSync("public/models/body-actions-v1/body_action_lstm_v1.metadata.json", "utf8"));
+const metadata = JSON.parse(readFileSync("assets/models/body-actions-v1/body_action_lstm_v1.metadata.json", "utf8"));
 const output = (): InferenceOutput => ({ logits: Float32Array.from({ length: 17 }, (_, i) => i === 9 ? 9 : 0), dims: [1, 17], latencyMs: 3 });
 const flush = async () => { for (let i = 0; i < 10; i++) await Promise.resolve(); };
 function harness() {

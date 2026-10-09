@@ -9,7 +9,7 @@ import { rawPrediction, softmax, topK } from "@/perception/bodyActions/model/pre
 import type { BodyWindow } from "@/perception/windows";
 import fixture from "../fixtures/body-actions/browser-input.json";
 import source from "../fixtures/body-actions/ntu-parity-windows.json";
-const metadataBytes = readFileSync("public/models/body-actions-v1/body_action_lstm_v1.metadata.json");
+const metadataBytes = readFileSync("assets/models/body-actions-v1/body_action_lstm_v1.metadata.json");
 const metadata = parseBodyActionMetadata(JSON.parse(metadataBytes.toString()));
 const decode = (s: string) => new Float32Array(Uint8Array.from(Buffer.from(s, "base64")).buffer);
 const tensors = (obj: { positions: string; mask: string; root: string; rootMask: string }) => Object.fromEntries((["positions", "mask", "root", "rootMask"] as const).map(key => [key, decode(obj[key])])) as BodyWindow["tensors"];

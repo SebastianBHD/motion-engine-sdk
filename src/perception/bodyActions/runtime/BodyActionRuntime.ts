@@ -10,7 +10,7 @@ import { rawPrediction, type RankedAction, type RawPrediction } from "@/percepti
 import { decide, DEFAULT_DECISION_SETTINGS, emptyDecision, validateDecisionSettings, type DecisionDiagnostics, type DecisionSettings, type DecisionState } from "@/perception/bodyActions/model/decision";
 import { bodyMotionDiagnostics, type BodyMotionDiagnostics } from "@/perception/bodyActions/diagnostics/bodyMotion";
 import { fnv1aFloat32 } from "@/perception/bodyActions/diagnostics/tensorHash";
-import { loadBodyActionMetadata, OnnxBodyActionBackend, type BodyActionBackend } from "./OnnxBodyActionBackend";
+import type { BodyActionBackend } from "./OnnxBodyActionBackend";
 import { snapshotBodySource, type BodySourceDiagnostics } from "./sourceDiagnostics";
 import { RAW_CLEAR_REASONS, type BodyDiagnosticEvent, type BodyDiagnosticListener, type BodyGateDecision, type BodyWindowRecord, type BodyWindowStatus, type RawClearReason, type RawStaleReason } from "../diagnostics/diagnosticEvents";
 import { BODY_ACTION_V1_CAPABILITY, modelEnabledIn } from "../../../runtime/capabilities";
@@ -187,8 +187,8 @@ export class BodyActionRuntime {
   /** Readiness after each observation (stream time), so a window is judged by readiness AS OF its cutoff. */
   private gateHistory: { t: number; status: BodyReadinessStatus }[] = [];
   constructor(
-    private readonly backendFactory: () => BodyActionBackend = () => new OnnxBodyActionBackend(),
-    private readonly loadMetadata: () => Promise<unknown> = loadBodyActionMetadata,
+    private readonly backendFactory: () => BodyActionBackend,
+    private readonly loadMetadata: () => Promise<unknown>,
     private readonly now: () => number = () => performance.now(),
     /** The single authoritative TrackingMode. The runtime reacts to changes; it never stores its own copy. */
     readonly trackingMode: TrackingModeStore = new TrackingModeStore(),

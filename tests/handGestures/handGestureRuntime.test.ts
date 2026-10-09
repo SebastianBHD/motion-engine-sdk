@@ -12,11 +12,13 @@ import { HAND_GESTURES_V1_LABELS } from "@/perception/handGestures/model/contrac
 import { handGestureMetadataProblems, parseHandGestureMetadata } from "@/perception/handGestures/model/metadata";
 import { buildHandGesturePrediction, rankHandGestures, stableSoftmax, summarizeHandGestureInput } from "@/perception/handGestures/model/prediction";
 import { buildHandGestureStaticFeatures } from "@/perception/handGestures/model/hand2DFeatures";
-import { HAND_GESTURE_MODEL_URL, type HandGestureBackend, type HandGestureInferenceOutput, OnnxHandGestureBackend, type WorkerLike } from "@/perception/handGestures/runtime/OnnxHandGestureBackend";
+import { type HandGestureBackend, type HandGestureInferenceOutput, OnnxHandGestureBackend, type WorkerLike } from "@/perception/handGestures/runtime/OnnxHandGestureBackend";
 import { HandGestureRuntime, MAX_RESULT_AGE_MS } from "@/perception/handGestures/runtime/HandGestureRuntime";
 import type { RawHand, RawTrackingFrame } from "@/tracking/types/RawTrackingFrame";
 
-const META_PATH = path.join(__dirname, "../../public/models/hand-gestures/hand_gesture_mlp_v1.metadata.json");
+const HAND_URLS = { workerUrl: "https://test/workers/hand-gesture.worker.mjs", modelUrl: "https://test/models/hand.onnx" };
+
+const META_PATH = path.join(__dirname, "../../assets/models/hand-gestures/hand_gesture_mlp_v1.metadata.json");
 const META = JSON.parse(readFileSync(META_PATH, "utf8"));
 const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 const REAL = readdirSync(path.join(__dirname, "../fixtures/tracker-frames")).filter((f) => f.endsWith(".raw.json")).sort()
@@ -382,10 +384,10 @@ describe("OnnxHandGestureBackend protocol", () => {
 
   it("init sends the model URL, SHA-256, I/O names and contract sizes; run transfers the input buffer", async () => {
     const w = new FakeWorker();
-    const b = new OnnxHandGestureBackend(() => w);
+    const b = new OnnxHandGestureBackend(HAND_URLS, () => w);
     const init = b.initialize(meta);
     const msg = w.posted[0].message;
-    expect(msg).toMatchObject({ kind: "init", modelUrl: HAND_GESTURE_MODEL_URL, modelSha256: META.onnxSha256, inputName: "features", outputName: "logits", featureSize: 92, classCount: 17 });
+    expect(msg).toMatchObject({ kind: "init", modelUrl: HAND_URLS.modelUrl, modelSha256: META.onnxSha256, inputName: "features", outputName: "logits", featureSize: 92, classCount: 17 });
     w.reply({ id: msg.id, ready: true, backend: "wasm", inputShape: ["B", "92"], outputShape: ["B", "17"] });
     expect((await init).backend).toBe("wasm");
     const input = new Float32Array(92);
@@ -401,7 +403,7 @@ describe("OnnxHandGestureBackend protocol", () => {
 
   it("an error reply rejects only that request; a timeout terminates the worker", async () => {
     const w = new FakeWorker();
-    const b = new OnnxHandGestureBackend(() => w, { initMs: 1000, runMs: 10 });
+    const b = new OnnxHandGestureBackend(HAND_URLS, () => w, { initMs: 1000, runMs: 10 });
     const init = b.initialize(meta);
     w.reply({ id: w.posted[0].message.id, ready: true, backend: "wasm", inputShape: null, outputShape: null });
     await init;
@@ -417,7 +419,7 @@ describe("OnnxHandGestureBackend protocol", () => {
 
   it("initialize twice is refused (one worker / session per backend)", async () => {
     const w = new FakeWorker();
-    const b = new OnnxHandGestureBackend(() => w);
+    const b = new OnnxHandGestureBackend(HAND_URLS, () => w);
     const init = b.initialize(meta);
     w.reply({ id: w.posted[0].message.id, ready: true, backend: "wasm", inputShape: null, outputShape: null });
     await init;

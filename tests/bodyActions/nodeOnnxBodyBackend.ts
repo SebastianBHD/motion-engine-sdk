@@ -7,7 +7,7 @@ let session: Promise<ort.InferenceSession> | null = null;
 export class NodeOnnxBodyBackend implements BodyActionBackend {
   async initialize() {
     ort.env.wasm.numThreads = 1;
-    session ??= ort.InferenceSession.create(readFileSync("public/models/body-actions-v1/body_action_lstm_v1.onnx"), { executionProviders: ["wasm"], graphOptimizationLevel: "all" });
+    session ??= ort.InferenceSession.create(readFileSync("assets/models/body-actions-v1/body_action_lstm_v1.onnx"), { executionProviders: ["wasm"], graphOptimizationLevel: "all" });
     await session;
   }
   async run(input: Float32Array): Promise<InferenceOutput> {

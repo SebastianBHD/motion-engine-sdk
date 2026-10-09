@@ -8,8 +8,8 @@ import { readFileSync } from "node:fs";
 import * as ort from "onnxruntime-web";
 import { beforeAll, describe, expect, it } from "vitest";
 
-const MODEL = "public/models/body-actions-v1/body_action_lstm_v1.onnx";
-const META = JSON.parse(readFileSync("public/models/body-actions-v1/body_action_lstm_v1.metadata.json", "utf8"));
+const MODEL = "assets/models/body-actions-v1/body_action_lstm_v1.onnx";
+const META = JSON.parse(readFileSync("assets/models/body-actions-v1/body_action_lstm_v1.metadata.json", "utf8"));
 const INPUT = JSON.parse(readFileSync("tests/fixtures/body-actions/browser-input.json", "utf8")) as { cases: { features: string }[] };
 const EXPECTED = JSON.parse(readFileSync("tests/fixtures/body-actions/browser-logits.json", "utf8")) as {
   modelSha256: string; tolerance: number; cases: { name: string; caseIndex: number; logits: number[] }[];

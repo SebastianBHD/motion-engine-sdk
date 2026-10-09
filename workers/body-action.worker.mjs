@@ -1,8 +1,16 @@
-/** Static ES-module worker: kept outside the Next bundle so ORT's WASM loader resolves local assets reliably. */
-import * as ort from "/onnxruntime/ort.wasm.min.mjs";
+/**
+ * Body Actions V1 inference worker (static ES module served from the asset directory, never bundled). ONNX Runtime is
+ * loaded from the sibling onnxruntime/ directory, resolved relative to THIS file, so the whole asset directory can
+ * live under any base URL.
+ *
+ * Protocol (one request in flight; the client enforces it):
+ *   → { kind: "init", modelUrl, modelHash: "sha256:…" }  ← { ready: true } | { error }
+ *   → { kind: "run", input: Float32Array(30 · 64) }       ← { logits, dims: [1, 17], latencyMs } | { error }
+ */
+import * as ort from "../onnxruntime/ort.wasm.min.mjs";
 ort.env.wasm.numThreads = 1;
 ort.env.wasm.proxy = false; // already off the UI thread
-ort.env.wasm.wasmPaths = new URL("/onnxruntime/", self.location.href).href;
+ort.env.wasm.wasmPaths = new URL("../onnxruntime/", import.meta.url).href;
 let session;
 let busy = false;
 self.onmessage = async ({ data }) => {
@@ -10,7 +18,7 @@ self.onmessage = async ({ data }) => {
   busy = true;
   try {
     if (data.kind === "init") {
-      const response = await fetch("/models/body-actions-v1/body_action_lstm_v1.onnx");
+      const response = await fetch(data.modelUrl);
       if (!response.ok) throw new Error(`Model fetch failed: HTTP ${response.status}`);
       const bytes = await response.arrayBuffer();
       const digest = await crypto.subtle.digest("SHA-256", bytes);

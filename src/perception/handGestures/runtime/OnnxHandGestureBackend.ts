@@ -1,5 +1,5 @@
 /**
- * Client of public/hand-gesture.worker.mjs. One worker / one ONNX session for the backend's lifetime (created by
+ * Client of workers/hand-gesture.worker.mjs. One worker / one ONNX session for the backend's lifetime (created by
  * initialize(), never per inference); one request in flight; every request has an id and a timeout. A worker
  * crash or timeout terminates the worker and marks the backend dead (the runtime reports a model error and offers
  * a retry); an error REPLY (e.g. one failed run) rejects only that request.
@@ -8,9 +8,8 @@ import type { HandGestureMetadata } from "@/perception/handGestures/model/metada
 import { HAND_GESTURES_V1_CLASS_COUNT } from "@/perception/handGestures/model/contract";
 import { HAND_GESTURE_FEATURE_SIZE } from "@/perception/handGestures/model/hand2DFeatures";
 
-export const HAND_GESTURE_MODEL_URL = "/models/hand-gestures/hand_gesture_mlp_v1.onnx";
-export const HAND_GESTURE_METADATA_URL = "/models/hand-gestures/hand_gesture_mlp_v1.metadata.json";
-export const HAND_GESTURE_WORKER_URL = "/hand-gesture.worker.mjs";
+/** Where the worker script and the ONNX model are served (resolved from the engine's asset base URL). */
+export type HandGestureBackendUrls = { workerUrl: string; modelUrl: string };
 
 export type HandGestureInferenceOutput = { logits: Float32Array; dims: number[]; inferenceMs: number };
 export type HandGestureBackendInfo = { backend: string; inputShape: string[] | null; outputShape: string[] | null };
@@ -26,8 +25,8 @@ export interface HandGestureBackend {
   dispose(): void;
 }
 
-export async function loadHandGestureMetadata(): Promise<unknown> {
-  const response = await fetch(HAND_GESTURE_METADATA_URL, { signal: AbortSignal.timeout(30_000) });
+export async function loadHandGestureMetadata(url: string): Promise<unknown> {
+  const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
   if (!response.ok) throw new Error(`Hand gesture metadata fetch failed: HTTP ${response.status}`);
   return response.json();
 }
@@ -48,7 +47,8 @@ export class OnnxHandGestureBackend implements HandGestureBackend {
   private nextId = 1;
 
   constructor(
-    private readonly createWorker: () => WorkerLike = () => new Worker(HAND_GESTURE_WORKER_URL, { type: "module" }),
+    private readonly urls: HandGestureBackendUrls,
+    private readonly createWorker: () => WorkerLike = () => new Worker(urls.workerUrl, { type: "module" }),
     private readonly timeouts = { initMs: 30_000, runMs: 5_000 },
   ) {}
 
@@ -73,7 +73,7 @@ export class OnnxHandGestureBackend implements HandGestureBackend {
     const reply = (await this.request(
       {
         kind: "init",
-        modelUrl: HAND_GESTURE_MODEL_URL,
+        modelUrl: this.urls.modelUrl,
         modelSha256: metadata.onnxSha256,
         inputName: metadata.input.name,
         outputName: metadata.output.name,

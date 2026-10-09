@@ -31,12 +31,13 @@ export class MediaPipeMotionTracker implements MotionTracker {
   private lastTimestamp = -1;
 
   constructor(
-    options: Partial<MediaPipeTrackerOptions> = {},
+    options: Partial<MediaPipeTrackerOptions> & Pick<MediaPipeTrackerOptions, "assets">,
     detectors?: { pose: Detector<MPPoseResult>; hands: Detector<MPHandResult> },
   ) {
     const opts = { ...DEFAULT_MEDIAPIPE_OPTIONS, ...options };
-    this.pose = detectors?.pose ?? new MediaPipePoseTracker(opts.poseModel, opts.preferGpu);
-    this.hands = detectors?.hands ?? new MediaPipeHandTracker(opts.preferGpu);
+    const { wasmPath, poseModels, handModel } = opts.assets;
+    this.pose = detectors?.pose ?? new MediaPipePoseTracker(wasmPath, poseModels[opts.poseModel], opts.poseModel, opts.preferGpu);
+    this.hands = detectors?.hands ?? new MediaPipeHandTracker(wasmPath, handModel, opts.preferGpu);
     this.shareFrame = opts.shareFrame;
   }
 

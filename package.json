@@ -3,22 +3,21 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "build:assets": "node scripts/stage-assets.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint",
-    "setup:assets": "node scripts/setup-onnx.mjs && node scripts/setup-assets.mjs",
-    "postinstall": "node scripts/setup-onnx.mjs && node scripts/setup-assets.mjs"
+    "lint": "eslint"
   },
   "dependencies": {
-    "@mediapipe/tasks-vision": "^1.0.1",
-    "onnxruntime-web": "1.30.0"
+    "@mediapipe/tasks-vision": "1.0.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
     "@playwright/test": "1.63.0",
     "@types/node": "^22.20.4",
     "eslint": "^9",
+    "onnxruntime-web": "1.30.0",
     "typescript": "^5",
     "typescript-eslint": "^8.71.1",
     "vitest": "^5.0.1"

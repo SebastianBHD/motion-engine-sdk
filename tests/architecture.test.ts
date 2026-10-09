@@ -224,14 +224,23 @@ describe("architecture boundaries", () => {
     const LOADERS = ["perception/bodyActions/runtime/OnnxBodyActionBackend.ts", "perception/handGestures/runtime/OnnxHandGestureBackend.ts"];
     const hits = all.filter((f) => !LOADERS.includes(f.file) && /\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket\(/.test(f.source));
     expect(hits.map((f) => f.file)).toEqual([]);
-    const handLoader = all.find(f => f.file === "perception/handGestures/runtime/OnnxHandGestureBackend.ts")!.source;
-    expect(handLoader.match(/\bfetch\(/g)).toHaveLength(1);
-    expect(handLoader).toContain("fetch(HAND_GESTURE_METADATA_URL");
-    expect(handLoader).toContain('HAND_GESTURE_METADATA_URL = "/models/hand-gestures/hand_gesture_mlp_v1.metadata.json"');
-    expect(handLoader).not.toMatch(/XMLHttpRequest|sendBeacon|WebSocket\(/);
-    const loader = all.find(f => f.file === "perception/bodyActions/runtime/OnnxBodyActionBackend.ts")!.source;
-    expect(loader.match(/\bfetch\(/g)).toHaveLength(1);
-    expect(loader).toContain('fetch("/models/body-actions-v1/body_action_lstm_v1.metadata.json"');
-    expect(loader).not.toMatch(/XMLHttpRequest|sendBeacon|WebSocket\(/);
+    for (const file of LOADERS) {
+      const loader = all.find((f) => f.file === file)!.source;
+      // exactly one fetch: the model metadata, from the URL the engine resolved from the app's asset base URL
+      expect(loader.match(/\bfetch\(/g)).toHaveLength(1);
+      expect(loader).toMatch(/fetch\(url, \{ signal: AbortSignal\.timeout\(30_000\) \}\)/);
+      expect(loader).not.toMatch(/XMLHttpRequest|sendBeacon|WebSocket\(/);
+    }
+    for (const worker of ["body-action.worker.mjs", "hand-gesture.worker.mjs"]) {
+      const source = readFileSync(path.join(__dirname, "../workers", worker), "utf8");
+      expect(source.match(/\bfetch\(/g)).toEqual(["fetch("]);
+      expect(source).toContain("fetch(data.modelUrl)");
+      expect(source).not.toMatch(/XMLHttpRequest|sendBeacon|WebSocket\(|importScripts|from "\//);
+    }
+  });
+
+  it("every runtime asset URL goes through the asset resolver (no hard-coded root asset paths)", () => {
+    const ROOT_ASSET = /["'`]\/(mediapipe|onnxruntime|models|workers)\/|["'`]\/[\w-]+\.worker\.mjs/;
+    expect(all.filter((f) => ROOT_ASSET.test(code(f.source))).map((f) => f.file)).toEqual([]);
   });
 });

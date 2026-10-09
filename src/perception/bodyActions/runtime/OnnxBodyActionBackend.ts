@@ -5,8 +5,11 @@ export interface BodyActionBackend {
   run(input: Float32Array): Promise<InferenceOutput>;
   dispose(): void;
 }
-export async function loadBodyActionMetadata(): Promise<unknown> {
-  const response = await fetch("/models/body-actions-v1/body_action_lstm_v1.metadata.json", { signal: AbortSignal.timeout(30_000) });
+/** Where the worker script and the ONNX model are served (resolved from the engine's asset base URL). */
+export type BodyActionBackendUrls = { workerUrl: string; modelUrl: string };
+
+export async function loadBodyActionMetadata(url: string): Promise<unknown> {
+  const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
   if (!response.ok) throw new Error(`Metadata fetch failed: HTTP ${response.status}`);
   return response.json();
 }
@@ -14,8 +17,9 @@ export async function loadBodyActionMetadata(): Promise<unknown> {
 export class OnnxBodyActionBackend implements BodyActionBackend {
   private worker: Worker | null = null;
   private pending: { resolve: (value: InferenceOutput) => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout> } | null = null;
+  constructor(private readonly urls: BodyActionBackendUrls) {}
   async initialize(metadata: BodyActionMetadata): Promise<void> {
-    this.worker = new Worker("/body-action.worker.mjs", { type: "module" });
+    this.worker = new Worker(this.urls.workerUrl, { type: "module" });
     this.worker.onmessage = ({ data }) => {
       const p = this.pending;
       if (!p) return;
@@ -26,7 +30,7 @@ export class OnnxBodyActionBackend implements BodyActionBackend {
     };
     this.worker.onerror = event => this.fail(new Error(`ONNX worker failed: ${event.message}`));
     this.worker.onmessageerror = () => this.fail(new Error("ONNX worker message could not be decoded"));
-    await this.request({ kind: "init", modelHash: metadata.modelHash }, [], 30_000);
+    await this.request({ kind: "init", modelUrl: this.urls.modelUrl, modelHash: metadata.modelHash }, [], 30_000);
   }
   run(input: Float32Array): Promise<InferenceOutput> {
     return this.request({ kind: "run", input }, [input.buffer as ArrayBuffer], 10_000);

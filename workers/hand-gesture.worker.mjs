@@ -1,6 +1,6 @@
 /**
- * Hand Gesture MLP V1 inference worker (static ES module, outside the Next bundle — same pattern and the SAME
- * ONNX Runtime assets as body-action.worker.mjs). One session per worker, created once at "init".
+ * Hand Gesture MLP V1 inference worker (static ES module served from the asset directory — same pattern and the SAME
+ * ONNX Runtime assets as body-action.worker.mjs, resolved relative to this file). One session per worker, created once at "init".
  *
  * Protocol (one request in flight; the client enforces it):
  *   → { kind: "init", id, modelUrl, modelSha256, inputName, outputName, featureSize, classCount }
@@ -10,10 +10,10 @@
  * The batch axis is the graph's dynamic B: several hypotheses of one frame run in ONE session.run.
  * The input is the RAW R1 F = 92 vector: feature standardization is embedded in the graph.
  */
-import * as ort from "/onnxruntime/ort.wasm.min.mjs";
+import * as ort from "../onnxruntime/ort.wasm.min.mjs";
 ort.env.wasm.numThreads = 1;
 ort.env.wasm.proxy = false; // already off the UI thread
-ort.env.wasm.wasmPaths = new URL("/onnxruntime/", self.location.href).href;
+ort.env.wasm.wasmPaths = new URL("../onnxruntime/", import.meta.url).href;
 
 let session = null;
 let contract = null;
