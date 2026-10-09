@@ -22,17 +22,24 @@ export class CameraError extends Error {
 
 export type CameraConstraints = {
   deviceId?: string | null;
+  /** Used when no deviceId is given. Default "user". */
+  facingMode?: "user" | "environment";
   width?: number;
   height?: number;
   frameRate?: number;
 };
 
 export class CameraManager {
-  private stream: MediaStream | null = null;
+  private currentStream: MediaStream | null = null;
   private video: HTMLVideoElement | null = null;
 
+  /** The live stream (for a consumer-rendered preview), or null. */
+  get stream(): MediaStream | null {
+    return this.currentStream;
+  }
+
   get active(): boolean {
-    return !!this.stream && this.stream.getVideoTracks().some((t) => t.readyState === "live");
+    return !!this.currentStream && this.currentStream.getVideoTracks().some((t) => t.readyState === "live");
   }
 
   async start(video: HTMLVideoElement, constraints: CameraConstraints = {}): Promise<CameraInfo> {
@@ -44,13 +51,13 @@ export class CameraManager {
     }
     this.stop();
 
-    const { deviceId, width = 1280, height = 720, frameRate = 30 } = constraints;
+    const { deviceId, facingMode = "user", width = 1280, height = 720, frameRate = 30 } = constraints;
     let stream: MediaStream;
     try {
       stream = await navigator.mediaDevices.getUserMedia({
         audio: false,
         video: {
-          ...(deviceId ? { deviceId: { exact: deviceId } } : { facingMode: "user" }),
+          ...(deviceId ? { deviceId: { exact: deviceId } } : { facingMode }),
           width: { ideal: width },
           height: { ideal: height },
           frameRate: { ideal: frameRate },
@@ -60,7 +67,7 @@ export class CameraManager {
       throw toCameraError(err);
     }
 
-    this.stream = stream;
+    this.currentStream = stream;
     this.video = video;
     video.srcObject = stream;
     video.muted = true;
@@ -81,8 +88,8 @@ export class CameraManager {
   }
 
   stop(): void {
-    this.stream?.getTracks().forEach((t) => t.stop());
-    this.stream = null;
+    this.currentStream?.getTracks().forEach((t) => t.stop());
+    this.currentStream = null;
     if (this.video) {
       this.video.pause();
       this.video.srcObject = null;

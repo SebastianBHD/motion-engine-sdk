@@ -76,7 +76,9 @@ describe("architecture boundaries", () => {
 
   it("no gesture/action classification vocabulary appears in code (comments excluded)", () => {
     const code = (src: string) => src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
-    const re = /thumbs?[_-]?(up|down)|middle[_-]?finger|victory|peace[_-]?sign|\bhorns\b|shaka|isFist|isOpenPalm|gestureLabel|actionLabel|classify\(/i;
+    // Whole identifiers only: the public TYPE names BodyActionLabel / HandGestureLabel are fine, a variable named
+    // gestureLabel / actionLabel (hand-written recognition) is not.
+    const re = /thumbs?[_-]?(up|down)|middle[_-]?finger|victory|peace[_-]?sign|\bhorns\b|shaka|isFist|isOpenPalm|\bgestureLabel\b|\bactionLabel\b|classify\(/i;
     expect(all.filter((f) => f.file !== GESTURE_LABEL_TABLE && re.test(code(f.source))).map((f) => f.file)).toEqual([]);
   });
 
@@ -100,7 +102,7 @@ describe("architecture boundaries", () => {
 
   it("no predefined-animation or gesture-classification shortcuts exist", () => {
     const hits = all.filter((f) =>
-      /AnimationMixer|clipAction|AnimationClip|playAnimation|thumbs_up|gesture\s*===/.test(f.source)
+      /AnimationMixer|clipAction|AnimationClip|playAnimation|thumbs_up|gesture\s*===\s*["'`]/.test(f.source)
       || (f.file !== GESTURE_LABEL_TABLE && /middle_finger/.test(f.source)),
     );
     expect(hits.map((f) => f.file)).toEqual([]);

@@ -1,6 +1,5 @@
 import type { MotionObservation } from "@/motion/types";
 import type { RawTrackingFrame } from "@/tracking/types/RawTrackingFrame";
-import type { CanonicalBodyFrame } from "@/perception/canonical/types";
 import { CanonicalObservationBuffer } from "@/perception/adapters/CanonicalObservationBuffer";
 import { BODY_ACTION_SPEC } from "@/perception/bodyActions/model/contract";
 import { parseBodyActionMetadata, type BodyActionMetadata } from "@/perception/bodyActions/model/metadata";
@@ -186,6 +185,8 @@ export class BodyActionRuntime {
   private gate = new BodyReadinessGate();
   /** Readiness after each observation (stream time), so a window is judged by readiness AS OF its cutoff. */
   private gateHistory: { t: number; status: BodyReadinessStatus }[] = [];
+  /** Subscription to the shared TrackingModeStore; released by dispose() (the store usually outlives the runtime). */
+  private unsubscribeMode: (() => void) | null = null;
   constructor(
     private readonly backendFactory: () => BodyActionBackend,
     private readonly loadMetadata: () => Promise<unknown>,
@@ -193,7 +194,7 @@ export class BodyActionRuntime {
     /** The single authoritative TrackingMode. The runtime reacts to changes; it never stores its own copy. */
     readonly trackingMode: TrackingModeStore = new TrackingModeStore(),
   ) {
-    this.trackingMode.subscribe(mode => this.onTrackingMode(mode));
+    this.unsubscribeMode = this.trackingMode.subscribe(mode => this.onTrackingMode(mode));
     this.state = { ...this.state, readiness: this.readinessSnapshot() };
   }
   private get bodyEnabled(): boolean { return modelEnabledIn(BODY_ACTION_V1_CAPABILITY, this.trackingMode.current); }
@@ -204,15 +205,10 @@ export class BodyActionRuntime {
   }
   getSnapshot = (): ActionSnapshot => this.state;
   subscribe = (listener: () => void): (() => void) => { this.listeners.add(listener); return () => { this.listeners.delete(listener); }; };
-  /** Diagnostic observers (recorder). They cannot affect inference; exceptions are swallowed. */
+  /** Internal diagnostic observers (window records; used by the regression tests). They cannot affect inference; exceptions are swallowed. */
   addDiagnosticListener(listener: BodyDiagnosticListener): () => void {
     this.diagnostics.add(listener);
     return () => { this.diagnostics.delete(listener); };
-  }
-  /** Retained canonical history of the current session, so a recording can reproduce windows that started before it. */
-  diagnosticPreroll(): { sessionId: string; anchorMs: number; frames: CanonicalBodyFrame[] } | null {
-    const s = this.buffer.session;
-    return s ? { sessionId: s.sequenceId, anchorMs: s.anchorMs, frames: this.buffer.bodyFrames() } : null;
   }
   private emit(event: BodyDiagnosticEvent) {
     for (const listener of this.diagnostics) { try { listener(event); } catch { /* diagnostics never break inference */ } }
@@ -223,6 +219,7 @@ export class BodyActionRuntime {
   }
   async initialize() {
     if (this.state.modelStatus === "loading" || this.state.modelStatus === "ready") return;
+    this.unsubscribeMode ??= this.trackingMode.subscribe(mode => this.onTrackingMode(mode));
     const generation = ++this.generation;
     this.publish({ modelStatus: "loading", error: null });
     let backend: BodyActionBackend | null = null;
@@ -541,6 +538,8 @@ export class BodyActionRuntime {
   }
   dispose() {
     this.generation++;
+    this.unsubscribeMode?.();
+    this.unsubscribeMode = null;
     this.backend?.dispose();
     this.backend = null;
     this.busy = false;

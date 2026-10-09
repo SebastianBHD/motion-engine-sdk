@@ -40,6 +40,8 @@ export class TrackingRuntime {
     private readonly tracker: MotionTracker,
     private readonly pipeline: MotionPipeline,
     private readonly store: MotionStore,
+    /** Called when a tracking step fails (the loop keeps running with the next frame). */
+    private readonly onError: (error: unknown) => void = () => {},
   ) {}
 
   start(video: HTMLVideoElement): void {
@@ -100,7 +102,7 @@ export class TrackingRuntime {
         this.lastError = null;
       } catch (err) {
         this.lastError = (err as Error)?.message ?? String(err);
-        console.error("[tracking] frame failed", err);
+        this.onError(err);
       } finally {
         this.busy = false;
       }

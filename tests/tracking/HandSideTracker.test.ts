@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { toDisplayPoint } from "@/overlay/presentation";
+import { imageToViewport } from "@/output/viewport";
 import { bodyWithWrists, candidate, IMAGE, setBodyHand } from "../fixtures/hands";
 import { HAND_SIDE_TRACKING, HandSideTracker } from "@/tracking/HandSideTracker";
 
@@ -138,8 +138,9 @@ describe("HandSideTracker — timeout and reset", () => {
 describe("presentation mirroring is presentation-only", () => {
   it("mirroring changes drawn pixels, never the anatomical side", () => {
     const hand = new HandSideTracker().assign([candidate({ x: 0.75, y: 0.5 }, "left")], null, 0, IMAGE)[0];
-    const plain = toDisplayPoint(hand.keypoints.wrist.image, 1280, 720, false);
-    const mirrored = toDisplayPoint(hand.keypoints.wrist.image, 1280, 720, true);
+    const view = { width: 1280, height: 720, sourceWidth: 1280, sourceHeight: 720, fit: "fill" as const };
+    const plain = imageToViewport(hand.keypoints.wrist.image, { ...view, mirrored: false });
+    const mirrored = imageToViewport(hand.keypoints.wrist.image, { ...view, mirrored: true });
     expect(plain.x).toBeCloseTo(0.75 * 1280);
     expect(mirrored.x).toBeCloseTo(0.25 * 1280);
     expect(mirrored.y).toBeCloseTo(plain.y);

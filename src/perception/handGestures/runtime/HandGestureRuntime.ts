@@ -21,7 +21,7 @@ import { type HandGestureMetadata, parseHandGestureMetadata } from "@/perception
 import { buildHandGesturePrediction, type HandGestureInputSummary, type HandGesturePrediction, type HandGestureTimings, splitBatchLogits, summarizeHandGestureInput } from "@/perception/handGestures/model/prediction";
 import { buildHandGestureStaticFeatures, HAND_GESTURE_FEATURE_SIZE } from "@/perception/handGestures/model/hand2DFeatures";
 import type { Vec2 } from "@/math/types";
-import type { RawTrackingFrame } from "@/tracking/types/RawTrackingFrame";
+import type { HandSide, RawTrackingFrame } from "@/tracking/types/RawTrackingFrame";
 import type { HandGestureBackend, HandGestureBackendInfo } from "./OnnxHandGestureBackend";
 
 export const HAND_GESTURE_DEFAULT_HZ = 12;
@@ -59,6 +59,12 @@ export type HandGestureInputDiagnostics = {
   featureMs: number;
 };
 
+/**
+ * The tracker hand a single-hand hypothesis came from, captured at SUBMISSION (the published `input` may already
+ * describe a newer frame when the result arrives). Labelling only: never part of the model input.
+ */
+export type HandHypothesisSource = { handIndex: number; side: HandSide; trackId: number };
+
 /** One logical inference cycle: every hypothesis of one tracking frame, from one batched ONNX call. */
 export type HandGestureCycle = {
   timestampMs: number;
@@ -67,6 +73,8 @@ export type HandGestureCycle = {
   handA: HandGesturePrediction;
   handB: HandGesturePrediction | null;
   pair: HandGesturePrediction | null;
+  /** Anatomical source of handA / handB (pair has no single source). */
+  sources: { handA: HandHypothesisSource; handB: HandHypothesisSource | null };
   batchSize: number;
   timings: HandGestureTimings;
 };
@@ -268,6 +276,12 @@ export class HandGestureRuntime {
     const batch = new Float32Array(hypotheses.length * HAND_GESTURE_FEATURE_SIZE);
     hypotheses.forEach((h, i) => batch.set(h.features, i * HAND_GESTURE_FEATURE_SIZE));
     const summaries = hypotheses.map((h) => summarizeHandGestureInput(h.features));
+    const sourceOf = (k: 0 | 1): HandHypothesisSource | null => {
+      const s = input.slots[k];
+      const hand = s ? raw.hands[s.handIndex] : undefined;
+      return s && hand ? { handIndex: s.handIndex, side: hand.side, trackId: hand.track.trackId } : null;
+    };
+    const sources = { handA: sourceOf(0)!, handB: hypotheses.length > 1 ? sourceOf(1) : null };
     this.lastSentKey = key;
     this.busy = true;
     this.publish({ inputStatus: "handInput", input, inFlight: true });
@@ -293,7 +307,7 @@ export class HandGestureRuntime {
         const cycle: HandGestureCycle = {
           timestampMs: raw.timestamp, frameIndex: raw.frameIndex, sessionId: raw.sessionId,
           handA: predictions.handA!, handB: predictions.handB ?? null, pair: predictions.pair ?? null,
-          batchSize: hypotheses.length, timings,
+          sources, batchSize: hypotheses.length, timings,
         };
         this.consecutiveErrors = 0;
         this.completions = [...this.completions.filter((t) => arrived - t <= 2000), arrived];
