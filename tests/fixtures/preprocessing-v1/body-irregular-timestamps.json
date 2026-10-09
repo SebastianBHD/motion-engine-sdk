@@ -1,0 +1,760 @@
+{
+  "fixture": "body-irregular-timestamps",
+  "kind": "bodyWindow",
+  "description": "Runtime-like irregular timestamps (anchor 1000.5 ms); left wrist moves linearly in time.",
+  "versions": {
+    "bodySchemaVersion": 1,
+    "handSchemaVersion": 1,
+    "preprocessingVersion": 1
+  },
+  "input": {
+    "anchorMs": 1000.5,
+    "endIndex": 7,
+    "spec": {
+      "length": 6,
+      "stride": 1
+    },
+    "frames": [
+      {
+        "timestampMs": 1000.5,
+        "sequenceId": "seq",
+        "joints": [
+          {
+            "position": [0,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0,0.68,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.18,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.22,0.22,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.24,-0.03,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.18,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.22,0.22,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.24,-0.03,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.09,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.1,-0.43,0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.1,-0.85,-0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.09,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.1,-0.43,0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.1,-0.85,-0.01],
+            "confidence": 1,
+            "valid": true
+          }
+        ],
+        "translation": {
+          "position": [0,0.9,-2.5],
+          "confidence": 1,
+          "valid": true
+        }
+      },
+      {
+        "timestampMs": 1047.5,
+        "sequenceId": "seq",
+        "joints": [
+          {
+            "position": [0,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0,0.68,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.18,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.22,0.22,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.2635,-0.03,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.18,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.22,0.22,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.24,-0.03,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.09,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.1,-0.43,0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.1,-0.85,-0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.09,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.1,-0.43,0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.1,-0.85,-0.01],
+            "confidence": 1,
+            "valid": true
+          }
+        ],
+        "translation": {
+          "position": [0,0.9,-2.5],
+          "confidence": 1,
+          "valid": true
+        }
+      },
+      {
+        "timestampMs": 1091.5,
+        "sequenceId": "seq",
+        "joints": [
+          {
+            "position": [0,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0,0.68,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.18,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.22,0.22,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.2855,-0.03,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.18,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.22,0.22,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.24,-0.03,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.09,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.1,-0.43,0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.1,-0.85,-0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.09,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.1,-0.43,0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.1,-0.85,-0.01],
+            "confidence": 1,
+            "valid": true
+          }
+        ],
+        "translation": {
+          "position": [0,0.9,-2.5],
+          "confidence": 1,
+          "valid": true
+        }
+      },
+      {
+        "timestampMs": 1139.5,
+        "sequenceId": "seq",
+        "joints": [
+          {
+            "position": [0,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0,0.68,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.18,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.22,0.22,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.3095,-0.03,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.18,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.22,0.22,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.24,-0.03,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.09,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.1,-0.43,0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.1,-0.85,-0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.09,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.1,-0.43,0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.1,-0.85,-0.01],
+            "confidence": 1,
+            "valid": true
+          }
+        ],
+        "translation": {
+          "position": [0,0.9,-2.5],
+          "confidence": 1,
+          "valid": true
+        }
+      },
+      {
+        "timestampMs": 1178.5,
+        "sequenceId": "seq",
+        "joints": [
+          {
+            "position": [0,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0,0.68,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.18,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.22,0.22,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.329,-0.03,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.18,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.22,0.22,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.24,-0.03,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.09,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.1,-0.43,0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.1,-0.85,-0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.09,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.1,-0.43,0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.1,-0.85,-0.01],
+            "confidence": 1,
+            "valid": true
+          }
+        ],
+        "translation": {
+          "position": [0,0.9,-2.5],
+          "confidence": 1,
+          "valid": true
+        }
+      },
+      {
+        "timestampMs": 1231.5,
+        "sequenceId": "seq",
+        "joints": [
+          {
+            "position": [0,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0,0.68,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.18,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.22,0.22,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.3555,-0.03,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.18,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.22,0.22,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.24,-0.03,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.09,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.1,-0.43,0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.1,-0.85,-0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.09,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.1,-0.43,0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.1,-0.85,-0.01],
+            "confidence": 1,
+            "valid": true
+          }
+        ],
+        "translation": {
+          "position": [0,0.9,-2.5],
+          "confidence": 1,
+          "valid": true
+        }
+      },
+      {
+        "timestampMs": 1270.5,
+        "sequenceId": "seq",
+        "joints": [
+          {
+            "position": [0,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0,0.68,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.18,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.22,0.22,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.375,-0.03,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.18,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.22,0.22,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.24,-0.03,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.09,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.1,-0.43,0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.1,-0.85,-0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.09,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.1,-0.43,0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.1,-0.85,-0.01],
+            "confidence": 1,
+            "valid": true
+          }
+        ],
+        "translation": {
+          "position": [0,0.9,-2.5],
+          "confidence": 1,
+          "valid": true
+        }
+      }
+    ]
+  },
+  "expected": {
+    "gridIndices": [2,3,4,5,6,7],
+    "timestampsMs": [1067.1666666666667,1100.5,1133.8333333333333,1167.1666666666667,1200.5,1233.8333333333333],
+    "normalization": {
+      "usable": true,
+      "reason": "ok",
+      "scale": 0.36,
+      "scaleSampleCount": 6,
+      "yawEstimated": true,
+      "yawCos": 1,
+      "yawSin": 0,
+      "yawRad": 0
+    },
+    "fill": 1,
+    "tensors": {
+      "positions": [
+        [
+          [0,-1.3888888359069824,0],
+          [0,0,0],
+          [0,0.5,0.0555555559694767],
+          [0.5,0,0],
+          [0.6111111044883728,-0.7777777910232544,0],
+          [0.7592592835426331,-1.4722222089767456,0.0555555559694767],
+          [-0.5,0,0],
+          [-0.6111111044883728,-0.7777777910232544,0],
+          [-0.6666666865348816,-1.4722222089767456,0.0555555559694767],
+          [0.25,-1.3888888359069824,0],
+          [0.2777777910232544,-2.5833332538604736,0.02777777798473835],
+          [0.2777777910232544,-3.75,-0.02777777798473835],
+          [-0.25,-1.3888888359069824,0],
+          [-0.2777777910232544,-2.5833332538604736,0.02777777798473835],
+          [-0.2777777910232544,-3.75,-0.02777777798473835]
+        ],
+        [
+          [0,-1.3888888359069824,0],
+          [0,0,0],
+          [0,0.5,0.0555555559694767],
+          [0.5,0,0],
+          [0.6111111044883728,-0.7777777910232544,0],
+          [0.8055555820465088,-1.4722222089767456,0.0555555559694767],
+          [-0.5,0,0],
+          [-0.6111111044883728,-0.7777777910232544,0],
+          [-0.6666666865348816,-1.4722222089767456,0.0555555559694767],
+          [0.25,-1.3888888359069824,0],
+          [0.2777777910232544,-2.5833332538604736,0.02777777798473835],
+          [0.2777777910232544,-3.75,-0.02777777798473835],
+          [-0.25,-1.3888888359069824,0],
+          [-0.2777777910232544,-2.5833332538604736,0.02777777798473835],
+          [-0.2777777910232544,-3.75,-0.02777777798473835]
+        ],
+        [
+          [0,-1.3888888359069824,0],
+          [0,0,0],
+          [0,0.5,0.0555555559694767],
+          [0.5,0,0],
+          [0.6111111044883728,-0.7777777910232544,0],
+          [0.8518518805503845,-1.4722222089767456,0.0555555559694767],
+          [-0.5,0,0],
+          [-0.6111111044883728,-0.7777777910232544,0],
+          [-0.6666666865348816,-1.4722222089767456,0.0555555559694767],
+          [0.25,-1.3888888359069824,0],
+          [0.2777777910232544,-2.5833332538604736,0.02777777798473835],
+          [0.2777777910232544,-3.75,-0.02777777798473835],
+          [-0.25,-1.3888888359069824,0],
+          [-0.2777777910232544,-2.5833332538604736,0.02777777798473835],
+          [-0.2777777910232544,-3.75,-0.02777777798473835]
+        ],
+        [
+          [0,-1.3888888359069824,0],
+          [0,0,0],
+          [0,0.5,0.0555555559694767],
+          [0.5,0,0],
+          [0.6111111044883728,-0.7777777910232544,0],
+          [0.8981481194496155,-1.4722222089767456,0.0555555559694767],
+          [-0.5,0,0],
+          [-0.6111111044883728,-0.7777777910232544,0],
+          [-0.6666666865348816,-1.4722222089767456,0.0555555559694767],
+          [0.25,-1.3888888359069824,0],
+          [0.2777777910232544,-2.5833332538604736,0.02777777798473835],
+          [0.2777777910232544,-3.75,-0.02777777798473835],
+          [-0.25,-1.3888888359069824,0],
+          [-0.2777777910232544,-2.5833332538604736,0.02777777798473835],
+          [-0.2777777910232544,-3.75,-0.02777777798473835]
+        ],
+        [
+          [0,-1.3888888359069824,0],
+          [0,0,0],
+          [0,0.5,0.0555555559694767],
+          [0.5,0,0],
+          [0.6111111044883728,-0.7777777910232544,0],
+          [0.9444444179534912,-1.4722222089767456,0.0555555559694767],
+          [-0.5,0,0],
+          [-0.6111111044883728,-0.7777777910232544,0],
+          [-0.6666666865348816,-1.4722222089767456,0.0555555559694767],
+          [0.25,-1.3888888359069824,0],
+          [0.2777777910232544,-2.5833332538604736,0.02777777798473835],
+          [0.2777777910232544,-3.75,-0.02777777798473835],
+          [-0.25,-1.3888888359069824,0],
+          [-0.2777777910232544,-2.5833332538604736,0.02777777798473835],
+          [-0.2777777910232544,-3.75,-0.02777777798473835]
+        ],
+        [
+          [0,-1.3888888359069824,0],
+          [0,0,0],
+          [0,0.5,0.0555555559694767],
+          [0.5,0,0],
+          [0.6111111044883728,-0.7777777910232544,0],
+          [0.9907407164573669,-1.4722222089767456,0.0555555559694767],
+          [-0.5,0,0],
+          [-0.6111111044883728,-0.7777777910232544,0],
+          [-0.6666666865348816,-1.4722222089767456,0.0555555559694767],
+          [0.25,-1.3888888359069824,0],
+          [0.2777777910232544,-2.5833332538604736,0.02777777798473835],
+          [0.2777777910232544,-3.75,-0.02777777798473835],
+          [-0.25,-1.3888888359069824,0],
+          [-0.2777777910232544,-2.5833332538604736,0.02777777798473835],
+          [-0.2777777910232544,-3.75,-0.02777777798473835]
+        ]
+      ],
+      "mask": [
+        [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+        [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+        [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+        [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+        [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+        [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+      ],
+      "root": [
+        [0,-6.167905457075051e-16,0],
+        [0,-6.167905457075051e-16,0],
+        [0,-6.167905457075051e-16,0],
+        [0,-6.167905457075051e-16,0],
+        [0,-6.167905457075051e-16,0],
+        [0,-6.167905457075051e-16,0]
+      ],
+      "rootMask": [1,1,1,1,1,1]
+    }
+  }
+}

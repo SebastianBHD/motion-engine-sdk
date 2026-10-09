@@ -1,0 +1,284 @@
+{
+ "format": "body-actions-v1-canonical",
+ "formatVersion": 1,
+ "content": "CanonicalBody V1 frames of the selected NTU performer — NOT Preprocessing V1 output (no windows, scale, yaw, standardization)",
+ "subset": [
+  "S001C001P001R002A040",
+  "S001C002P001R001A027",
+  "S001C002P001R002A006",
+  "S001C002P001R002A023",
+  "S001C003P002R002A006",
+  "S005C003P015R001A035",
+  "S014C002P017R001A043"
+ ],
+ "dataset": {
+  "name": "body-actions",
+  "version": "1.0.0",
+  "status": "frozen",
+  "manifestSha256": {
+   "actions.json": "c382f43698e407c9646831a7133dfaee71999f08078ace3bd517d833199a7201",
+   "dataset-config.json": "8ae6c529661dd723e233d6b65c51feb5d06aebf252fe30e6817acfecb6ff37db",
+   "train.txt": "12ecb79cbc90b5eae54070e0239ccf6f5d28b460c2201db4a91f650a415d6230",
+   "validation.txt": "cd5119dde2bb6b30391f6821538919c88ed58e46bd090be0df2712c93720d723",
+   "test.txt": "25a319aafe3d05daf875b85ea3ba897cac6ce979e7a2bf3b4a6da0cc3feca151",
+   "excluded.json": "767e3f3ce2db0e7abf240dbb4a5f5fda7214edc267dcceb0d2c73fb107a05cb6",
+   "statistics.json": "b6113af161b8806b8335a3595e8840af8e2790a2718fd50c4d10028a56f5d9c8",
+   "README.md": "ff2d0f0b03273675f223cc938499bdc55ed8991ac63abf86ba4f8e8280aa605d"
+  }
+ },
+ "source": {
+  "dataset": "NTU RGB+D 60",
+  "fps": 30,
+  "timestampMs": "row index within recording * 1000 / 30",
+  "sequenceId": "recording id"
+ },
+ "contracts": {
+  "bodySchemaVersion": 1,
+  "preprocessingVersionExpectedByConsumer": 1,
+  "adapter": {
+   "name": "ntu-adapter-v1",
+   "doc": "docs/ml/ntu-adapter-v1.md",
+   "jointConfidence": {
+    "tracked": 1,
+    "inferred": 0.75
+   },
+   "bodySelection": {
+    "MIN_TRACKED_RECORDS": 5,
+    "MIN_HEIGHT_M": 0.4,
+    "MAX_ASPECT": 1.5,
+    "PERSON_LIKE_MIN_HEIGHT_M": 0.7,
+    "PERSON_LIKE_MAX_ASPECT": 0.9
+   },
+   "mapping": {
+    "pelvis": {
+     "kind": "midpoint",
+     "sources": [
+      "HipLeft",
+      "HipRight"
+     ]
+    },
+    "shoulderCenter": {
+     "kind": "midpoint",
+     "sources": [
+      "ShoulderLeft",
+      "ShoulderRight"
+     ]
+    },
+    "head": {
+     "kind": "joint",
+     "source": "Head"
+    },
+    "leftShoulder": {
+     "kind": "joint",
+     "source": "ShoulderLeft"
+    },
+    "leftElbow": {
+     "kind": "joint",
+     "source": "ElbowLeft"
+    },
+    "leftWrist": {
+     "kind": "joint",
+     "source": "WristLeft"
+    },
+    "rightShoulder": {
+     "kind": "joint",
+     "source": "ShoulderRight"
+    },
+    "rightElbow": {
+     "kind": "joint",
+     "source": "ElbowRight"
+    },
+    "rightWrist": {
+     "kind": "joint",
+     "source": "WristRight"
+    },
+    "leftHip": {
+     "kind": "joint",
+     "source": "HipLeft"
+    },
+    "leftKnee": {
+     "kind": "joint",
+     "source": "KneeLeft"
+    },
+    "leftAnkle": {
+     "kind": "joint",
+     "source": "AnkleLeft"
+    },
+    "rightHip": {
+     "kind": "joint",
+     "source": "HipRight"
+    },
+    "rightKnee": {
+     "kind": "joint",
+     "source": "KneeRight"
+    },
+    "rightAnkle": {
+     "kind": "joint",
+     "source": "AnkleRight"
+    }
+   },
+   "coordinates": "canonical = (−x, y, −z) of Kinect camera space, meters, origin = camera"
+  },
+  "maxInterpolationGapMs": 150
+ },
+ "jointOrder": [
+  "pelvis",
+  "shoulderCenter",
+  "head",
+  "leftShoulder",
+  "leftElbow",
+  "leftWrist",
+  "rightShoulder",
+  "rightElbow",
+  "rightWrist",
+  "leftHip",
+  "leftKnee",
+  "leftAnkle",
+  "rightHip",
+  "rightKnee",
+  "rightAnkle"
+ ],
+ "classes": [
+  {
+   "index": 0,
+   "ntuAction": 6,
+   "ntuCode": "A006",
+   "name": "pick up"
+  },
+  {
+   "index": 1,
+   "ntuAction": 7,
+   "ntuCode": "A007",
+   "name": "throw"
+  },
+  {
+   "index": 2,
+   "ntuAction": 8,
+   "ntuCode": "A008",
+   "name": "sit down"
+  },
+  {
+   "index": 3,
+   "ntuAction": 9,
+   "ntuCode": "A009",
+   "name": "stand up"
+  },
+  {
+   "index": 4,
+   "ntuAction": 10,
+   "ntuCode": "A010",
+   "name": "clapping"
+  },
+  {
+   "index": 5,
+   "ntuAction": 22,
+   "ntuCode": "A022",
+   "name": "cheer up"
+  },
+  {
+   "index": 6,
+   "ntuAction": 23,
+   "ntuCode": "A023",
+   "name": "hand waving"
+  },
+  {
+   "index": 7,
+   "ntuAction": 24,
+   "ntuCode": "A024",
+   "name": "kicking something"
+  },
+  {
+   "index": 8,
+   "ntuAction": 26,
+   "ntuCode": "A026",
+   "name": "hopping"
+  },
+  {
+   "index": 9,
+   "ntuAction": 27,
+   "ntuCode": "A027",
+   "name": "jump up"
+  },
+  {
+   "index": 10,
+   "ntuAction": 31,
+   "ntuCode": "A031",
+   "name": "point to something"
+  },
+  {
+   "index": 11,
+   "ntuAction": 35,
+   "ntuCode": "A035",
+   "name": "nod head / bow"
+  },
+  {
+   "index": 12,
+   "ntuAction": 38,
+   "ntuCode": "A038",
+   "name": "salute"
+  },
+  {
+   "index": 13,
+   "ntuAction": 39,
+   "ntuCode": "A039",
+   "name": "put palms together"
+  },
+  {
+   "index": 14,
+   "ntuAction": 40,
+   "ntuCode": "A040",
+   "name": "cross hands in front"
+  },
+  {
+   "index": 15,
+   "ntuAction": 42,
+   "ntuCode": "A042",
+   "name": "staggering"
+  },
+  {
+   "index": 16,
+   "ntuAction": 43,
+   "ntuCode": "A043",
+   "name": "falling down"
+  }
+ ],
+ "arrays": {
+  "recording_ids": "<U20 [R]",
+  "frame_offsets": "<i8 [R+1] (rows of recording r = frame_offsets[r]:frame_offsets[r+1])",
+  "positions": "<f8 [F,15,3] canonical meters (0 where invalid)",
+  "joint_state": "|u1 [F,15] 0 invalid · 1 Inferred valid (0.75) · 2 Tracked valid (1.0)",
+  "translation": "<f8 [F,3] (0,0,0) = camera origin",
+  "translation_valid": "|u1 [F]",
+  "frame_status": "|u1 [F] 0 observed · 1 noBody · 2 selectedBodyAbsent · 3 bodyNotTracked"
+ },
+ "counts": {
+  "recordings": 7,
+  "train": 6,
+  "validation": 1,
+  "test": 0,
+  "frames": 487,
+  "missingFrames": 1,
+  "validJoints": 7290,
+  "inferredJoints": 1401
+ },
+ "shards": [
+  {
+   "file": "train-00-of-01.npz",
+   "split": "train",
+   "recordings": 6,
+   "frames": 405,
+   "bytes": 137413,
+   "sha256": "c1df00afe937587054d75cac3835485e79e20d5e86fb4a746f4bb4558a261989"
+  },
+  {
+   "file": "validation-00-of-01.npz",
+   "split": "validation",
+   "recordings": 1,
+   "frames": 82,
+   "bytes": 29005,
+   "sha256": "e6fb58060400cc7a9dda48ea981339c5b2bf3d21453c516ebc104dd2af28fa3b"
+  }
+ ],
+ "recordingsJsonSha256": "e2df06e9ed9a7b7735088f4ad175f8eda7f271564283a436521035aad322ef60",
+ "generator": "scripts/ntu/body-actions/export-canonical.ts"
+}

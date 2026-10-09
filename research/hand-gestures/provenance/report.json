@@ -1,0 +1,1892 @@
+{
+ "totals": {
+  "train": {
+   "eligible": 410511,
+   "selected": 366948,
+   "eligibleUsers": 37729,
+   "selectedUsers": 37729
+  },
+  "val": {
+   "eligible": 51959,
+   "selected": 46003,
+   "eligibleUsers": 2811,
+   "selectedUsers": 2811
+  },
+  "test": {
+   "eligible": 84790,
+   "selected": 76357,
+   "eligibleUsers": 4074,
+   "selectedUsers": 4074
+  }
+ },
+ "perClass": {
+  "no_gesture": {
+   "id": 0,
+   "kind": "background",
+   "train": {
+    "candidates": 80066,
+    "removedMissingUser": 208,
+    "removedLeakage": 0,
+    "rejected": 13081,
+    "rejectedByReason": {
+     "ambiguousAssociation": 405,
+     "associatedWithOtherBox": 4,
+     "degenerateGeometry": 70,
+     "noLandmarks": 10465,
+     "unmatchedAssociation": 2137
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 66777,
+    "eligibleByProvenance": {
+     "secondary_no_gesture": 64986,
+     "dedicated_no_gesture": 1791
+    },
+    "eligibleUsers": 10529,
+    "handCount": {
+     "1": 66777,
+     "2": 0
+    },
+    "selected": 23214,
+    "selectedByProvenance": {
+     "secondary_no_gesture": 21423,
+     "dedicated_no_gesture": 1791
+    },
+    "selectedUsers": 10529
+   },
+   "val": {
+    "candidates": 10466,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 1569,
+    "rejectedByReason": {
+     "ambiguousAssociation": 47,
+     "associatedWithOtherBox": 1,
+     "degenerateGeometry": 6,
+     "noLandmarks": 1262,
+     "unmatchedAssociation": 253
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 8897,
+    "eligibleByProvenance": {
+     "secondary_no_gesture": 8674,
+     "dedicated_no_gesture": 223
+    },
+    "eligibleUsers": 770,
+    "handCount": {
+     "1": 8897,
+     "2": 0
+    },
+    "selected": 2941,
+    "selectedByProvenance": {
+     "secondary_no_gesture": 2718,
+     "dedicated_no_gesture": 223
+    },
+    "selectedUsers": 770
+   },
+   "test": {
+    "candidates": 15706,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 2350,
+    "rejectedByReason": {
+     "ambiguousAssociation": 66,
+     "degenerateGeometry": 17,
+     "noLandmarks": 1807,
+     "unmatchedAssociation": 460
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 13356,
+    "eligibleByProvenance": {
+     "secondary_no_gesture": 12770,
+     "dedicated_no_gesture": 586
+    },
+    "eligibleUsers": 2160,
+    "handCount": {
+     "1": 13356,
+     "2": 0
+    },
+    "selected": 4923,
+    "selectedByProvenance": {
+     "secondary_no_gesture": 4337,
+     "dedicated_no_gesture": 586
+    },
+    "selectedUsers": 2160
+   }
+  },
+  "like": {
+   "id": 1,
+   "kind": "singleHand",
+   "train": {
+    "candidates": 23244,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 503,
+    "rejectedByReason": {
+     "ambiguousAssociation": 74,
+     "associatedWithOtherBox": 2,
+     "degenerateGeometry": 3,
+     "multipleGestureBoxes": 3,
+     "noLandmarks": 399,
+     "unmatchedAssociation": 22
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 22741,
+    "eligibleByProvenance": {
+     "gesture": 22741
+    },
+    "eligibleUsers": 7366,
+    "handCount": {
+     "1": 22741,
+     "2": 0
+    },
+    "selected": 22741,
+    "selectedByProvenance": {
+     "gesture": 22741
+    },
+    "selectedUsers": 7366
+   },
+   "val": {
+    "candidates": 3000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 55,
+    "rejectedByReason": {
+     "ambiguousAssociation": 7,
+     "degenerateGeometry": 1,
+     "noLandmarks": 46,
+     "unmatchedAssociation": 1
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 2945,
+    "eligibleByProvenance": {
+     "gesture": 2945
+    },
+    "eligibleUsers": 446,
+    "handCount": {
+     "1": 2945,
+     "2": 0
+    },
+    "selected": 2945,
+    "selectedByProvenance": {
+     "gesture": 2945
+    },
+    "selectedUsers": 446
+   },
+   "test": {
+    "candidates": 5000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 77,
+    "rejectedByReason": {
+     "ambiguousAssociation": 10,
+     "degenerateGeometry": 1,
+     "noLandmarks": 60,
+     "unmatchedAssociation": 6
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 4923,
+    "eligibleByProvenance": {
+     "gesture": 4923
+    },
+    "eligibleUsers": 765,
+    "handCount": {
+     "1": 4923,
+     "2": 0
+    },
+    "selected": 4923,
+    "selectedByProvenance": {
+     "gesture": 4923
+    },
+    "selectedUsers": 765
+   }
+  },
+  "dislike": {
+   "id": 2,
+   "kind": "singleHand",
+   "train": {
+    "candidates": 23624,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 460,
+    "rejectedByReason": {
+     "ambiguousAssociation": 53,
+     "degenerateGeometry": 6,
+     "noLandmarks": 385,
+     "unmatchedAssociation": 16
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 23164,
+    "eligibleByProvenance": {
+     "gesture": 23164
+    },
+    "eligibleUsers": 7476,
+    "handCount": {
+     "1": 23164,
+     "2": 0
+    },
+    "selected": 23164,
+    "selectedByProvenance": {
+     "gesture": 23164
+    },
+    "selectedUsers": 7476
+   },
+   "val": {
+    "candidates": 3000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 63,
+    "rejectedByReason": {
+     "ambiguousAssociation": 3,
+     "degenerateGeometry": 1,
+     "noLandmarks": 59
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 2937,
+    "eligibleByProvenance": {
+     "gesture": 2937
+    },
+    "eligibleUsers": 464,
+    "handCount": {
+     "1": 2937,
+     "2": 0
+    },
+    "selected": 2937,
+    "selectedByProvenance": {
+     "gesture": 2937
+    },
+    "selectedUsers": 464
+   },
+   "test": {
+    "candidates": 5000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 77,
+    "rejectedByReason": {
+     "ambiguousAssociation": 8,
+     "noLandmarks": 68,
+     "unmatchedAssociation": 1
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 4923,
+    "eligibleByProvenance": {
+     "gesture": 4923
+    },
+    "eligibleUsers": 756,
+    "handCount": {
+     "1": 4923,
+     "2": 0
+    },
+    "selected": 4923,
+    "selectedByProvenance": {
+     "gesture": 4923
+    },
+    "selectedUsers": 756
+   }
+  },
+  "fist": {
+   "id": 3,
+   "kind": "singleHand",
+   "train": {
+    "candidates": 23543,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 748,
+    "rejectedByReason": {
+     "ambiguousAssociation": 2,
+     "noLandmarks": 719,
+     "unmatchedAssociation": 27
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 22795,
+    "eligibleByProvenance": {
+     "gesture": 22795
+    },
+    "eligibleUsers": 7912,
+    "handCount": {
+     "1": 22795,
+     "2": 0
+    },
+    "selected": 22795,
+    "selectedByProvenance": {
+     "gesture": 22795
+    },
+    "selectedUsers": 7912
+   },
+   "val": {
+    "candidates": 3000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 79,
+    "rejectedByReason": {
+     "ambiguousAssociation": 1,
+     "noLandmarks": 77,
+     "unmatchedAssociation": 1
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 2921,
+    "eligibleByProvenance": {
+     "gesture": 2921
+    },
+    "eligibleUsers": 466,
+    "handCount": {
+     "1": 2921,
+     "2": 0
+    },
+    "selected": 2921,
+    "selectedByProvenance": {
+     "gesture": 2921
+    },
+    "selectedUsers": 466
+   },
+   "test": {
+    "candidates": 5000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 125,
+    "rejectedByReason": {
+     "noLandmarks": 123,
+     "unmatchedAssociation": 2
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 4875,
+    "eligibleByProvenance": {
+     "gesture": 4875
+    },
+    "eligibleUsers": 772,
+    "handCount": {
+     "1": 4875,
+     "2": 0
+    },
+    "selected": 4875,
+    "selectedByProvenance": {
+     "gesture": 4875
+    },
+    "selectedUsers": 772
+   }
+  },
+  "palm": {
+   "id": 4,
+   "kind": "singleHand",
+   "train": {
+    "candidates": 23710,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 66,
+    "rejectedByReason": {
+     "ambiguousAssociation": 15,
+     "noLandmarks": 51
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 23644,
+    "eligibleByProvenance": {
+     "gesture": 23644
+    },
+    "eligibleUsers": 7775,
+    "handCount": {
+     "1": 23644,
+     "2": 0
+    },
+    "selected": 23644,
+    "selectedByProvenance": {
+     "gesture": 23644
+    },
+    "selectedUsers": 7775
+   },
+   "val": {
+    "candidates": 3000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 10,
+    "rejectedByReason": {
+     "ambiguousAssociation": 5,
+     "noLandmarks": 4,
+     "unmatchedAssociation": 1
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 2990,
+    "eligibleByProvenance": {
+     "gesture": 2990
+    },
+    "eligibleUsers": 480,
+    "handCount": {
+     "1": 2990,
+     "2": 0
+    },
+    "selected": 2990,
+    "selectedByProvenance": {
+     "gesture": 2990
+    },
+    "selectedUsers": 480
+   },
+   "test": {
+    "candidates": 5000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 10,
+    "rejectedByReason": {
+     "ambiguousAssociation": 1,
+     "noLandmarks": 9
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 4990,
+    "eligibleByProvenance": {
+     "gesture": 4990
+    },
+    "eligibleUsers": 773,
+    "handCount": {
+     "1": 4990,
+     "2": 0
+    },
+    "selected": 4990,
+    "selectedByProvenance": {
+     "gesture": 4990
+    },
+    "selectedUsers": 773
+   }
+  },
+  "peace": {
+   "id": 5,
+   "kind": "singleHand",
+   "train": {
+    "candidates": 23801,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 378,
+    "rejectedByReason": {
+     "ambiguousAssociation": 11,
+     "noLandmarks": 364,
+     "unmatchedAssociation": 3
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 23423,
+    "eligibleByProvenance": {
+     "gesture": 23423
+    },
+    "eligibleUsers": 8010,
+    "handCount": {
+     "1": 23423,
+     "2": 0
+    },
+    "selected": 23423,
+    "selectedByProvenance": {
+     "gesture": 23423
+    },
+    "selectedUsers": 8010
+   },
+   "val": {
+    "candidates": 3000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 49,
+    "rejectedByReason": {
+     "ambiguousAssociation": 6,
+     "noLandmarks": 42,
+     "unmatchedAssociation": 1
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 2951,
+    "eligibleByProvenance": {
+     "gesture": 2951
+    },
+    "eligibleUsers": 470,
+    "handCount": {
+     "1": 2951,
+     "2": 0
+    },
+    "selected": 2951,
+    "selectedByProvenance": {
+     "gesture": 2951
+    },
+    "selectedUsers": 470
+   },
+   "test": {
+    "candidates": 5000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 53,
+    "rejectedByReason": {
+     "ambiguousAssociation": 4,
+     "noLandmarks": 47,
+     "unmatchedAssociation": 2
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 4947,
+    "eligibleByProvenance": {
+     "gesture": 4947
+    },
+    "eligibleUsers": 766,
+    "handCount": {
+     "1": 4947,
+     "2": 0
+    },
+    "selected": 4947,
+    "selectedByProvenance": {
+     "gesture": 4947
+    },
+    "selectedUsers": 766
+   }
+  },
+  "ok": {
+   "id": 6,
+   "kind": "singleHand",
+   "train": {
+    "candidates": 23153,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 128,
+    "rejectedByReason": {
+     "ambiguousAssociation": 27,
+     "associatedWithOtherBox": 1,
+     "noLandmarks": 97,
+     "unmatchedAssociation": 3
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 23025,
+    "eligibleByProvenance": {
+     "gesture": 23025
+    },
+    "eligibleUsers": 7248,
+    "handCount": {
+     "1": 23025,
+     "2": 0
+    },
+    "selected": 23025,
+    "selectedByProvenance": {
+     "gesture": 23025
+    },
+    "selectedUsers": 7248
+   },
+   "val": {
+    "candidates": 3000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 15,
+    "rejectedByReason": {
+     "ambiguousAssociation": 11,
+     "noLandmarks": 4
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 2985,
+    "eligibleByProvenance": {
+     "gesture": 2985
+    },
+    "eligibleUsers": 479,
+    "handCount": {
+     "1": 2985,
+     "2": 0
+    },
+    "selected": 2985,
+    "selectedByProvenance": {
+     "gesture": 2985
+    },
+    "selectedUsers": 479
+   },
+   "test": {
+    "candidates": 5000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 14,
+    "rejectedByReason": {
+     "ambiguousAssociation": 3,
+     "noLandmarks": 11
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 4986,
+    "eligibleByProvenance": {
+     "gesture": 4986
+    },
+    "eligibleUsers": 769,
+    "handCount": {
+     "1": 4986,
+     "2": 0
+    },
+    "selected": 4986,
+    "selectedByProvenance": {
+     "gesture": 4986
+    },
+    "selectedUsers": 769
+   }
+  },
+  "point": {
+   "id": 7,
+   "kind": "singleHand",
+   "train": {
+    "candidates": 29679,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 3056,
+    "rejectedByReason": {
+     "ambiguousAssociation": 25,
+     "associatedWithOtherBox": 1,
+     "degenerateGeometry": 228,
+     "missingGestureBox": 2,
+     "noLandmarks": 2744,
+     "unmatchedAssociation": 56
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 26623,
+    "eligibleByProvenance": {
+     "gesture": 26623
+    },
+    "eligibleUsers": 5183,
+    "handCount": {
+     "1": 26623,
+     "2": 0
+    },
+    "selected": 26623,
+    "selectedByProvenance": {
+     "gesture": 26623
+    },
+    "selectedUsers": 5183
+   },
+   "val": {
+    "candidates": 3000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 266,
+    "rejectedByReason": {
+     "ambiguousAssociation": 1,
+     "degenerateGeometry": 20,
+     "noLandmarks": 238,
+     "unmatchedAssociation": 7
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 2734,
+    "eligibleByProvenance": {
+     "gesture": 2734
+    },
+    "eligibleUsers": 440,
+    "handCount": {
+     "1": 2734,
+     "2": 0
+    },
+    "selected": 2734,
+    "selectedByProvenance": {
+     "gesture": 2734
+    },
+    "selectedUsers": 440
+   },
+   "test": {
+    "candidates": 5000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 464,
+    "rejectedByReason": {
+     "ambiguousAssociation": 4,
+     "degenerateGeometry": 38,
+     "noLandmarks": 417,
+     "unmatchedAssociation": 5
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 4536,
+    "eligibleByProvenance": {
+     "gesture": 4536
+    },
+    "eligibleUsers": 1722,
+    "handCount": {
+     "1": 4536,
+     "2": 0
+    },
+    "selected": 4536,
+    "selectedByProvenance": {
+     "gesture": 4536
+    },
+    "selectedUsers": 1722
+   }
+  },
+  "middle_finger": {
+   "id": 8,
+   "kind": "singleHand",
+   "train": {
+    "candidates": 30034,
+    "removedMissingUser": 777,
+    "removedLeakage": 1,
+    "rejected": 1072,
+    "rejectedByReason": {
+     "ambiguousAssociation": 57,
+     "associatedWithOtherBox": 1,
+     "degenerateGeometry": 51,
+     "multipleGestureBoxes": 3,
+     "noLandmarks": 934,
+     "unmatchedAssociation": 26
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 28184,
+    "eligibleByProvenance": {
+     "gesture": 28184
+    },
+    "eligibleUsers": 6848,
+    "handCount": {
+     "1": 28184,
+     "2": 0
+    },
+    "selected": 28184,
+    "selectedByProvenance": {
+     "gesture": 28184
+    },
+    "selectedUsers": 6848
+   },
+   "val": {
+    "candidates": 3000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 95,
+    "rejectedByReason": {
+     "ambiguousAssociation": 1,
+     "degenerateGeometry": 1,
+     "noLandmarks": 91,
+     "unmatchedAssociation": 2
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 2905,
+    "eligibleByProvenance": {
+     "gesture": 2905
+    },
+    "eligibleUsers": 452,
+    "handCount": {
+     "1": 2905,
+     "2": 0
+    },
+    "selected": 2905,
+    "selectedByProvenance": {
+     "gesture": 2905
+    },
+    "selectedUsers": 452
+   },
+   "test": {
+    "candidates": 5000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 177,
+    "rejectedByReason": {
+     "ambiguousAssociation": 8,
+     "degenerateGeometry": 7,
+     "multipleGestureBoxes": 1,
+     "noLandmarks": 156,
+     "unmatchedAssociation": 5
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 4823,
+    "eligibleByProvenance": {
+     "gesture": 4823
+    },
+    "eligibleUsers": 1606,
+    "handCount": {
+     "1": 4823,
+     "2": 0
+    },
+    "selected": 4823,
+    "selectedByProvenance": {
+     "gesture": 4823
+    },
+    "selectedUsers": 1606
+   }
+  },
+  "rock": {
+   "id": 9,
+   "kind": "singleHand",
+   "train": {
+    "candidates": 24182,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 382,
+    "rejectedByReason": {
+     "ambiguousAssociation": 16,
+     "multipleGestureBoxes": 7,
+     "noLandmarks": 353,
+     "unmatchedAssociation": 6
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 23800,
+    "eligibleByProvenance": {
+     "gesture": 23800
+    },
+    "eligibleUsers": 6830,
+    "handCount": {
+     "1": 23800,
+     "2": 0
+    },
+    "selected": 23800,
+    "selectedByProvenance": {
+     "gesture": 23800
+    },
+    "selectedUsers": 6830
+   },
+   "val": {
+    "candidates": 3000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 50,
+    "rejectedByReason": {
+     "ambiguousAssociation": 4,
+     "multipleGestureBoxes": 1,
+     "noLandmarks": 43,
+     "unmatchedAssociation": 2
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 2950,
+    "eligibleByProvenance": {
+     "gesture": 2950
+    },
+    "eligibleUsers": 423,
+    "handCount": {
+     "1": 2950,
+     "2": 0
+    },
+    "selected": 2950,
+    "selectedByProvenance": {
+     "gesture": 2950
+    },
+    "selectedUsers": 423
+   },
+   "test": {
+    "candidates": 5000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 63,
+    "rejectedByReason": {
+     "ambiguousAssociation": 5,
+     "multipleGestureBoxes": 1,
+     "noLandmarks": 56,
+     "unmatchedAssociation": 1
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 4937,
+    "eligibleByProvenance": {
+     "gesture": 4937
+    },
+    "eligibleUsers": 810,
+    "handCount": {
+     "1": 4937,
+     "2": 0
+    },
+    "selected": 4937,
+    "selectedByProvenance": {
+     "gesture": 4937
+    },
+    "selectedUsers": 810
+   }
+  },
+  "call": {
+   "id": 10,
+   "kind": "singleHand",
+   "train": {
+    "candidates": 20061,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 247,
+    "rejectedByReason": {
+     "ambiguousAssociation": 52,
+     "multipleGestureBoxes": 1,
+     "noLandmarks": 189,
+     "unmatchedAssociation": 5
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 19814,
+    "eligibleByProvenance": {
+     "gesture": 19814
+    },
+    "eligibleUsers": 3586,
+    "handCount": {
+     "1": 19814,
+     "2": 0
+    },
+    "selected": 19814,
+    "selectedByProvenance": {
+     "gesture": 19814
+    },
+    "selectedUsers": 3586
+   },
+   "val": {
+    "candidates": 3000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 34,
+    "rejectedByReason": {
+     "ambiguousAssociation": 1,
+     "noLandmarks": 32,
+     "unmatchedAssociation": 1
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 2966,
+    "eligibleByProvenance": {
+     "gesture": 2966
+    },
+    "eligibleUsers": 1241,
+    "handCount": {
+     "1": 2966,
+     "2": 0
+    },
+    "selected": 2966,
+    "selectedByProvenance": {
+     "gesture": 2966
+    },
+    "selectedUsers": 1241
+   },
+   "test": {
+    "candidates": 5000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 71,
+    "rejectedByReason": {
+     "ambiguousAssociation": 3,
+     "associatedWithOtherBox": 1,
+     "noLandmarks": 64,
+     "unmatchedAssociation": 3
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 4929,
+    "eligibleByProvenance": {
+     "gesture": 4929
+    },
+    "eligibleUsers": 1502,
+    "handCount": {
+     "1": 4929,
+     "2": 0
+    },
+    "selected": 4929,
+    "selectedByProvenance": {
+     "gesture": 4929
+    },
+    "selectedUsers": 1502
+   }
+  },
+  "one": {
+   "id": 11,
+   "kind": "singleHand",
+   "train": {
+    "candidates": 23872,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 354,
+    "rejectedByReason": {
+     "ambiguousAssociation": 17,
+     "degenerateGeometry": 1,
+     "missingGestureBox": 1,
+     "multipleGestureBoxes": 1,
+     "noLandmarks": 325,
+     "unmatchedAssociation": 9
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 23518,
+    "eligibleByProvenance": {
+     "gesture": 23518
+    },
+    "eligibleUsers": 6660,
+    "handCount": {
+     "1": 23518,
+     "2": 0
+    },
+    "selected": 23518,
+    "selectedByProvenance": {
+     "gesture": 23518
+    },
+    "selectedUsers": 6660
+   },
+   "val": {
+    "candidates": 3000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 43,
+    "rejectedByReason": {
+     "ambiguousAssociation": 2,
+     "noLandmarks": 40,
+     "unmatchedAssociation": 1
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 2957,
+    "eligibleByProvenance": {
+     "gesture": 2957
+    },
+    "eligibleUsers": 484,
+    "handCount": {
+     "1": 2957,
+     "2": 0
+    },
+    "selected": 2957,
+    "selectedByProvenance": {
+     "gesture": 2957
+    },
+    "selectedUsers": 484
+   },
+   "test": {
+    "candidates": 5000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 67,
+    "rejectedByReason": {
+     "ambiguousAssociation": 4,
+     "multipleGestureBoxes": 2,
+     "noLandmarks": 59,
+     "unmatchedAssociation": 2
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 4933,
+    "eligibleByProvenance": {
+     "gesture": 4933
+    },
+    "eligibleUsers": 806,
+    "handCount": {
+     "1": 4933,
+     "2": 0
+    },
+    "selected": 4933,
+    "selectedByProvenance": {
+     "gesture": 4933
+    },
+    "selectedUsers": 806
+   }
+  },
+  "four": {
+   "id": 12,
+   "kind": "singleHand",
+   "train": {
+    "candidates": 23436,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 172,
+    "rejectedByReason": {
+     "ambiguousAssociation": 30,
+     "noLandmarks": 137,
+     "unmatchedAssociation": 5
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 23264,
+    "eligibleByProvenance": {
+     "gesture": 23264
+    },
+    "eligibleUsers": 6542,
+    "handCount": {
+     "1": 23264,
+     "2": 0
+    },
+    "selected": 23264,
+    "selectedByProvenance": {
+     "gesture": 23264
+    },
+    "selectedUsers": 6542
+   },
+   "val": {
+    "candidates": 3000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 11,
+    "rejectedByReason": {
+     "ambiguousAssociation": 1,
+     "noLandmarks": 8,
+     "unmatchedAssociation": 2
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 2989,
+    "eligibleByProvenance": {
+     "gesture": 2989
+    },
+    "eligibleUsers": 473,
+    "handCount": {
+     "1": 2989,
+     "2": 0
+    },
+    "selected": 2989,
+    "selectedByProvenance": {
+     "gesture": 2989
+    },
+    "selectedUsers": 473
+   },
+   "test": {
+    "candidates": 5000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 36,
+    "rejectedByReason": {
+     "ambiguousAssociation": 5,
+     "noLandmarks": 31
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 4964,
+    "eligibleByProvenance": {
+     "gesture": 4964
+    },
+    "eligibleUsers": 796,
+    "handCount": {
+     "1": 4964,
+     "2": 0
+    },
+    "selected": 4964,
+    "selectedByProvenance": {
+     "gesture": 4964
+    },
+    "selectedUsers": 796
+   }
+  },
+  "grip": {
+   "id": 13,
+   "kind": "singleHand",
+   "train": {
+    "candidates": 28406,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 1728,
+    "rejectedByReason": {
+     "ambiguousAssociation": 2,
+     "duplicateHand": 1,
+     "noLandmarks": 1696,
+     "unmatchedAssociation": 29
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 26678,
+    "eligibleByProvenance": {
+     "gesture": 26678
+    },
+    "eligibleUsers": 4572,
+    "handCount": {
+     "1": 26678,
+     "2": 0
+    },
+    "selected": 26678,
+    "selectedByProvenance": {
+     "gesture": 26678
+    },
+    "selectedUsers": 4572
+   },
+   "val": {
+    "candidates": 3000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 120,
+    "rejectedByReason": {
+     "noLandmarks": 118,
+     "unmatchedAssociation": 2
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 2880,
+    "eligibleByProvenance": {
+     "gesture": 2880
+    },
+    "eligibleUsers": 473,
+    "handCount": {
+     "1": 2880,
+     "2": 0
+    },
+    "selected": 2880,
+    "selectedByProvenance": {
+     "gesture": 2880
+    },
+    "selectedUsers": 473
+   },
+   "test": {
+    "candidates": 5000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 243,
+    "rejectedByReason": {
+     "ambiguousAssociation": 1,
+     "noLandmarks": 240,
+     "unmatchedAssociation": 2
+    },
+    "twoHandIncomplete": 0,
+    "eligible": 4757,
+    "eligibleByProvenance": {
+     "gesture": 4757
+    },
+    "eligibleUsers": 1714,
+    "handCount": {
+     "1": 4757,
+     "2": 0
+    },
+    "selected": 4757,
+    "selectedByProvenance": {
+     "gesture": 4757
+    },
+    "selectedUsers": 1714
+   }
+  },
+  "hand_heart": {
+   "id": 14,
+   "kind": "twoHand",
+   "train": {
+    "candidates": 21576,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 3357,
+    "rejectedByReason": {
+     "ambiguousAssociation": 140,
+     "associatedWithOtherBox": 17,
+     "degenerateGeometry": 2,
+     "noLandmarks": 3169,
+     "unmatchedAssociation": 29
+    },
+    "twoHandIncomplete": 3357,
+    "eligible": 18219,
+    "eligibleByProvenance": {
+     "gesture": 18219
+    },
+    "eligibleUsers": 3046,
+    "handCount": {
+     "1": 0,
+     "2": 18219
+    },
+    "selected": 18219,
+    "selectedByProvenance": {
+     "gesture": 18219
+    },
+    "selectedUsers": 3046
+   },
+   "val": {
+    "candidates": 3000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 416,
+    "rejectedByReason": {
+     "ambiguousAssociation": 16,
+     "associatedWithOtherBox": 3,
+     "degenerateGeometry": 3,
+     "noLandmarks": 391,
+     "unmatchedAssociation": 3
+    },
+    "twoHandIncomplete": 416,
+    "eligible": 2584,
+    "eligibleByProvenance": {
+     "gesture": 2584
+    },
+    "eligibleUsers": 488,
+    "handCount": {
+     "1": 0,
+     "2": 2584
+    },
+    "selected": 2584,
+    "selectedByProvenance": {
+     "gesture": 2584
+    },
+    "selectedUsers": 488
+   },
+   "test": {
+    "candidates": 5000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 801,
+    "rejectedByReason": {
+     "ambiguousAssociation": 21,
+     "associatedWithOtherBox": 1,
+     "noLandmarks": 771,
+     "unmatchedAssociation": 8
+    },
+    "twoHandIncomplete": 801,
+    "eligible": 4199,
+    "eligibleByProvenance": {
+     "gesture": 4199
+    },
+    "eligibleUsers": 1330,
+    "handCount": {
+     "1": 0,
+     "2": 4199
+    },
+    "selected": 4199,
+    "selectedByProvenance": {
+     "gesture": 4199
+    },
+    "selectedUsers": 1330
+   }
+  },
+  "take_picture": {
+   "id": 15,
+   "kind": "twoHand",
+   "train": {
+    "candidates": 20767,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 10347,
+    "rejectedByReason": {
+     "ambiguousAssociation": 1054,
+     "associatedWithOtherBox": 51,
+     "degenerateGeometry": 6,
+     "duplicateHand": 5,
+     "noLandmarks": 9222,
+     "unmatchedAssociation": 9
+    },
+    "twoHandIncomplete": 10347,
+    "eligible": 10420,
+    "eligibleByProvenance": {
+     "gesture": 10420
+    },
+    "eligibleUsers": 1927,
+    "handCount": {
+     "1": 0,
+     "2": 10420
+    },
+    "selected": 10420,
+    "selectedByProvenance": {
+     "gesture": 10420
+    },
+    "selectedUsers": 1927
+   },
+   "val": {
+    "candidates": 3000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 1239,
+    "rejectedByReason": {
+     "ambiguousAssociation": 145,
+     "associatedWithOtherBox": 6,
+     "degenerateGeometry": 3,
+     "noLandmarks": 1084,
+     "unmatchedAssociation": 1
+    },
+    "twoHandIncomplete": 1239,
+    "eligible": 1761,
+    "eligibleByProvenance": {
+     "gesture": 1761
+    },
+    "eligibleUsers": 336,
+    "handCount": {
+     "1": 0,
+     "2": 1761
+    },
+    "selected": 1761,
+    "selectedByProvenance": {
+     "gesture": 1761
+    },
+    "selectedUsers": 336
+   },
+   "test": {
+    "candidates": 5000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 2436,
+    "rejectedByReason": {
+     "ambiguousAssociation": 296,
+     "associatedWithOtherBox": 17,
+     "degenerateGeometry": 2,
+     "noLandmarks": 2118,
+     "unmatchedAssociation": 3
+    },
+    "twoHandIncomplete": 2436,
+    "eligible": 2564,
+    "eligibleByProvenance": {
+     "gesture": 2564
+    },
+    "eligibleUsers": 985,
+    "handCount": {
+     "1": 0,
+     "2": 2564
+    },
+    "selected": 2564,
+    "selectedByProvenance": {
+     "gesture": 2564
+    },
+    "selectedUsers": 985
+   }
+  },
+  "timeout": {
+   "id": 16,
+   "kind": "twoHand",
+   "train": {
+    "candidates": 21679,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 17257,
+    "rejectedByReason": {
+     "ambiguousAssociation": 872,
+     "associatedWithOtherBox": 368,
+     "duplicateHand": 1,
+     "noLandmarks": 15909,
+     "unmatchedAssociation": 107
+    },
+    "twoHandIncomplete": 17257,
+    "eligible": 4422,
+    "eligibleByProvenance": {
+     "gesture": 4422
+    },
+    "eligibleUsers": 1464,
+    "handCount": {
+     "1": 0,
+     "2": 4422
+    },
+    "selected": 4422,
+    "selectedByProvenance": {
+     "gesture": 4422
+    },
+    "selectedUsers": 1464
+   },
+   "val": {
+    "candidates": 3000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 2393,
+    "rejectedByReason": {
+     "ambiguousAssociation": 136,
+     "associatedWithOtherBox": 69,
+     "noLandmarks": 2173,
+     "unmatchedAssociation": 15
+    },
+    "twoHandIncomplete": 2393,
+    "eligible": 607,
+    "eligibleByProvenance": {
+     "gesture": 607
+    },
+    "eligibleUsers": 233,
+    "handCount": {
+     "1": 0,
+     "2": 607
+    },
+    "selected": 607,
+    "selectedByProvenance": {
+     "gesture": 607
+    },
+    "selectedUsers": 233
+   },
+   "test": {
+    "candidates": 5000,
+    "removedMissingUser": 0,
+    "removedLeakage": 0,
+    "rejected": 3852,
+    "rejectedByReason": {
+     "ambiguousAssociation": 230,
+     "associatedWithOtherBox": 97,
+     "noLandmarks": 3508,
+     "unmatchedAssociation": 17
+    },
+    "twoHandIncomplete": 3852,
+    "eligible": 1148,
+    "eligibleByProvenance": {
+     "gesture": 1148
+    },
+    "eligibleUsers": 625,
+    "handCount": {
+     "1": 0,
+     "2": 1148
+    },
+    "selected": 1148,
+    "selectedByProvenance": {
+     "gesture": 1148
+    },
+    "selectedUsers": 625
+   }
+  }
+ },
+ "rejectedTotals": {
+  "train": {
+   "ambiguousAssociation": 2852,
+   "associatedWithOtherBox": 445,
+   "degenerateGeometry": 367,
+   "duplicateHand": 7,
+   "missingGestureBox": 3,
+   "multipleGestureBoxes": 15,
+   "noLandmarks": 47158,
+   "unmatchedAssociation": 2489
+  },
+  "val": {
+   "ambiguousAssociation": 387,
+   "associatedWithOtherBox": 79,
+   "degenerateGeometry": 35,
+   "multipleGestureBoxes": 1,
+   "noLandmarks": 5712,
+   "unmatchedAssociation": 293
+  },
+  "test": {
+   "ambiguousAssociation": 669,
+   "associatedWithOtherBox": 116,
+   "degenerateGeometry": 65,
+   "multipleGestureBoxes": 4,
+   "noLandmarks": 9545,
+   "unmatchedAssociation": 517
+  },
+  "all": {
+   "ambiguousAssociation": 3908,
+   "associatedWithOtherBox": 640,
+   "degenerateGeometry": 467,
+   "duplicateHand": 7,
+   "missingGestureBox": 3,
+   "multipleGestureBoxes": 20,
+   "noLandmarks": 62415,
+   "unmatchedAssociation": 3299
+  }
+ },
+ "excludedRecordsBySource": {
+  "train": {
+   "grabbing": 28352,
+   "hand_heart2": 23986,
+   "holy": 31402,
+   "little_finger": 28301,
+   "mute": 24349,
+   "peace_inverted": 21849,
+   "stop": 23268,
+   "stop_inverted": 22300,
+   "three": 22721,
+   "three2": 21626,
+   "three3": 32354,
+   "three_gun": 29543,
+   "thumb_index": 38995,
+   "thumb_index2": 10916,
+   "two_up": 22688,
+   "two_up_inverted": 21991,
+   "xsign": 30586
+  },
+  "val": {
+   "grabbing": 3000,
+   "hand_heart2": 3000,
+   "holy": 3000,
+   "little_finger": 3000,
+   "mute": 3000,
+   "peace_inverted": 3000,
+   "stop": 3000,
+   "stop_inverted": 3000,
+   "three": 3000,
+   "three2": 3000,
+   "three3": 3000,
+   "three_gun": 3000,
+   "thumb_index": 3000,
+   "thumb_index2": 3000,
+   "two_up": 3000,
+   "two_up_inverted": 3000,
+   "xsign": 3000
+  },
+  "test": {
+   "grabbing": 5000,
+   "hand_heart2": 5000,
+   "holy": 5000,
+   "little_finger": 5000,
+   "mute": 5000,
+   "peace_inverted": 5000,
+   "stop": 5000,
+   "stop_inverted": 5000,
+   "three": 5000,
+   "three2": 5000,
+   "three3": 5000,
+   "three_gun": 5000,
+   "thumb_index": 5000,
+   "thumb_index2": 5000,
+   "two_up": 5000,
+   "two_up_inverted": 5000,
+   "xsign": 5000
+  }
+ },
+ "missingUserRecordsBySource": {
+  "train": {
+   "middle_finger": 777
+  },
+  "val": {},
+  "test": {}
+ },
+ "leakage": {
+  "removedTrainRecordsBySource": {
+   "middle_finger": 1
+  },
+  "users": [
+   "227a878270f058549727f4b10c21eed5"
+  ]
+ },
+ "users": {
+  "allRecords": {
+   "train": 57655,
+   "val": 4209,
+   "test": 4114
+  },
+  "keptRecords": {
+   "train": 39387,
+   "val": 2892,
+   "test": 4111
+  },
+  "intersectionsAfterFiltering": {
+   "train&val": 0,
+   "train&test": 0,
+   "val&test": 0
+  }
+ },
+ "malformedRecords": 0,
+ "foreignBoxes": 0,
+ "noGesture": {
+  "train": {
+   "eligible": {
+    "dedicated": 1791,
+    "secondary": 64986
+   },
+   "selected": {
+    "dedicated": 1791,
+    "secondary": 21423
+   },
+   "eligibleBySourceClass": {
+    "call": 3313,
+    "dislike": 4697,
+    "fist": 3911,
+    "four": 4601,
+    "grip": 7362,
+    "like": 4887,
+    "middle_finger": 6931,
+    "no_gesture": 1791,
+    "ok": 4501,
+    "one": 5102,
+    "palm": 4289,
+    "peace": 4186,
+    "point": 6303,
+    "rock": 4903
+   },
+   "selectedBySourceClass": {
+    "call": 1177,
+    "dislike": 1502,
+    "fist": 1201,
+    "four": 1360,
+    "grip": 2448,
+    "like": 1666,
+    "middle_finger": 2852,
+    "no_gesture": 1791,
+    "ok": 1547,
+    "one": 1600,
+    "palm": 1378,
+    "peace": 1282,
+    "point": 1899,
+    "rock": 1511
+   },
+   "eligibleRowsPerUser": {
+    "n": 10529,
+    "min": 1,
+    "p50": 1,
+    "p90": 10,
+    "p99": 96,
+    "max": 425,
+    "mean": 6.342
+   },
+   "selectedRowsPerUser": {
+    "n": 10529,
+    "min": 1,
+    "p50": 1,
+    "p90": 5,
+    "p99": 8,
+    "max": 13,
+    "mean": 2.205
+   },
+   "sampling": {
+    "budget": 23214,
+    "dedicatedSelected": 1791,
+    "secondaryBudget": 21423,
+    "secondarySelected": 21423
+   }
+  },
+  "val": {
+   "eligible": {
+    "dedicated": 223,
+    "secondary": 8674
+   },
+   "selected": {
+    "dedicated": 223,
+    "secondary": 2718
+   },
+   "eligibleBySourceClass": {
+    "call": 376,
+    "dislike": 679,
+    "fist": 597,
+    "four": 631,
+    "grip": 865,
+    "like": 672,
+    "middle_finger": 904,
+    "no_gesture": 223,
+    "ok": 634,
+    "one": 707,
+    "palm": 589,
+    "peace": 591,
+    "point": 775,
+    "rock": 654
+   },
+   "selectedBySourceClass": {
+    "call": 155,
+    "dislike": 145,
+    "fist": 147,
+    "four": 140,
+    "grip": 398,
+    "like": 164,
+    "middle_finger": 420,
+    "no_gesture": 223,
+    "ok": 174,
+    "one": 164,
+    "palm": 136,
+    "peace": 156,
+    "point": 352,
+    "rock": 167
+   },
+   "eligibleRowsPerUser": {
+    "n": 770,
+    "min": 1,
+    "p50": 2,
+    "p90": 29,
+    "p99": 168,
+    "max": 263,
+    "mean": 11.555
+   },
+   "selectedRowsPerUser": {
+    "n": 770,
+    "min": 1,
+    "p50": 2,
+    "p90": 12,
+    "p99": 15,
+    "max": 17,
+    "mean": 3.819
+   },
+   "sampling": {
+    "budget": 2941,
+    "dedicatedSelected": 223,
+    "secondaryBudget": 2718,
+    "secondarySelected": 2718
+   }
+  },
+  "test": {
+   "eligible": {
+    "dedicated": 586,
+    "secondary": 12770
+   },
+   "selected": {
+    "dedicated": 586,
+    "secondary": 4337
+   },
+   "eligibleBySourceClass": {
+    "call": 844,
+    "dislike": 941,
+    "fist": 831,
+    "four": 899,
+    "grip": 1405,
+    "like": 1001,
+    "middle_finger": 1180,
+    "no_gesture": 586,
+    "ok": 926,
+    "one": 924,
+    "palm": 885,
+    "peace": 903,
+    "point": 1133,
+    "rock": 898
+   },
+   "selectedBySourceClass": {
+    "call": 385,
+    "dislike": 193,
+    "fist": 181,
+    "four": 144,
+    "grip": 869,
+    "like": 220,
+    "middle_finger": 788,
+    "no_gesture": 586,
+    "ok": 205,
+    "one": 155,
+    "palm": 147,
+    "peace": 167,
+    "point": 722,
+    "rock": 161
+   },
+   "eligibleRowsPerUser": {
+    "n": 2160,
+    "min": 1,
+    "p50": 2,
+    "p90": 13,
+    "p99": 77,
+    "max": 147,
+    "mean": 6.183
+   },
+   "selectedRowsPerUser": {
+    "n": 2160,
+    "min": 1,
+    "p50": 2,
+    "p90": 4,
+    "p99": 6,
+    "max": 10,
+    "mean": 2.279
+   },
+   "sampling": {
+    "budget": 4923,
+    "dedicatedSelected": 586,
+    "secondaryBudget": 4337,
+    "secondarySelected": 4337
+   }
+  }
+ },
+ "samplingConfig": {
+  "name": "default-v1",
+  "seed": 20261004,
+  "budget": {
+   "kind": "gestureMedianMultiple",
+   "multiple": 1
+  },
+  "dedicated": {
+   "policy": "all"
+  },
+  "secondary": {
+   "order": "userFirst",
+   "stratifyBySourceClass": true
+  }
+ },
+ "featureValidity": {
+  "train": {
+   "eligible": {
+    "rows": 410511,
+    "nan": 0,
+    "inf": 0,
+    "allZero": 0,
+    "maskViolations": 0,
+    "maskSums": {
+     "slotA": 410511,
+     "slotB": 33061,
+     "pair": 33061
+    }
+   },
+   "selected": {
+    "rows": 366948,
+    "nan": 0,
+    "inf": 0,
+    "allZero": 0,
+    "maskViolations": 0,
+    "maskSums": {
+     "slotA": 366948,
+     "slotB": 33061,
+     "pair": 33061
+    }
+   }
+  },
+  "val": {
+   "eligible": {
+    "rows": 51959,
+    "nan": 0,
+    "inf": 0,
+    "allZero": 0,
+    "maskViolations": 0,
+    "maskSums": {
+     "slotA": 51959,
+     "slotB": 4952,
+     "pair": 4952
+    }
+   },
+   "selected": {
+    "rows": 46003,
+    "nan": 0,
+    "inf": 0,
+    "allZero": 0,
+    "maskViolations": 0,
+    "maskSums": {
+     "slotA": 46003,
+     "slotB": 4952,
+     "pair": 4952
+    }
+   }
+  },
+  "test": {
+   "eligible": {
+    "rows": 84790,
+    "nan": 0,
+    "inf": 0,
+    "allZero": 0,
+    "maskViolations": 0,
+    "maskSums": {
+     "slotA": 84790,
+     "slotB": 7911,
+     "pair": 7911
+    }
+   },
+   "selected": {
+    "rows": 76357,
+    "nan": 0,
+    "inf": 0,
+    "allZero": 0,
+    "maskViolations": 0,
+    "maskSums": {
+     "slotA": 76357,
+     "slotB": 7911,
+     "pair": 7911
+    }
+   }
+  }
+ }
+}

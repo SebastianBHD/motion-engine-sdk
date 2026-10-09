@@ -1,0 +1,578 @@
+{
+ "modelId": "body-action-lstm",
+ "modelVersion": "1.0.0",
+ "task": "bodyWindow",
+ "bodySchemaVersion": 1,
+ "preprocessingVersion": 1,
+ "canonicalRateHz": 30,
+ "modelStride": 2,
+ "windowLength": 30,
+ "windowDurationMs": 2000,
+ "bodyJointOrder": [
+  "pelvis",
+  "shoulderCenter",
+  "head",
+  "leftShoulder",
+  "leftElbow",
+  "leftWrist",
+  "rightShoulder",
+  "rightElbow",
+  "rightWrist",
+  "leftHip",
+  "leftKnee",
+  "leftAnkle",
+  "rightHip",
+  "rightKnee",
+  "rightAnkle"
+ ],
+ "inputs": {
+  "input": {
+   "shape": [
+    "B",
+    30,
+    64
+   ],
+   "dtype": "float32"
+  }
+ },
+ "outputs": {
+  "logits": {
+   "shape": [
+    "B",
+    17
+   ],
+   "dtype": "float32",
+   "meaning": "raw logits (apply softmax)"
+  }
+ },
+ "outputLabels": [
+  "pick up",
+  "throw",
+  "sit down",
+  "stand up",
+  "clapping",
+  "cheer up",
+  "hand waving",
+  "kicking something",
+  "hopping",
+  "jump up",
+  "point to something",
+  "nod head / bow",
+  "salute",
+  "put palms together",
+  "cross hands in front",
+  "staggering",
+  "falling down"
+ ],
+ "onnxOpset": 17,
+ "modelHash": "sha256:179fba8015c9d6fef20c8e028160ab81428b33f04445d9eca365d7badf82a697",
+ "architecture": {
+  "type": "LSTM",
+  "input_size": 64,
+  "hidden_size": 128,
+  "num_layers": 2,
+  "bidirectional": false,
+  "dropout_train_only": 0.2,
+  "summary": "per-timestep frame features \u2192 2-layer LSTM \u2192 top-layer output at the last valid timestep \u2192 Linear \u2192 logits",
+  "frameValidityInGraph": "timestep valid \u21d4 any joint-valid column (3, 7, \u2026, 59) > 0"
+ },
+ "dataset": {
+  "name": "body-actions",
+  "version": "1.0.0",
+  "artifactSha256": "b9acc3a55c5afa2e03b1ae105a8c352828917fbeb1ad7607462d6002ecba252d"
+ },
+ "classes": [
+  {
+   "index": 0,
+   "ntuAction": 6,
+   "ntuCode": "A006",
+   "name": "pick up"
+  },
+  {
+   "index": 1,
+   "ntuAction": 7,
+   "ntuCode": "A007",
+   "name": "throw"
+  },
+  {
+   "index": 2,
+   "ntuAction": 8,
+   "ntuCode": "A008",
+   "name": "sit down"
+  },
+  {
+   "index": 3,
+   "ntuAction": 9,
+   "ntuCode": "A009",
+   "name": "stand up"
+  },
+  {
+   "index": 4,
+   "ntuAction": 10,
+   "ntuCode": "A010",
+   "name": "clapping"
+  },
+  {
+   "index": 5,
+   "ntuAction": 22,
+   "ntuCode": "A022",
+   "name": "cheer up"
+  },
+  {
+   "index": 6,
+   "ntuAction": 23,
+   "ntuCode": "A023",
+   "name": "hand waving"
+  },
+  {
+   "index": 7,
+   "ntuAction": 24,
+   "ntuCode": "A024",
+   "name": "kicking something"
+  },
+  {
+   "index": 8,
+   "ntuAction": 26,
+   "ntuCode": "A026",
+   "name": "hopping"
+  },
+  {
+   "index": 9,
+   "ntuAction": 27,
+   "ntuCode": "A027",
+   "name": "jump up"
+  },
+  {
+   "index": 10,
+   "ntuAction": 31,
+   "ntuCode": "A031",
+   "name": "point to something"
+  },
+  {
+   "index": 11,
+   "ntuAction": 35,
+   "ntuCode": "A035",
+   "name": "nod head / bow"
+  },
+  {
+   "index": 12,
+   "ntuAction": 38,
+   "ntuCode": "A038",
+   "name": "salute"
+  },
+  {
+   "index": 13,
+   "ntuAction": 39,
+   "ntuCode": "A039",
+   "name": "put palms together"
+  },
+  {
+   "index": 14,
+   "ntuAction": 40,
+   "ntuCode": "A040",
+   "name": "cross hands in front"
+  },
+  {
+   "index": 15,
+   "ntuAction": 42,
+   "ntuCode": "A042",
+   "name": "staggering"
+  },
+  {
+   "index": 16,
+   "ntuAction": 43,
+   "ntuCode": "A043",
+   "name": "falling down"
+  }
+ ],
+ "numClasses": 17,
+ "T": 30,
+ "modelRateHz": 15,
+ "historySeconds": 2.0,
+ "featureCount": 64,
+ "useRoot": true,
+ "inputEncoding": {
+  "name": "bodyActionsFrameFeaturesV1",
+  "layout": "per CanonicalBody joint [x, y, z, valid] \u00d7 15, then root [x, y, z, valid]; coordinates standardized, valid flags raw",
+  "rawValidColumns": [
+   3,
+   7,
+   11,
+   15,
+   19,
+   23,
+   27,
+   31,
+   35,
+   39,
+   43,
+   47,
+   51,
+   55,
+   59,
+   63
+  ],
+  "frameValidityColumns": [
+   3,
+   7,
+   11,
+   15,
+   19,
+   23,
+   27,
+   31,
+   35,
+   39,
+   43,
+   47,
+   51,
+   55,
+   59
+  ],
+  "standardization": {
+   "appliedBy": "consumer, before ONNX (not in the graph)",
+   "formula": "coordinate' = (coordinate \u2212 mean) / std, then multiplied by its valid flag; valid flags stay raw 0/1",
+   "jointMean": [
+    [
+     0.0196906216442585,
+     -1.419002890586853,
+     -0.3362275958061218
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     -0.01307958085089922,
+     0.705283522605896,
+     0.07194232940673828
+    ],
+    [
+     0.47486430406570435,
+     0.003281051991507411,
+     -1.249257729796227e-05
+    ],
+    [
+     0.5977070927619934,
+     -0.5532717704772949,
+     0.017260730266571045
+    ],
+    [
+     0.5262312293052673,
+     -0.9396528005599976,
+     0.12493892759084702
+    ],
+    [
+     -0.47486430406570435,
+     -0.003281051991507411,
+     1.249257729796227e-05
+    ],
+    [
+     -0.5916299223899841,
+     -0.49056488275527954,
+     0.06068173050880432
+    ],
+    [
+     -0.49791985750198364,
+     -0.7815556526184082,
+     0.2051210254430771
+    ],
+    [
+     0.22436997294425964,
+     -1.4173882007598877,
+     -0.33646270632743835
+    ],
+    [
+     0.2850555181503296,
+     -2.2552192211151123,
+     -0.21677890419960022
+    ],
+    [
+     0.2768175005912781,
+     -3.2456443309783936,
+     -0.5324693322181702
+    ],
+    [
+     -0.18498343229293823,
+     -1.4206056594848633,
+     -0.3359919488430023
+    ],
+    [
+     -0.2530393600463867,
+     -2.2504420280456543,
+     -0.2064063996076584
+    ],
+    [
+     -0.23186084628105164,
+     -3.2377495765686035,
+     -0.5214895606040955
+    ]
+   ],
+   "jointStd": [
+    [
+     0.2998577058315277,
+     0.3601791262626648,
+     0.4075535237789154
+    ],
+    [
+     0.009999999776482582,
+     0.009999999776482582,
+     0.009999999776482582
+    ],
+    [
+     0.17506347596645355,
+     0.2310166209936142,
+     0.2581472396850586
+    ],
+    [
+     0.07386495918035507,
+     0.11943277716636658,
+     0.08049242198467255
+    ],
+    [
+     0.315053790807724,
+     0.40958157181739807,
+     0.37256860733032227
+    ],
+    [
+     0.4798625409603119,
+     0.7971653938293457,
+     0.5684821009635925
+    ],
+    [
+     0.07386495918035507,
+     0.11943277716636658,
+     0.08049242198467255
+    ],
+    [
+     0.3263755738735199,
+     0.4557182490825653,
+     0.40229102969169617
+    ],
+    [
+     0.4867788553237915,
+     0.903655469417572,
+     0.6127946376800537
+    ],
+    [
+     0.30515867471694946,
+     0.3654114902019501,
+     0.4131354093551636
+    ],
+    [
+     0.4507501423358917,
+     0.6890832781791687,
+     0.6631033420562744
+    ],
+    [
+     0.5551469922065735,
+     0.8855440616607666,
+     0.8270933032035828
+    ],
+    [
+     0.3073804974555969,
+     0.3616681396961212,
+     0.4145999252796173
+    ],
+    [
+     0.4587903320789337,
+     0.6895766854286194,
+     0.6728682518005371
+    ],
+    [
+     0.5682350397109985,
+     0.8901455402374268,
+     0.8599537014961243
+    ]
+   ],
+   "rootMean": [
+    1.539859559307466e-11,
+    -2.5570530935714597e-12,
+    -5.437108012082414e-13
+   ],
+   "rootStd": [
+    0.23329082131385803,
+    0.4030880928039551,
+    0.29633480310440063
+   ],
+   "fittedOn": "training draws only",
+   "seed": 1234,
+   "samples": 20000
+  },
+  "source": "Preprocessing V1 body window {length: T, stride: modelStride} \u2192 positions [T,15,3], mask [T,15], root [T,3], rootMask [T]"
+ },
+ "checkpoint": {
+  "path": "body-actions-v1/20260930-033203-baseline/checkpoints/best_lstm.pth",
+  "sha256": "ff1b20b99916539caf2a77ffba7ad1162572d3c355cae68bce829d449d2b1be6",
+  "bestEpoch": 35,
+  "selection": "validation window-level macro-F1"
+ },
+ "metrics": {
+  "validation": {
+   "window": {
+    "n": 6818,
+    "accuracy": 0.8823701965385744,
+    "macro_precision": 0.8582891099736782,
+    "macro_recall": 0.8666055012347076,
+    "macro_f1": 0.8555876612059563,
+    "per_class_recall": [
+     0.9279279279279279,
+     0.8888888888888888,
+     0.9692898272552783,
+     0.9216417910447762,
+     0.7115384615384616,
+     0.8798882681564246,
+     0.47835497835497837,
+     0.8028985507246377,
+     0.9612724757952974,
+     0.9586776859504132,
+     0.72,
+     0.9787798408488063,
+     0.9395604395604396,
+     0.8157894736842105,
+     0.8522727272727273,
+     0.9452861952861953,
+     0.980225988700565
+    ]
+   },
+   "recording": {
+    "n": 2166,
+    "accuracy": 0.8785780240073869,
+    "macro_precision": 0.8790312354672833,
+    "macro_recall": 0.8778963061495414,
+    "macro_f1": 0.877068360559965,
+    "per_class_recall": [
+     0.9609375,
+     0.8760330578512396,
+     0.96875,
+     0.9606299212598425,
+     0.7154471544715447,
+     0.8709677419354839,
+     0.5348837209302325,
+     0.813953488372093,
+     0.9612403100775194,
+     0.9694656488549618,
+     0.7642276422764228,
+     0.9765625,
+     0.9448818897637795,
+     0.813953488372093,
+     0.8692307692307693,
+     0.9618320610687023,
+     0.9612403100775194
+    ]
+   }
+  },
+  "test": {
+   "window": {
+    "n": 16813,
+    "accuracy": 0.854874204484625,
+    "macro_precision": 0.8338025067083185,
+    "macro_recall": 0.8337083335719211,
+    "macro_f1": 0.8313682600716874,
+    "per_class_recall": [
+     0.8712418300653595,
+     0.7511848341232228,
+     0.9378673383711167,
+     0.9148936170212766,
+     0.7065337763012182,
+     0.8506429277942631,
+     0.761854583772392,
+     0.8120713305898491,
+     0.9018441403926234,
+     0.9693053311793215,
+     0.5232067510548524,
+     0.9510548523206751,
+     0.9094138543516874,
+     0.8205607476635514,
+     0.7296511627906976,
+     0.886396526772793,
+     0.8753180661577609
+    ]
+   },
+   "recording": {
+    "n": 4494,
+    "accuracy": 0.8593680462839342,
+    "macro_precision": 0.8650970061127188,
+    "macro_recall": 0.8585955692742627,
+    "macro_f1": 0.8596064845862252,
+    "per_class_recall": [
+     0.9037037037037037,
+     0.7873134328358209,
+     0.9624060150375939,
+     0.9427480916030534,
+     0.7258687258687259,
+     0.8288973384030418,
+     0.7056603773584905,
+     0.8270676691729323,
+     0.9172932330827067,
+     0.9851301115241635,
+     0.6535433070866141,
+     0.9775280898876404,
+     0.9018867924528302,
+     0.8409090909090909,
+     0.7773584905660378,
+     0.9363295880149812,
+     0.9224806201550387
+    ]
+   },
+   "source": "body-actions-v1/20260930-033203-baseline/metrics/test_lstm.json"
+  }
+ },
+ "onnx": {
+  "file": "body_action_lstm_v1.onnx",
+  "bytes": 945228,
+  "opset": 17,
+  "ops": [
+   "Add",
+   "Cast",
+   "Clip",
+   "Concat",
+   "Constant",
+   "ConstantOfShape",
+   "Equal",
+   "Expand",
+   "Flatten",
+   "Gather",
+   "Gemm",
+   "Greater",
+   "LSTM",
+   "Mul",
+   "Range",
+   "ReduceMax",
+   "ReduceSum",
+   "Reshape",
+   "Shape",
+   "Slice",
+   "Squeeze",
+   "Transpose",
+   "Unsqueeze",
+   "Where"
+  ],
+  "dynamicBatch": true
+ },
+ "parity": {
+  "samples": 69,
+  "real_samples": 61,
+  "max_abs_diff": 2.86102294921875e-06,
+  "mean_abs_diff": 3.271522643899516e-07,
+  "argmax_identical": true,
+  "tolerance_max_abs": 0.0001,
+  "batch_sizes_tested": [
+   69,
+   1
+  ],
+  "reference": "PyTorch CPU (checkpoint weights) vs ONNX Runtime CPU"
+ },
+ "trainingMetadata": {
+  "epochs": 40,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "grad_clip_norm": 1.0,
+  "optimizer": "AdamW",
+  "seed": 42,
+  "train_draw_seed": 2026,
+  "torch": "2.11.0+cu128"
+ }
+}

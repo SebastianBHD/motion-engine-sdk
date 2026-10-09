@@ -1,0 +1,57 @@
+{
+  "description": "ML input contract (Phase 1.5). Formulas: docs/perception/phase-1.5.md.",
+  "versions": {
+    "bodySchemaVersion": 1,
+    "handSchemaVersion": 1,
+    "preprocessingVersion": 1
+  },
+  "constants": {
+    "CANONICAL_RATE_HZ": 30,
+    "MAX_INTERPOLATION_GAP_MS": 150,
+    "BODY_NORMALIZATION": {
+      "MIN_SHOULDER_WIDTH_M": 0.15,
+      "MAX_SHOULDER_WIDTH_M": 0.7,
+      "MIN_SCALE_SAMPLE_FRACTION": 0.5,
+      "MIN_YAW_HORIZONTAL_RATIO": 0.2,
+      "MIN_ROOT_SAMPLES": 2
+    },
+    "HAND_NORMALIZATION": {
+      "MIN_PALM_SCALE": 0.000001,
+      "MIN_LONG_AXIS_RATIO": 0.25,
+      "MIN_SPREAD_RATIO": 0.15
+    },
+    "RUNTIME_BODY_MIN_VISIBILITY": 0.5,
+    "RUNTIME_ROOT_MIN_CONFIDENCE": 0.5
+  },
+  "body": {
+    "joints": ["pelvis","shoulderCenter","head","leftShoulder","leftElbow","leftWrist","rightShoulder","rightElbow","rightWrist","leftHip","leftKnee","leftAnkle","rightHip","rightKnee","rightAnkle"],
+    "parents": [-1,0,1,1,3,4,1,6,7,0,9,10,0,12,13]
+  },
+  "hand": {
+    "joints": ["wrist","thumbCmc","thumbMcp","thumbIp","thumbTip","indexMcp","indexPip","indexDip","indexTip","middleMcp","middlePip","middleDip","middleTip","ringMcp","ringPip","ringDip","ringTip","pinkyMcp","pinkyPip","pinkyDip","pinkyTip"],
+    "parents": [-1,0,1,2,3,0,5,6,7,0,9,10,11,0,13,14,15,0,17,18,19],
+    "canonicalHandedness": "right"
+  },
+  "tensors": {
+    "dtype": "float32",
+    "order": "row-major",
+    "bodyWindow": {
+      "positions": ["T",15,3],
+      "mask": ["T",15],
+      "root": ["T",3],
+      "rootMask": ["T"]
+    },
+    "handFrame": {
+      "local": [21,3],
+      "orientation": [6],
+      "handMask": [1]
+    },
+    "handWindow": {
+      "local": ["T",21,3],
+      "orientation": ["T",6],
+      "handMask": ["T"],
+      "wrist": ["T",3],
+      "wristMask": ["T"]
+    }
+  }
+}

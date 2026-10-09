@@ -1,0 +1,226 @@
+{
+ "artifact": "body-actions-v1-training-data",
+ "artifactVersion": 1,
+ "dataset": {
+  "name": "body-actions",
+  "version": "1.0.0"
+ },
+ "canonicalExport": {
+  "format": "body-actions-v1-canonical",
+  "formatVersion": 1
+ },
+ "contracts": {
+  "bodySchemaVersion": 1,
+  "preprocessingVersionExpectedByConsumer": 1,
+  "adapter": {
+   "name": "ntu-adapter-v1",
+   "doc": "docs/ml/ntu-adapter-v1.md",
+   "jointConfidence": {
+    "tracked": 1,
+    "inferred": 0.75
+   },
+   "bodySelection": {
+    "MIN_TRACKED_RECORDS": 5,
+    "MIN_HEIGHT_M": 0.4,
+    "MAX_ASPECT": 1.5,
+    "PERSON_LIKE_MIN_HEIGHT_M": 0.7,
+    "PERSON_LIKE_MAX_ASPECT": 0.9
+   },
+   "mapping": {
+    "pelvis": {
+     "kind": "midpoint",
+     "sources": [
+      "HipLeft",
+      "HipRight"
+     ]
+    },
+    "shoulderCenter": {
+     "kind": "midpoint",
+     "sources": [
+      "ShoulderLeft",
+      "ShoulderRight"
+     ]
+    },
+    "head": {
+     "kind": "joint",
+     "source": "Head"
+    },
+    "leftShoulder": {
+     "kind": "joint",
+     "source": "ShoulderLeft"
+    },
+    "leftElbow": {
+     "kind": "joint",
+     "source": "ElbowLeft"
+    },
+    "leftWrist": {
+     "kind": "joint",
+     "source": "WristLeft"
+    },
+    "rightShoulder": {
+     "kind": "joint",
+     "source": "ShoulderRight"
+    },
+    "rightElbow": {
+     "kind": "joint",
+     "source": "ElbowRight"
+    },
+    "rightWrist": {
+     "kind": "joint",
+     "source": "WristRight"
+    },
+    "leftHip": {
+     "kind": "joint",
+     "source": "HipLeft"
+    },
+    "leftKnee": {
+     "kind": "joint",
+     "source": "KneeLeft"
+    },
+    "leftAnkle": {
+     "kind": "joint",
+     "source": "AnkleLeft"
+    },
+    "rightHip": {
+     "kind": "joint",
+     "source": "HipRight"
+    },
+    "rightKnee": {
+     "kind": "joint",
+     "source": "KneeRight"
+    },
+    "rightAnkle": {
+     "kind": "joint",
+     "source": "AnkleRight"
+    }
+   },
+   "coordinates": "canonical = (\u2212x, y, \u2212z) of Kinect camera space, meters, origin = camera"
+  },
+  "maxInterpolationGapMs": 150,
+  "note": "canonical frames; Preprocessing V1 is applied by python/preprocessing_v1.py"
+ },
+ "counts": {
+  "recordings": 15327,
+  "train": 8667,
+  "validation": 2166,
+  "test": 4494,
+  "frames": 1056805,
+  "evaluationWindows": {
+   "train": 25491,
+   "validation": 6818,
+   "test": 16813
+  }
+ },
+ "python": {
+  "modules": [
+   "window_policy.py",
+   "preprocessing_v1.py",
+   "canonical_store.py",
+   "body_actions_dataset.py"
+  ],
+  "entryPoint": "body_actions_dataset.BodyActionsV1(DATASET_ROOT)"
+ },
+ "files": {
+  "README.md": {
+   "bytes": 1462,
+   "sha256": "effbcaadbc52bc976fe7db71ffa7a0b409d5f8db812ce082eb6c3bb7a7493ead"
+  },
+  "canonical/export.json": {
+   "bytes": 7731,
+   "sha256": "ad0e2afeb0ca3ab5007bfe3cd94be9dfed35d79d36049dc49ad41be4036662a0"
+  },
+  "canonical/recordings.json": {
+   "bytes": 5102175,
+   "sha256": "c692245c621c7bfcd18ac3301a6c79278c96b7006442edaae668c89ff6d87e95"
+  },
+  "canonical/test-00-of-03.npz": {
+   "bytes": 37413716,
+   "sha256": "765490a906979a06615f45f0621715fa8f847e8d09dd49f35eecb3cd3451dd93"
+  },
+  "canonical/test-01-of-03.npz": {
+   "bytes": 36774610,
+   "sha256": "2cadf3ebf48e032cf6797f86324e3a51084ef53873ea045f4a8cf949df22ea84"
+  },
+  "canonical/test-02-of-03.npz": {
+   "bytes": 34720799,
+   "sha256": "21d1eada133d83fbeaf9a14d06578b22b854103982786337aa3479403a084a11"
+  },
+  "canonical/train-00-of-05.npz": {
+   "bytes": 39678614,
+   "sha256": "0e9bdd11a23f89c34aa6f60628dd5bd1edb30291939a11dfbc5f8293ced5a188"
+  },
+  "canonical/train-01-of-05.npz": {
+   "bytes": 38013649,
+   "sha256": "b14e08a61a104fd0ecdf1bd15715db6284556bcff849d736efc8e338a8f15fa3"
+  },
+  "canonical/train-02-of-05.npz": {
+   "bytes": 40671664,
+   "sha256": "31aef52d87ab0a724020b52a664eac6990fe75a0e6a06ef8b613223437c15c36"
+  },
+  "canonical/train-03-of-05.npz": {
+   "bytes": 38198006,
+   "sha256": "60a2d460ddf879e7105ae3425f8a16aae1ca209a09618fcdf1c3b19d70f52d58"
+  },
+  "canonical/train-04-of-05.npz": {
+   "bytes": 36507066,
+   "sha256": "cc2cfcf1e04a8f68dcee0c22e62483fb08dea04a3cade9de0ff60fa3db87781a"
+  },
+  "canonical/validation-00-of-02.npz": {
+   "bytes": 25443137,
+   "sha256": "4fb5cf215c86ba08059349721c558a781687d47572afcebcfa88e3afb3b09c09"
+  },
+  "canonical/validation-01-of-02.npz": {
+   "bytes": 24217629,
+   "sha256": "36cc0200ce70f4e5b43bd03ec696e9982d766603295aca7620db08d76e6b0ca9"
+  },
+  "manifests/README.md": {
+   "bytes": 423,
+   "sha256": "ff2d0f0b03273675f223cc938499bdc55ed8991ac63abf86ba4f8e8280aa605d"
+  },
+  "manifests/actions.json": {
+   "bytes": 2055,
+   "sha256": "c382f43698e407c9646831a7133dfaee71999f08078ace3bd517d833199a7201"
+  },
+  "manifests/dataset-config.json": {
+   "bytes": 3442,
+   "sha256": "8ae6c529661dd723e233d6b65c51feb5d06aebf252fe30e6817acfecb6ff37db"
+  },
+  "manifests/excluded.json": {
+   "bytes": 126235,
+   "sha256": "767e3f3ce2db0e7abf240dbb4a5f5fda7214edc267dcceb0d2c73fb107a05cb6"
+  },
+  "manifests/statistics.json": {
+   "bytes": 12896,
+   "sha256": "b6113af161b8806b8335a3595e8840af8e2790a2718fd50c4d10028a56f5d9c8"
+  },
+  "manifests/test.txt": {
+   "bytes": 94374,
+   "sha256": "25a319aafe3d05daf875b85ea3ba897cac6ce979e7a2bf3b4a6da0cc3feca151"
+  },
+  "manifests/train.txt": {
+   "bytes": 182007,
+   "sha256": "12ecb79cbc90b5eae54070e0239ccf6f5d28b460c2201db4a91f650a415d6230"
+  },
+  "manifests/validation.txt": {
+   "bytes": 45486,
+   "sha256": "cd5119dde2bb6b30391f6821538919c88ed58e46bd090be0df2712c93720d723"
+  },
+  "python/body_actions_dataset.py": {
+   "bytes": 5495,
+   "sha256": "add42dfe091e05a03e4f865bed45e345cf48b0315dd646c6d90d1372d1ffcd1f"
+  },
+  "python/canonical_store.py": {
+   "bytes": 8392,
+   "sha256": "df018712f4837747fdd0b2827e6fa60164756afc47223bbe1d3bbcc3fb6e7eec"
+  },
+  "python/preprocessing_v1.py": {
+   "bytes": 10083,
+   "sha256": "cfca7c4faa5d4686b2b8ae8c85c15de694e1b192393cc377a7c133f28dc42875"
+  },
+  "python/window_policy.py": {
+   "bytes": 5910,
+   "sha256": "62f437b3b41ed07f8654f184f1067958d5aca895b1566fe5ef69525c1db71f9e"
+  }
+ },
+ "totalBytes": 357247056
+}

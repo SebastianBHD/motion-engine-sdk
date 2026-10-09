@@ -1,0 +1,1060 @@
+{
+ "artifact": "hand-gestures-v1",
+ "datasetVersion": 1,
+ "exporterVersion": 1,
+ "contracts": {
+  "classesVersion": 1,
+  "hand2DSchemaVersion": 1,
+  "hand2DPreprocessingVersion": 1,
+  "handGestureFeaturesVersion": 1,
+  "features": {
+   "dtype": "float32",
+   "size": 92,
+   "layout": {
+    "dtype": "float32",
+    "slotSize": 43,
+    "slotA": {
+     "offset": 0,
+     "shape": 0,
+     "orientation": 40,
+     "mask": 42
+    },
+    "slotB": {
+     "offset": 43,
+     "shape": 43,
+     "orientation": 83,
+     "mask": 85
+    },
+    "pair": {
+     "offset": 86,
+     "relWrist": 86,
+     "logScaleRatio": 88,
+     "relOrient": 89,
+     "mask": 91
+    },
+    "pairSize": 6,
+    "size": 92
+   },
+   "names": [
+    "A.shape.thumbCmc.x",
+    "A.shape.thumbCmc.y",
+    "A.shape.thumbMcp.x",
+    "A.shape.thumbMcp.y",
+    "A.shape.thumbIp.x",
+    "A.shape.thumbIp.y",
+    "A.shape.thumbTip.x",
+    "A.shape.thumbTip.y",
+    "A.shape.indexMcp.x",
+    "A.shape.indexMcp.y",
+    "A.shape.indexPip.x",
+    "A.shape.indexPip.y",
+    "A.shape.indexDip.x",
+    "A.shape.indexDip.y",
+    "A.shape.indexTip.x",
+    "A.shape.indexTip.y",
+    "A.shape.middleMcp.x",
+    "A.shape.middleMcp.y",
+    "A.shape.middlePip.x",
+    "A.shape.middlePip.y",
+    "A.shape.middleDip.x",
+    "A.shape.middleDip.y",
+    "A.shape.middleTip.x",
+    "A.shape.middleTip.y",
+    "A.shape.ringMcp.x",
+    "A.shape.ringMcp.y",
+    "A.shape.ringPip.x",
+    "A.shape.ringPip.y",
+    "A.shape.ringDip.x",
+    "A.shape.ringDip.y",
+    "A.shape.ringTip.x",
+    "A.shape.ringTip.y",
+    "A.shape.pinkyMcp.x",
+    "A.shape.pinkyMcp.y",
+    "A.shape.pinkyPip.x",
+    "A.shape.pinkyPip.y",
+    "A.shape.pinkyDip.x",
+    "A.shape.pinkyDip.y",
+    "A.shape.pinkyTip.x",
+    "A.shape.pinkyTip.y",
+    "A.orientation.x",
+    "A.orientation.y",
+    "A.mask",
+    "B.shape.thumbCmc.x",
+    "B.shape.thumbCmc.y",
+    "B.shape.thumbMcp.x",
+    "B.shape.thumbMcp.y",
+    "B.shape.thumbIp.x",
+    "B.shape.thumbIp.y",
+    "B.shape.thumbTip.x",
+    "B.shape.thumbTip.y",
+    "B.shape.indexMcp.x",
+    "B.shape.indexMcp.y",
+    "B.shape.indexPip.x",
+    "B.shape.indexPip.y",
+    "B.shape.indexDip.x",
+    "B.shape.indexDip.y",
+    "B.shape.indexTip.x",
+    "B.shape.indexTip.y",
+    "B.shape.middleMcp.x",
+    "B.shape.middleMcp.y",
+    "B.shape.middlePip.x",
+    "B.shape.middlePip.y",
+    "B.shape.middleDip.x",
+    "B.shape.middleDip.y",
+    "B.shape.middleTip.x",
+    "B.shape.middleTip.y",
+    "B.shape.ringMcp.x",
+    "B.shape.ringMcp.y",
+    "B.shape.ringPip.x",
+    "B.shape.ringPip.y",
+    "B.shape.ringDip.x",
+    "B.shape.ringDip.y",
+    "B.shape.ringTip.x",
+    "B.shape.ringTip.y",
+    "B.shape.pinkyMcp.x",
+    "B.shape.pinkyMcp.y",
+    "B.shape.pinkyPip.x",
+    "B.shape.pinkyPip.y",
+    "B.shape.pinkyDip.x",
+    "B.shape.pinkyDip.y",
+    "B.shape.pinkyTip.x",
+    "B.shape.pinkyTip.y",
+    "B.orientation.x",
+    "B.orientation.y",
+    "B.mask",
+    "pair.relWrist.x",
+    "pair.relWrist.y",
+    "pair.logScaleRatio",
+    "pair.relOrient.cos",
+    "pair.relOrient.sin",
+    "pair.mask"
+   ]
+  },
+  "pipeline": "HaGRID record → adaptHagridSample (src/ml/adapters/hagrid) → CanonicalHand2D → R1 buildHandGestureStaticFeatures (src/ml/preprocessing/hand2DFeatures.ts)"
+ },
+ "source": {
+  "dataset": "HaGRIDv2 annotations (hukenovs/hagrid; annotations only, no images)",
+  "root": "annotations",
+  "files": [
+   {
+    "file": "val/call.json",
+    "bytes": 10349190,
+    "sha256": "afe04a6ec94add68b685d77d58457d7f13b8f5492cfa34c05f67f34939c82f1e",
+    "records": 3000,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "val/dislike.json",
+    "bytes": 11124181,
+    "sha256": "6c9d0187bb1d9461b1b5a079a8a3b69f30a75c60fdc7e1ee137730774888ba93",
+    "records": 3000,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "val/fist.json",
+    "bytes": 10863310,
+    "sha256": "e336ed0731d87f76a4641a67511ef280f8b15619a8931c3f0ff4f7e2cea8184c",
+    "records": 3000,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "val/four.json",
+    "bytes": 11125803,
+    "sha256": "64685a33fdaa3cb8d111ce78a8dbe003f892f694b474d29ea0e2c117390eae38",
+    "records": 3000,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "val/grabbing.json",
+    "bytes": 11028095,
+    "sha256": "8aeeec280bd85ad0cfc315ffc88e6d7c8cf9066cd6a57d6975e6d82875001af5",
+    "records": 3000,
+    "role": "excluded"
+   },
+   {
+    "file": "val/grip.json",
+    "bytes": 11369500,
+    "sha256": "001ec7e9525eebdc8623d503673cf87433999192ccc21c227ffa5962790a34da",
+    "records": 3000,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "val/hand_heart.json",
+    "bytes": 16561269,
+    "sha256": "1140399e9135cd0a04dc2b2efac38dc93fc515e0e436c24b5895f0432f0b8dff",
+    "records": 3000,
+    "role": "twoHandGesture"
+   },
+   {
+    "file": "val/hand_heart2.json",
+    "bytes": 11434391,
+    "sha256": "5f1ef3386ea225e3cdf3f6e712fbff9f7cb2f0802e28bebbe54ea33ba27a5c98",
+    "records": 3000,
+    "role": "excluded"
+   },
+   {
+    "file": "val/holy.json",
+    "bytes": 11913957,
+    "sha256": "af58a123818cdf260da937fb5a56e2ed4d36efaa3e520a20215c636c26fa6705",
+    "records": 3000,
+    "role": "excluded"
+   },
+   {
+    "file": "val/like.json",
+    "bytes": 11150497,
+    "sha256": "3f5e8e0d1758621d9f0b6292835412a76a638a0160da9bde1446e1d77b3355fe",
+    "records": 3000,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "val/little_finger.json",
+    "bytes": 11036835,
+    "sha256": "8e28c01cba1bbf8b32d8bed31bcf4c953348fb90c2d9f00e20fe769063b50883",
+    "records": 3000,
+    "role": "excluded"
+   },
+   {
+    "file": "val/middle_finger.json",
+    "bytes": 11584659,
+    "sha256": "4ab39c4b05764c75233889f0a77b3d95a5f9b65bf9fc735dc618eac443d21ccb",
+    "records": 3000,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "val/mute.json",
+    "bytes": 10807121,
+    "sha256": "f3e4d9a7bf3364cdef7f76695596a31fe68d8f1f26d3b1268c14f4d418b63469",
+    "records": 3000,
+    "role": "excluded"
+   },
+   {
+    "file": "val/no_gesture.json",
+    "bytes": 706543,
+    "sha256": "03cbbd25ab482591758769d2b3573ac5c36117edbfd7aa4c385a6651953263cd",
+    "records": 200,
+    "role": "dedicatedNoGesture"
+   },
+   {
+    "file": "val/ok.json",
+    "bytes": 11186516,
+    "sha256": "d5610aa5da429506ed6fb90b320a63cd3fefd2735888ca57ffea76bd398cb4f7",
+    "records": 3000,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "val/one.json",
+    "bytes": 11260688,
+    "sha256": "31ef90d069abac7203aaf3e7f36db72dbede2a2cf0cbc85b6b40ea7c88e77d99",
+    "records": 3000,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "val/palm.json",
+    "bytes": 11032192,
+    "sha256": "834722d2974e00da1beabf89e1dc0998d3f8f441c5d56522fd83b52635cf2a48",
+    "records": 3000,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "val/peace.json",
+    "bytes": 10954971,
+    "sha256": "b2a3ae7d48edc315fbe356ae7bccbc4ecea96405bb040557b611251ca4034055",
+    "records": 3000,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "val/peace_inverted.json",
+    "bytes": 10529495,
+    "sha256": "ed9489012ad1b9e7c36050084331555902625d78d4bc1dc7eeef221d90d0c297",
+    "records": 3000,
+    "role": "excluded"
+   },
+   {
+    "file": "val/point.json",
+    "bytes": 10805181,
+    "sha256": "b2d41ec878956f29a040df5bce056d102987832e808c8c1aaed6634a877864b3",
+    "records": 3000,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "val/rock.json",
+    "bytes": 11107269,
+    "sha256": "12affb0e707d814d89068e3abfcb0ee32dc17c856cdb6a98e29510522ffd414d",
+    "records": 3000,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "val/stop.json",
+    "bytes": 11041869,
+    "sha256": "57db0e18fe41dff7102fc7c23e2bc57b87d93dcf3decf20b13ba8b35816006cd",
+    "records": 3000,
+    "role": "excluded"
+   },
+   {
+    "file": "val/stop_inverted.json",
+    "bytes": 10644321,
+    "sha256": "1c4531606a58d798c193636b8b7b81d66f9751683c76f8765eb6c9fa98316c89",
+    "records": 3000,
+    "role": "excluded"
+   },
+   {
+    "file": "val/take_picture.json",
+    "bytes": 14503990,
+    "sha256": "5bb269af5a5458ebc4a393eb34ed28f38cf23e07be13b0e6bb22a577f96526fa",
+    "records": 3000,
+    "role": "twoHandGesture"
+   },
+   {
+    "file": "val/three.json",
+    "bytes": 10959086,
+    "sha256": "6cea863d5ab1b9f516d0a8e0b5e602d5bc4bf17bec02596799df0378dfc86e40",
+    "records": 3000,
+    "role": "excluded"
+   },
+   {
+    "file": "val/three2.json",
+    "bytes": 10480759,
+    "sha256": "3fc5c66ce409dd9eb0d42849e3f44388ecdb6cc2f7d35f9f6a7faca252413bb6",
+    "records": 3000,
+    "role": "excluded"
+   },
+   {
+    "file": "val/three3.json",
+    "bytes": 11031132,
+    "sha256": "0fa7d383b3a8128ffb7197b2c6aead0ce0fece6fb5dd0bb2ab4c104d56489b8f",
+    "records": 3000,
+    "role": "excluded"
+   },
+   {
+    "file": "val/three_gun.json",
+    "bytes": 11566701,
+    "sha256": "29934c9c75396449c02f40dbfaa9c767d3776aeac02954f546a62165742bc636",
+    "records": 3000,
+    "role": "excluded"
+   },
+   {
+    "file": "val/thumb_index.json",
+    "bytes": 11308487,
+    "sha256": "891bad7abbcebc02c064bd03f813ac34e6a368744af3146f01105da0af3b5b6d",
+    "records": 3000,
+    "role": "excluded"
+   },
+   {
+    "file": "val/thumb_index2.json",
+    "bytes": 17097476,
+    "sha256": "492508a3f52707ebd5166a292dcfc5c1c1afec0094e6f279994c540ed63c56e6",
+    "records": 3000,
+    "role": "excluded"
+   },
+   {
+    "file": "val/timeout.json",
+    "bytes": 9833228,
+    "sha256": "25bbdc84354fc50daf9c06df0b3cf390dcefc8cb99ab6a956f020422f06144a8",
+    "records": 3000,
+    "role": "twoHandGesture"
+   },
+   {
+    "file": "val/two_up.json",
+    "bytes": 10571311,
+    "sha256": "45d0db6ae0acc9d6160a04a04a76bed64c7a80cad71290cae78ec1072c819c08",
+    "records": 3000,
+    "role": "excluded"
+   },
+   {
+    "file": "val/two_up_inverted.json",
+    "bytes": 10730262,
+    "sha256": "ed55968b32200802f2670c313abe66a0d0ade02d42632aa57cba0c6a10bffd5a",
+    "records": 3000,
+    "role": "excluded"
+   },
+   {
+    "file": "val/xsign.json",
+    "bytes": 12197889,
+    "sha256": "cd747bbe38ac858506a68cc8e6eab76b8740d092c2877260b1376af943808388",
+    "records": 3000,
+    "role": "excluded"
+   },
+   {
+    "file": "test/call.json",
+    "bytes": 17883756,
+    "sha256": "8edec4c874fd17bf7812eca7e4eebdf8015e7fcf84e70a66c65df7939c5001c2",
+    "records": 5000,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "test/dislike.json",
+    "bytes": 18112538,
+    "sha256": "b9e513a7f6d71f1ff4b040ecc5e6c577231c07d435d7f4116ecbbc0ad8792551",
+    "records": 5000,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "test/fist.json",
+    "bytes": 17681377,
+    "sha256": "e09768f985c9d42bc106bcc5d499e31e6a609d5d6333d095bf934c05aaaa9ae4",
+    "records": 5000,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "test/four.json",
+    "bytes": 18094756,
+    "sha256": "52ee095d55b9d3ad3377afa2ccee7b95cf0b6b443c8b50a053734ff5b472a119",
+    "records": 5000,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "test/grabbing.json",
+    "bytes": 18083012,
+    "sha256": "b8541aa83c4f8bb18532b9a4d949113ac475c482f52e07e5d895a7c280f077df",
+    "records": 5000,
+    "role": "excluded"
+   },
+   {
+    "file": "test/grip.json",
+    "bytes": 18742540,
+    "sha256": "d6163a517485479d475c84f889065129e6c0450c03c2584c2f4e47a8e9e9cbfc",
+    "records": 5000,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "test/hand_heart.json",
+    "bytes": 27174316,
+    "sha256": "1c97af55f0de4a8f5e36abbc4bc25d64eb2e37c1a9673d4572405c4556487dde",
+    "records": 5000,
+    "role": "twoHandGesture"
+   },
+   {
+    "file": "test/hand_heart2.json",
+    "bytes": 18186984,
+    "sha256": "69b1bf94ad3d064b420d0526f17ad2cb8609fd3bfb2c26c96a9981cb67c62e00",
+    "records": 5000,
+    "role": "excluded"
+   },
+   {
+    "file": "test/holy.json",
+    "bytes": 19545146,
+    "sha256": "b7c5dd00ecbd5b4ffe2c94c241a99fe9e6de9f338fe956a6f015c6a561abc780",
+    "records": 5000,
+    "role": "excluded"
+   },
+   {
+    "file": "test/like.json",
+    "bytes": 18284565,
+    "sha256": "066bcae743edd72f866015d217bc8cdcb2b2ee8e8413372c161890a05bd6aadf",
+    "records": 5000,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "test/little_finger.json",
+    "bytes": 17708963,
+    "sha256": "3e9446395fa122a4c604be9a0388f8622267a442d41dd8393e4d298ff9799a6f",
+    "records": 5000,
+    "role": "excluded"
+   },
+   {
+    "file": "test/middle_finger.json",
+    "bytes": 18466652,
+    "sha256": "eaaa15e5390d5b900499c942f15c5a99c12e445d6c321eed3c6175d65c255dfa",
+    "records": 5000,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "test/mute.json",
+    "bytes": 17745982,
+    "sha256": "47500228a79285892886a559e55df3f3e1f6570caceee509d8970032018e48f6",
+    "records": 5000,
+    "role": "excluded"
+   },
+   {
+    "file": "test/no_gesture.json",
+    "bytes": 1844889,
+    "sha256": "44dc45a32d811585a780bc7491a991c988cc9596c17c321c8e8fb92bc10a0fb6",
+    "records": 500,
+    "role": "dedicatedNoGesture"
+   },
+   {
+    "file": "test/ok.json",
+    "bytes": 18239068,
+    "sha256": "e7a667b1294a5b8cbfae4fe41e33a9cb51a3e461d260447aed26cc2d813dbb04",
+    "records": 5000,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "test/one.json",
+    "bytes": 18158606,
+    "sha256": "363ab4bb47e40945448ab2cdd738fce864900895fa17f1340a0cbc727717b8a2",
+    "records": 5000,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "test/palm.json",
+    "bytes": 18137114,
+    "sha256": "c8a280bd8f50bee685796bb7f263ff95fc1796fadfd80761bc8777f2a0ff52f0",
+    "records": 5000,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "test/peace.json",
+    "bytes": 18061075,
+    "sha256": "ebc04c5342480099b33e758061d895b053ef47b0dac7bef2ce92e5fd85d01e3d",
+    "records": 5000,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "test/peace_inverted.json",
+    "bytes": 17548401,
+    "sha256": "12ffad4c01aef845738ccbfb421d087ed7444c0559912e1ace13a158ccd314a1",
+    "records": 5000,
+    "role": "excluded"
+   },
+   {
+    "file": "test/point.json",
+    "bytes": 17547885,
+    "sha256": "41479b1ee3c52def95d0c041de6c844d82aaa3e23a21842067f5bf89e2791888",
+    "records": 5000,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "test/rock.json",
+    "bytes": 18052339,
+    "sha256": "cc1c0fac2f78c8058e6e033e8c6a954a19a515e9f33710c2a8409dd79adbbeec",
+    "records": 5000,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "test/stop.json",
+    "bytes": 18113511,
+    "sha256": "c6903860624bf2e99c0f571ab1179d842d6f4a46b82f46ea3c58cedd700dfdb4",
+    "records": 5000,
+    "role": "excluded"
+   },
+   {
+    "file": "test/stop_inverted.json",
+    "bytes": 17827610,
+    "sha256": "0563e13bd3c88017e8652c5f67ca021b8b542445c93e4ab2129221064d8ca723",
+    "records": 5000,
+    "role": "excluded"
+   },
+   {
+    "file": "test/take_picture.json",
+    "bytes": 22594649,
+    "sha256": "6ef0155193c04680435ed698541afe5ded100086e1b73a67edd7f94392e3cd9e",
+    "records": 5000,
+    "role": "twoHandGesture"
+   },
+   {
+    "file": "test/three.json",
+    "bytes": 18126612,
+    "sha256": "511627497d8cfb337cbf81392aac10fb5ee7e41da01c6da0478125bf58411d72",
+    "records": 5000,
+    "role": "excluded"
+   },
+   {
+    "file": "test/three2.json",
+    "bytes": 17388607,
+    "sha256": "980d1d1efde024e244f90858c7004c40b7a776f242d15da73e890549d30fcd19",
+    "records": 5000,
+    "role": "excluded"
+   },
+   {
+    "file": "test/three3.json",
+    "bytes": 17896384,
+    "sha256": "70681a1cf5a7693244d096510ebb80298479756e86fcbd189fd75060b5844290",
+    "records": 5000,
+    "role": "excluded"
+   },
+   {
+    "file": "test/three_gun.json",
+    "bytes": 19070449,
+    "sha256": "2805d00bb4ea1bb6daccba3bc7335d4c06ab9e9ceefcd8fd8519e43b163b0142",
+    "records": 5000,
+    "role": "excluded"
+   },
+   {
+    "file": "test/thumb_index.json",
+    "bytes": 18459163,
+    "sha256": "f72a09326ae8ce0f55b37dbb8d64c51fd15d92329384329d97d4c6e45604cf27",
+    "records": 5000,
+    "role": "excluded"
+   },
+   {
+    "file": "test/thumb_index2.json",
+    "bytes": 27558699,
+    "sha256": "4b63b45347e31569c113b2a50f543c51ed5695b0f7d741781be179b4b4d2b9bf",
+    "records": 5000,
+    "role": "excluded"
+   },
+   {
+    "file": "test/timeout.json",
+    "bytes": 17060517,
+    "sha256": "88321e69ce6c72e336ff1f5ae1f43889ce20c842e469ec841d14dd06e35e45ec",
+    "records": 5000,
+    "role": "twoHandGesture"
+   },
+   {
+    "file": "test/two_up.json",
+    "bytes": 17639315,
+    "sha256": "1d2f179286bdc29aa89e51fb679a813fe26a31c9e13dcd2993c0b450860f7660",
+    "records": 5000,
+    "role": "excluded"
+   },
+   {
+    "file": "test/two_up_inverted.json",
+    "bytes": 17704936,
+    "sha256": "1263cd2c2f9c1bd721e10cf29146b6ab0f2980ff8de6235db3d311674d1e8375",
+    "records": 5000,
+    "role": "excluded"
+   },
+   {
+    "file": "test/xsign.json",
+    "bytes": 19615948,
+    "sha256": "5c5c94c2a49fe371cec2c78ed151a6dd043fffa993c4cf3c422dab244b10a827",
+    "records": 5000,
+    "role": "excluded"
+   },
+   {
+    "file": "train/call.json",
+    "bytes": 71724060,
+    "sha256": "a48e0289b1fa343a590943325babbfed0b555f1865f8b772d1b94cb7c3e0359b",
+    "records": 20061,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "train/dislike.json",
+    "bytes": 86259763,
+    "sha256": "35b113b1af5b09ee81f155a7bf9cc4a1ad6a2c75a753b8bf60cb434813f491e4",
+    "records": 23624,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "train/fist.json",
+    "bytes": 82966876,
+    "sha256": "2cc617cc3825b8c74dfa85b2b6d8b552d0be5b6948bd7adf91a34a5e6a147a00",
+    "records": 23543,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "train/four.json",
+    "bytes": 85877553,
+    "sha256": "725d07956c2fa6ea1f7ebb96ee0bc099ce130048e4d7f73c4c58cf6ffdd6207a",
+    "records": 23436,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "train/grabbing.json",
+    "bytes": 101356828,
+    "sha256": "ea196b8e4329f881517084209420889ad627738d8182b6549bfa0dc1d2f8bf5c",
+    "records": 28352,
+    "role": "excluded"
+   },
+   {
+    "file": "train/grip.json",
+    "bytes": 104030521,
+    "sha256": "14f10d575af38d057a06c6f4586b5189413cf7b5062e6cc21fb3dc0f1d5d9e08",
+    "records": 28406,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "train/hand_heart.json",
+    "bytes": 117880797,
+    "sha256": "c5cef7f289c776390aa9c840d5c28f6ba306ad43450d2e556651885b92a93455",
+    "records": 21576,
+    "role": "twoHandGesture"
+   },
+   {
+    "file": "train/hand_heart2.json",
+    "bytes": 87035443,
+    "sha256": "cd7c258dc2f35f0b1f38c605295564090c2abdffb9334b292d0482e935f40d9a",
+    "records": 23986,
+    "role": "excluded"
+   },
+   {
+    "file": "train/holy.json",
+    "bytes": 116955680,
+    "sha256": "65799e7dd722bfb8975f9dd39f1f491d54238362d8451ee73200f723c2c259cc",
+    "records": 31402,
+    "role": "excluded"
+   },
+   {
+    "file": "train/like.json",
+    "bytes": 85522590,
+    "sha256": "fad1dcb597262ffc1432ccbbe663c120be0a59a6cd9a70317c57de4da2407867",
+    "records": 23244,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "train/little_finger.json",
+    "bytes": 99988820,
+    "sha256": "4299ee34ad18f7c83b415870d67c81698fa574e4d68f9830d0a6fd8a6cbd0070",
+    "records": 28301,
+    "role": "excluded"
+   },
+   {
+    "file": "train/middle_finger.json",
+    "bytes": 110963228,
+    "sha256": "9719bea3ff3340fea5ca0028e16c5d328d9ebd9a1195dc3bd73ebe2211b9db33",
+    "records": 30034,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "train/mute.json",
+    "bytes": 85704960,
+    "sha256": "9684211a513c5364abd4cd2dde9397329bc4685cbc428db3bcc675b56c94fba7",
+    "records": 24349,
+    "role": "excluded"
+   },
+   {
+    "file": "train/no_gesture.json",
+    "bytes": 5612594,
+    "sha256": "b4a5f5bced1fed65c98069da225b20f762db602ef3674d05bb2fd3aac4a0ff23",
+    "records": 1464,
+    "role": "dedicatedNoGesture"
+   },
+   {
+    "file": "train/ok.json",
+    "bytes": 84980145,
+    "sha256": "ba178f23fe5c6437133c681e3050a007abe66064af1bae1a754a47d86bfc3d8e",
+    "records": 23153,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "train/one.json",
+    "bytes": 88270051,
+    "sha256": "6877daca658fc6f64aca03749e61da3f4d03136958da0be1aabf8cb5bffa2c6d",
+    "records": 23872,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "train/palm.json",
+    "bytes": 86189182,
+    "sha256": "08c26f6437d7587796d1d2f34909cb3d310f1bbccb94bb8e1e9f1334143509b7",
+    "records": 23710,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "train/peace.json",
+    "bytes": 85415731,
+    "sha256": "18a6224d02750e6b392347195f501cbff94cb6b6e7fed8f060605d797e56d117",
+    "records": 23801,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "train/peace_inverted.json",
+    "bytes": 78479446,
+    "sha256": "c437c2cbbd7069271ca3141326ef340db6b02f5e8eb97554dfe84caf06506f12",
+    "records": 21849,
+    "role": "excluded"
+   },
+   {
+    "file": "train/point.json",
+    "bytes": 102266180,
+    "sha256": "70756e1b79b1b68264980ce6fd6cc95324277b1433b967c89b564e9696637b30",
+    "records": 29679,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "train/rock.json",
+    "bytes": 88568210,
+    "sha256": "27b24698ae60114517ed45624a66eaa43309150aae2f34cf007a0eb849c52c3d",
+    "records": 24182,
+    "role": "singleHandGesture"
+   },
+   {
+    "file": "train/stop.json",
+    "bytes": 84007724,
+    "sha256": "9ad455d28505ab7ca9dd62676c76d895c640aa4ded99b58ecf1702ef7a884493",
+    "records": 23268,
+    "role": "excluded"
+   },
+   {
+    "file": "train/stop_inverted.json",
+    "bytes": 80114507,
+    "sha256": "c3477609a0f5b8d27b3c05221e12b478f5aa8c6a8bc056851b776a5c683cd05b",
+    "records": 22300,
+    "role": "excluded"
+   },
+   {
+    "file": "train/take_picture.json",
+    "bytes": 93828190,
+    "sha256": "a36f5aa1f653bd8a6900b76996497bb5c4c691257a98db22c6343f907ea5ef87",
+    "records": 20767,
+    "role": "twoHandGesture"
+   },
+   {
+    "file": "train/three.json",
+    "bytes": 83375891,
+    "sha256": "284cf98c1d8785008c8c0a19fce06fbe6435b232af1ead6520c4295d3658bd05",
+    "records": 22721,
+    "role": "excluded"
+   },
+   {
+    "file": "train/three2.json",
+    "bytes": 77225327,
+    "sha256": "406c3c6b8e45ec124a09e6baf5cb355f4177acc3b827b35877d6537e273460e8",
+    "records": 21626,
+    "role": "excluded"
+   },
+   {
+    "file": "train/three3.json",
+    "bytes": 115485657,
+    "sha256": "9157c1ac0b146fd038a735faba107f239c6ab51c520313dfda5e96e808cfeb75",
+    "records": 32354,
+    "role": "excluded"
+   },
+   {
+    "file": "train/three_gun.json",
+    "bytes": 110743208,
+    "sha256": "f07c49184fbded762e8c92f516c5f377cd4974509b795a3f25bdb0fec0a76e0a",
+    "records": 29543,
+    "role": "excluded"
+   },
+   {
+    "file": "train/thumb_index.json",
+    "bytes": 142538108,
+    "sha256": "531d996442411bb3a2bab2e2c158b42e646718fe24094ed4c8e42d31ea495b0f",
+    "records": 38995,
+    "role": "excluded"
+   },
+   {
+    "file": "train/thumb_index2.json",
+    "bytes": 61968632,
+    "sha256": "9ceb3e07201f4743c8cabb241deeadc7950c00baa1ce4cfcb5b098fcb719f6a5",
+    "records": 10916,
+    "role": "excluded"
+   },
+   {
+    "file": "train/timeout.json",
+    "bytes": 70547743,
+    "sha256": "ee9f84193f3ce4881cf3c25815a14d1a06d4ef10906a0d4c1175f1afe9ba9863",
+    "records": 21679,
+    "role": "twoHandGesture"
+   },
+   {
+    "file": "train/two_up.json",
+    "bytes": 80937731,
+    "sha256": "477513c3d149c554658af270d58a762e6c462d3a4cf57ea4fd01c7851d2eb3d9",
+    "records": 22688,
+    "role": "excluded"
+   },
+   {
+    "file": "train/two_up_inverted.json",
+    "bytes": 79066620,
+    "sha256": "56684509478df78b9ef77c0127e6840d12be779867daa925aa09eab2d7cf364e",
+    "records": 21991,
+    "role": "excluded"
+   },
+   {
+    "file": "train/xsign.json",
+    "bytes": 113734284,
+    "sha256": "f7219b1d75b1a915546ba08168180fe8f747a558350214c55d4b66b5420dc2c5",
+    "records": 30586,
+    "role": "excluded"
+   }
+  ]
+ },
+ "policy": {
+  "classes": [
+   {
+    "id": 0,
+    "name": "no_gesture",
+    "kind": "background",
+    "hagridSourceClass": "no_gesture"
+   },
+   {
+    "id": 1,
+    "name": "like",
+    "kind": "singleHand",
+    "hagridSourceClass": "like"
+   },
+   {
+    "id": 2,
+    "name": "dislike",
+    "kind": "singleHand",
+    "hagridSourceClass": "dislike"
+   },
+   {
+    "id": 3,
+    "name": "fist",
+    "kind": "singleHand",
+    "hagridSourceClass": "fist"
+   },
+   {
+    "id": 4,
+    "name": "palm",
+    "kind": "singleHand",
+    "hagridSourceClass": "palm"
+   },
+   {
+    "id": 5,
+    "name": "peace",
+    "kind": "singleHand",
+    "hagridSourceClass": "peace"
+   },
+   {
+    "id": 6,
+    "name": "ok",
+    "kind": "singleHand",
+    "hagridSourceClass": "ok"
+   },
+   {
+    "id": 7,
+    "name": "point",
+    "kind": "singleHand",
+    "hagridSourceClass": "point"
+   },
+   {
+    "id": 8,
+    "name": "middle_finger",
+    "kind": "singleHand",
+    "hagridSourceClass": "middle_finger"
+   },
+   {
+    "id": 9,
+    "name": "rock",
+    "kind": "singleHand",
+    "hagridSourceClass": "rock"
+   },
+   {
+    "id": 10,
+    "name": "call",
+    "kind": "singleHand",
+    "hagridSourceClass": "call"
+   },
+   {
+    "id": 11,
+    "name": "one",
+    "kind": "singleHand",
+    "hagridSourceClass": "one"
+   },
+   {
+    "id": 12,
+    "name": "four",
+    "kind": "singleHand",
+    "hagridSourceClass": "four"
+   },
+   {
+    "id": 13,
+    "name": "grip",
+    "kind": "singleHand",
+    "hagridSourceClass": "grip"
+   },
+   {
+    "id": 14,
+    "name": "hand_heart",
+    "kind": "twoHand",
+    "hagridSourceClass": "hand_heart"
+   },
+   {
+    "id": 15,
+    "name": "take_picture",
+    "kind": "twoHand",
+    "hagridSourceClass": "take_picture"
+   },
+   {
+    "id": 16,
+    "name": "timeout",
+    "kind": "twoHand",
+    "hagridSourceClass": "timeout"
+   }
+  ],
+  "noGestureProvenances": {
+   "dedicated_no_gesture": "every 'no_gesture' box of the dedicated 'no_gesture' source file, one hand per sample",
+   "secondary_no_gesture": "every 'no_gesture' box inside a record of one of the 13 V1 single-hand gesture source files, one hand per sample"
+  },
+  "excludedSources": "every HaGRID source class that is not a V1 class source (e.g. holy, hand_heart2, stop, three…): never relabelled, never used as no_gesture",
+  "singleHand": "the record's ONE gesture-labelled box must own exactly one associated, non-duplicate, valid landmark set; exported alone (slot A; slot B and pair zero)",
+  "twoHand": "record with exactly two boxes, both gesture-labelled, each owning a distinct associated, non-duplicate, valid landmark set; slots ordered by wrist image x; otherwise rejected (never downgraded)",
+  "association": "geometric (production HaGRID adapter); landmark/box index alignment is never assumed",
+  "splits": "official HaGRID split directories train / val / test; no records are moved",
+  "missingUser": "records with missing/empty user_id are dropped from every split",
+  "leakage": "val and test are authoritative: any user id seen in ANY val/test record (any source class) is removed from train; val/test untouched; post-filter intersections asserted empty",
+  "augmentation": "none: canonical original samples only (mirror / aspect transforms are training-time)",
+  "rowOrder": "per split: classId, sourceFile, imageId, provenance (gesture < dedicated < secondary), boxIndices",
+  "noGestureSampling": {
+   "name": "default-v1",
+   "seed": 20261004,
+   "budget": {
+    "kind": "gestureMedianMultiple",
+    "multiple": 1
+   },
+   "dedicated": {
+    "policy": "all"
+   },
+   "secondary": {
+    "order": "userFirst",
+    "stratifyBySourceClass": true
+   }
+  }
+ },
+ "formats": {
+  "manifest": "gzip JSONL, UTF-8, one object per eligible row; line i (0-based) ↔ row i of features/<split>.npz",
+  "features": "NumPy .npz (zip of .npy v1.0, little-endian, C order): X <f4 [N,92], y <i8 [N] (class id), provenance |u1 [N] (0 gesture, 1 dedicated_no_gesture, 2 secondary_no_gesture), handCount |u1 [N]",
+  "selection": "NumPy .npz: one <i8 array per split = selected row indices, ascending"
+ },
+ "totals": {
+  "train": {
+   "eligible": 410511,
+   "selected": 366948,
+   "eligibleUsers": 37729,
+   "selectedUsers": 37729
+  },
+  "val": {
+   "eligible": 51959,
+   "selected": 46003,
+   "eligibleUsers": 2811,
+   "selectedUsers": 2811
+  },
+  "test": {
+   "eligible": 84790,
+   "selected": 76357,
+   "eligibleUsers": 4074,
+   "selectedUsers": 4074
+  }
+ },
+ "files": {
+  "SUMMARY.md": {
+   "bytes": 4255,
+   "sha256": "9575cc77aa0a0f0b967b121f5fe4bc27a5e2dfd4742d8763c22ee5b5754c77fa"
+  },
+  "features/test.npz": {
+   "bytes": 14462702,
+   "sha256": "9b104259b57dfaf0e5b1327420a9d440478d735fab6f506380e7e851b30596ae"
+  },
+  "features/train.npz": {
+   "bytes": 69142418,
+   "sha256": "9136353eb9ceac5812cd49e4c577005f72cdbefc159f253fce5de0baa652cfe7"
+  },
+  "features/val.npz": {
+   "bytes": 8887264,
+   "sha256": "1e3e2d2c7673d3afc12173223964b0b317d9df1d5224745e78c7e70a73ee50c5"
+  },
+  "manifest/test.jsonl.gz": {
+   "bytes": 4768404,
+   "sha256": "fae422f27e5b26bb449799c448f11ba772559c1e07313adc04e749bf9b9b3716"
+  },
+  "manifest/train.jsonl.gz": {
+   "bytes": 24089758,
+   "sha256": "96f1504f5b1fe26784a84765c2a675d839aa18cfacce499ac6b3e0f95bd1d233"
+  },
+  "manifest/val.jsonl.gz": {
+   "bytes": 2476336,
+   "sha256": "53ec496b890d048ab9c4e253f2ff368ca197ece2ebdb49ed60dddd6440180fdb"
+  },
+  "python/hand_gestures_v1_dataset.py": {
+   "bytes": 4591,
+   "sha256": "3f25209b62053eb36a73ebda2adc0efc17c5c3d603b4b735326aa3779c672358"
+  },
+  "report.json": {
+   "bytes": 37930,
+   "sha256": "e98140cfe7d3daba8b9c6d1185b7cccff965d2c70ba9501953813cede4f61ca4"
+  },
+  "selections/default-v1.json": {
+   "bytes": 4082,
+   "sha256": "c585b226773b53e589150725274921a3c4657a17038f856698faed88b732a8e8"
+  },
+  "selections/default-v1.npz": {
+   "bytes": 741789,
+   "sha256": "481bc333ccf17587b195d2a4b68ada74f6122511baa49ab680c403fdfed7474b"
+  }
+ }
+}

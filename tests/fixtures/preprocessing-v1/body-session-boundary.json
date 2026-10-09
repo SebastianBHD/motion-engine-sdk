@@ -1,0 +1,878 @@
+{
+  "fixture": "body-session-boundary",
+  "kind": "bodySequences",
+  "description": "Two sessions interleaved in one list: processed independently (split → prepare → anchor = first sample → latest window). Nothing is interpolated across sessions.",
+  "versions": {
+    "bodySchemaVersion": 1,
+    "handSchemaVersion": 1,
+    "preprocessingVersion": 1
+  },
+  "input": {
+    "spec": {
+      "length": 3,
+      "stride": 1
+    },
+    "frames": [
+      {
+        "timestampMs": 0,
+        "sequenceId": "A",
+        "joints": [
+          {
+            "position": [0,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0,0.68,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.18,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.22,0.22,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.24,-0.03,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.18,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.22,0.22,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.24,-0.03,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.09,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.1,-0.43,0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.1,-0.85,-0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.09,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.1,-0.43,0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.1,-0.85,-0.01],
+            "confidence": 1,
+            "valid": true
+          }
+        ],
+        "translation": {
+          "position": [0,0.9,-2.5],
+          "confidence": 1,
+          "valid": true
+        }
+      },
+      {
+        "timestampMs": 33,
+        "sequenceId": "A",
+        "joints": [
+          {
+            "position": [0,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0,0.68,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.18,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.22,0.22,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.2565,-0.03,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.18,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.22,0.22,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.24,-0.03,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.09,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.1,-0.43,0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.1,-0.85,-0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.09,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.1,-0.43,0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.1,-0.85,-0.01],
+            "confidence": 1,
+            "valid": true
+          }
+        ],
+        "translation": {
+          "position": [0,0.9,-2.5],
+          "confidence": 1,
+          "valid": true
+        }
+      },
+      {
+        "timestampMs": 66,
+        "sequenceId": "A",
+        "joints": [
+          {
+            "position": [0,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0,0.68,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.18,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.22,0.22,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.273,-0.03,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.18,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.22,0.22,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.24,-0.03,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.09,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.1,-0.43,0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.1,-0.85,-0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.09,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.1,-0.43,0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.1,-0.85,-0.01],
+            "confidence": 1,
+            "valid": true
+          }
+        ],
+        "translation": {
+          "position": [0,0.9,-2.5],
+          "confidence": 1,
+          "valid": true
+        }
+      },
+      {
+        "timestampMs": 100,
+        "sequenceId": "A",
+        "joints": [
+          {
+            "position": [0,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0,0.68,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.18,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.22,0.22,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.29,-0.03,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.18,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.22,0.22,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.24,-0.03,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.09,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.1,-0.43,0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.1,-0.85,-0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.09,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.1,-0.43,0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [-0.1,-0.85,-0.01],
+            "confidence": 1,
+            "valid": true
+          }
+        ],
+        "translation": {
+          "position": [0,0.9,-2.5],
+          "confidence": 1,
+          "valid": true
+        }
+      },
+      {
+        "timestampMs": 80,
+        "sequenceId": "B",
+        "joints": [
+          {
+            "position": [0.5,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.5,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.5,0.68,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.68,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.72,0.22,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.74,-0.03,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.32,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.28,0.22,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.26,-0.03,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.59,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.6,-0.43,0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.6,-0.85,-0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.41,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.4,-0.43,0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.4,-0.85,-0.01],
+            "confidence": 1,
+            "valid": true
+          }
+        ],
+        "translation": {
+          "position": [0,0.9,-2.5],
+          "confidence": 1,
+          "valid": true
+        }
+      },
+      {
+        "timestampMs": 113,
+        "sequenceId": "B",
+        "joints": [
+          {
+            "position": [0.5,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.5,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.5,0.68,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.68,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.72,0.22,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.74,-0.03,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.32,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.28,0.22,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.26,-0.03,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.59,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.6,-0.43,0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.6,-0.85,-0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.41,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.4,-0.43,0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.4,-0.85,-0.01],
+            "confidence": 1,
+            "valid": true
+          }
+        ],
+        "translation": {
+          "position": [0,0.9,-2.5],
+          "confidence": 1,
+          "valid": true
+        }
+      },
+      {
+        "timestampMs": 146,
+        "sequenceId": "B",
+        "joints": [
+          {
+            "position": [0.5,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.5,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.5,0.68,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.68,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.72,0.22,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.74,-0.03,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.32,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.28,0.22,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.26,-0.03,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.59,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.6,-0.43,0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.6,-0.85,-0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.41,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.4,-0.43,0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.4,-0.85,-0.01],
+            "confidence": 1,
+            "valid": true
+          }
+        ],
+        "translation": {
+          "position": [0,0.9,-2.5],
+          "confidence": 1,
+          "valid": true
+        }
+      },
+      {
+        "timestampMs": 180,
+        "sequenceId": "B",
+        "joints": [
+          {
+            "position": [0.5,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.5,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.5,0.68,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.68,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.72,0.22,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.74,-0.03,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.32,0.5,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.28,0.22,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.26,-0.03,0.02],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.59,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.6,-0.43,0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.6,-0.85,-0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.41,0,0],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.4,-0.43,0.01],
+            "confidence": 1,
+            "valid": true
+          },
+          {
+            "position": [0.4,-0.85,-0.01],
+            "confidence": 1,
+            "valid": true
+          }
+        ],
+        "translation": {
+          "position": [0,0.9,-2.5],
+          "confidence": 1,
+          "valid": true
+        }
+      }
+    ]
+  },
+  "expected": {
+    "A": {
+      "anchorMs": 0,
+      "endIndex": 3,
+      "window": {
+        "gridIndices": [1,2,3],
+        "timestampsMs": [33.333333333333336,66.66666666666667,100],
+        "normalization": {
+          "usable": true,
+          "reason": "ok",
+          "scale": 0.36,
+          "scaleSampleCount": 3,
+          "yawEstimated": true,
+          "yawCos": 1,
+          "yawSin": 0,
+          "yawRad": 0
+        },
+        "fill": 1,
+        "tensors": {
+          "positions": [
+            [
+              [0,-1.3888888359069824,0],
+              [0,0,0],
+              [0,0.5,0.0555555559694767],
+              [0.5,0,0],
+              [0.6111111044883728,-0.7777777910232544,0],
+              [0.7129629850387573,-1.4722222089767456,0.0555555559694767],
+              [-0.5,0,0],
+              [-0.6111111044883728,-0.7777777910232544,0],
+              [-0.6666666865348816,-1.4722222089767456,0.0555555559694767],
+              [0.25,-1.3888888359069824,0],
+              [0.2777777910232544,-2.5833332538604736,0.02777777798473835],
+              [0.2777777910232544,-3.75,-0.02777777798473835],
+              [-0.25,-1.3888888359069824,0],
+              [-0.2777777910232544,-2.5833332538604736,0.02777777798473835],
+              [-0.2777777910232544,-3.75,-0.02777777798473835]
+            ],
+            [
+              [0,-1.3888888359069824,0],
+              [0,0,0],
+              [0,0.5,0.0555555559694767],
+              [0.5,0,0],
+              [0.6111111044883728,-0.7777777910232544,0],
+              [0.7592592835426331,-1.4722222089767456,0.0555555559694767],
+              [-0.5,0,0],
+              [-0.6111111044883728,-0.7777777910232544,0],
+              [-0.6666666865348816,-1.4722222089767456,0.0555555559694767],
+              [0.25,-1.3888888359069824,0],
+              [0.2777777910232544,-2.5833332538604736,0.02777777798473835],
+              [0.2777777910232544,-3.75,-0.02777777798473835],
+              [-0.25,-1.3888888359069824,0],
+              [-0.2777777910232544,-2.5833332538604736,0.02777777798473835],
+              [-0.2777777910232544,-3.75,-0.02777777798473835]
+            ],
+            [
+              [0,-1.3888888359069824,0],
+              [0,0,0],
+              [0,0.5,0.0555555559694767],
+              [0.5,0,0],
+              [0.6111111044883728,-0.7777777910232544,0],
+              [0.8055555820465088,-1.4722222089767456,0.0555555559694767],
+              [-0.5,0,0],
+              [-0.6111111044883728,-0.7777777910232544,0],
+              [-0.6666666865348816,-1.4722222089767456,0.0555555559694767],
+              [0.25,-1.3888888359069824,0],
+              [0.2777777910232544,-2.5833332538604736,0.02777777798473835],
+              [0.2777777910232544,-3.75,-0.02777777798473835],
+              [-0.25,-1.3888888359069824,0],
+              [-0.2777777910232544,-2.5833332538604736,0.02777777798473835],
+              [-0.2777777910232544,-3.75,-0.02777777798473835]
+            ]
+          ],
+          "mask": [
+            [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+            [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+            [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+          ],
+          "root": [
+            [0,6.167905457075051e-16,0],
+            [0,6.167905457075051e-16,0],
+            [0,6.167905457075051e-16,0]
+          ],
+          "rootMask": [1,1,1]
+        }
+      }
+    },
+    "B": {
+      "anchorMs": 80,
+      "endIndex": 3,
+      "window": {
+        "gridIndices": [1,2,3],
+        "timestampsMs": [113.33333333333334,146.66666666666669,180],
+        "normalization": {
+          "usable": true,
+          "reason": "ok",
+          "scale": 0.36000000000000004,
+          "scaleSampleCount": 3,
+          "yawEstimated": true,
+          "yawCos": 1,
+          "yawSin": 0,
+          "yawRad": 0
+        },
+        "fill": 1,
+        "tensors": {
+          "positions": [
+            [
+              [0,-1.3888888359069824,0],
+              [0,0,0],
+              [0,0.5,0.0555555559694767],
+              [0.5,0,0],
+              [0.6111111044883728,-0.7777777910232544,0],
+              [0.6666666865348816,-1.4722222089767456,0.0555555559694767],
+              [-0.5,0,0],
+              [-0.6111111044883728,-0.7777777910232544,0],
+              [-0.6666666865348816,-1.4722222089767456,0.0555555559694767],
+              [0.25,-1.3888888359069824,0],
+              [0.2777777910232544,-2.5833332538604736,0.02777777798473835],
+              [0.2777777910232544,-3.75,-0.02777777798473835],
+              [-0.25,-1.3888888359069824,0],
+              [-0.2777777910232544,-2.5833332538604736,0.02777777798473835],
+              [-0.2777777910232544,-3.75,-0.02777777798473835]
+            ],
+            [
+              [0,-1.3888888359069824,0],
+              [0,0,0],
+              [0,0.5,0.0555555559694767],
+              [0.5,0,0],
+              [0.6111111044883728,-0.7777777910232544,0],
+              [0.6666666865348816,-1.4722222089767456,0.0555555559694767],
+              [-0.5,0,0],
+              [-0.6111111044883728,-0.7777777910232544,0],
+              [-0.6666666865348816,-1.4722222089767456,0.0555555559694767],
+              [0.25,-1.3888888359069824,0],
+              [0.2777777910232544,-2.5833332538604736,0.02777777798473835],
+              [0.2777777910232544,-3.75,-0.02777777798473835],
+              [-0.25,-1.3888888359069824,0],
+              [-0.2777777910232544,-2.5833332538604736,0.02777777798473835],
+              [-0.2777777910232544,-3.75,-0.02777777798473835]
+            ],
+            [
+              [0,-1.3888888359069824,0],
+              [0,0,0],
+              [0,0.5,0.0555555559694767],
+              [0.5,0,0],
+              [0.6111111044883728,-0.7777777910232544,0],
+              [0.6666666865348816,-1.4722222089767456,0.0555555559694767],
+              [-0.5,0,0],
+              [-0.6111111044883728,-0.7777777910232544,0],
+              [-0.6666666865348816,-1.4722222089767456,0.0555555559694767],
+              [0.25,-1.3888888359069824,0],
+              [0.2777777910232544,-2.5833332538604736,0.02777777798473835],
+              [0.2777777910232544,-3.75,-0.02777777798473835],
+              [-0.25,-1.3888888359069824,0],
+              [-0.2777777910232544,-2.5833332538604736,0.02777777798473835],
+              [-0.2777777910232544,-3.75,-0.02777777798473835]
+            ]
+          ],
+          "mask": [
+            [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+            [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+            [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+          ],
+          "root": [
+            [0,6.167905457075051e-16,0],
+            [0,6.167905457075051e-16,0],
+            [0,6.167905457075051e-16,0]
+          ],
+          "rootMask": [1,1,1]
+        }
+      }
+    }
+  }
+}

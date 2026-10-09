@@ -1,0 +1,38 @@
+{
+  "name": "motion-puppet",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:browser": "playwright test",
+    "test:python": "python3 -m unittest discover -s research/body-actions/training && python3 -m unittest discover -s research/hand-gestures/training",
+    "typecheck": "next typegen && tsc --noEmit",
+    "setup:assets": "node scripts/setup-onnx.mjs && node scripts/setup-assets.mjs",
+    "postinstall": "node scripts/setup-onnx.mjs && node scripts/setup-assets.mjs"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^1.0.1",
+    "@react-three/fiber": "^9.8.0",
+    "next": "16.3.6",
+    "onnxruntime-web": "1.30.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "three": "^0.186.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22.20.4",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.186.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.3.6",
+    "typescript": "^5",
+    "vitest": "^5.0.1"
+  }
+}
