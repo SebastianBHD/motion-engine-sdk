@@ -34,7 +34,7 @@ export type {
 export const TRACKING_MODES: readonly TrackingMode[] = Object.freeze(["fullBody", "upperBody", "handsOnly"]);
 /** Every Body Actions V1 action, in model order. */
 export const BODY_ACTIONS = BODY_ACTIONS_V1_LABELS;
-/** Every hand gesture the normal API can report (Hand Gestures V1 single-hand classes). */
+/** Every hand gesture the normal API can report (single-hand classes of the Hand Gestures 17-class contract). */
 export const HAND_GESTURES: readonly HandGestureLabel[] = Object.freeze(
   HAND_GESTURES_V1_CLASSES.filter((c) => c.kind === "singleHand").map((c) => c.name as HandGestureLabel),
 );

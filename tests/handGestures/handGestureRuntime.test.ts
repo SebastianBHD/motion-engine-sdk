@@ -18,7 +18,7 @@ import type { RawHand, RawTrackingFrame } from "@/tracking/types/RawTrackingFram
 
 const HAND_URLS = { workerUrl: "https://test/workers/hand-gesture.worker.mjs", modelUrl: "https://test/models/hand.onnx" };
 
-const META_PATH = path.join(__dirname, "../../assets/models/hand-gestures/hand_gesture_mlp_v1.metadata.json");
+const META_PATH = path.join(__dirname, "../../assets/models/hand-gestures/hand_gesture_mlp_v2.metadata.json");
 const META = JSON.parse(readFileSync(META_PATH, "utf8"));
 const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 const REAL = readdirSync(path.join(__dirname, "../fixtures/tracker-frames")).filter((f) => f.endsWith(".raw.json")).sort()

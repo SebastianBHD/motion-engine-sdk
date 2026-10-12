@@ -1,7 +1,7 @@
 {
   "name": "motion-engine-sdk",
-  "version": "0.1.0",
-  "description": "Framework-agnostic browser SDK: webcam/video → MediaPipe tracking → Body Actions V1 + Hand Gestures V1, entirely on-device.",
+  "version": "0.2.0",
+  "description": "Framework-agnostic browser SDK: webcam/video → MediaPipe tracking → Body Actions V1 + Hand Gestures V2, entirely on-device.",
   "private": true,
   "type": "module",
   "main": "./dist/index.js",

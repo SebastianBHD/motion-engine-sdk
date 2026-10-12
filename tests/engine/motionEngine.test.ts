@@ -18,7 +18,7 @@ import type { FrameContext, RawTrackingFrame } from "@/tracking/types/RawTrackin
 import { rawFrame, rawHand } from "../fixtures/raw";
 
 const BODY_META = JSON.parse(readFileSync("assets/models/body-actions-v1/body_action_lstm_v1.metadata.json", "utf8"));
-const HAND_META = JSON.parse(readFileSync("assets/models/hand-gestures/hand_gesture_mlp_v1.metadata.json", "utf8"));
+const HAND_META = JSON.parse(readFileSync("assets/models/hand-gestures/hand_gesture_mlp_v2.metadata.json", "utf8"));
 
 // ---------------------------------------------------------------------------------------------- fakes
 class FakeVideoBase {}

@@ -1,5 +1,5 @@
 /**
- * Hand gesture ACCEPTANCE — new V1 behavior ABOVE the unchanged Hand Gestures V1 inference.
+ * Hand gesture ACCEPTANCE — new V1 behavior ABOVE the Hand Gestures model inference (V2; unchanged 17-class contract).
  *
  *   HandGestureCycle (raw A / B / Pair probabilities, each A/B tagged with its tracker hand at submission)
  *   ─► per ANATOMICAL hand: the generic acceptance policy `decide()` (the same pure state machine Body Actions uses:

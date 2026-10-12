@@ -1,7 +1,7 @@
 # motion-engine-sdk
 
 A framework-agnostic TypeScript browser SDK: webcam or video → MediaPipe pose + hands → continuous body/hand tracking
-→ **Body Actions V1** (17 whole-body actions) and **Hand Gestures V1** (13 hand gestures) — entirely on-device.
+→ **Body Actions V1** (17 whole-body actions) and **Hand Gestures V2** (13 hand gestures) — entirely on-device.
 No server, no frames or landmarks ever leave the browser.
 
 The SDK reports *what it sees*. What a gesture *means* in your app is up to you.
@@ -172,6 +172,8 @@ classes and the **experimental** two-hand `pair` hypothesis).
   window**, so actions are recognized with up to ~2 s delay. Off outside `fullBody`.
 - **Two-hand gestures** (hand_heart, take_picture, timeout) are experimental and raw-only in V1 (`advanced`): the model's
   two-hand hypothesis is unreliable on arbitrary two-hand poses.
+- **Hand gestures are recognized from 2D landmarks:** some viewpoints are ambiguous. In particular a **fist** shown with
+  the knuckles toward the camera or upward can occasionally be read as **point**; a fist seen from the side is clearer.
 - **Hand landmarks have no per-landmark confidence** (the hand tracker does not provide one): `confidence` is 1 for a
   usable hand. Use `quality`.
 - **3D is monocular:** world depth and hand placement are estimates (see §10).

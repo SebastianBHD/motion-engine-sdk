@@ -106,7 +106,7 @@ export interface BodyPredictionEvent {
   timings: { inferenceMs: number; roundTripMs: number; inputAgeMs: number };
 }
 
-/** advanced: raw Hand Gestures V1 output of one inference cycle (one tracking frame). */
+/** advanced: raw Hand Gestures V2 output of one inference cycle (one tracking frame). */
 export interface HandPredictionEvent {
   type: "handPrediction";
   /** Per anatomical hand: the single-hand hypothesis (all 17 classes, sorted). */

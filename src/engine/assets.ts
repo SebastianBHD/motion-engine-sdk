@@ -21,8 +21,8 @@ export const ASSET_PATHS = {
   bodyModel: "models/body-actions-v1/body_action_lstm_v1.onnx",
   bodyMetadata: "models/body-actions-v1/body_action_lstm_v1.metadata.json",
   handWorker: "workers/hand-gesture.worker.mjs",
-  handModel: "models/hand-gestures/hand_gesture_mlp_v1.onnx",
-  handMetadata: "models/hand-gestures/hand_gesture_mlp_v1.metadata.json",
+  handModel: "models/hand-gestures/hand_gesture_mlp_v2.onnx",
+  handMetadata: "models/hand-gestures/hand_gesture_mlp_v2.metadata.json",
 } as const;
 
 export type AssetUrls = {

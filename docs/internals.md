@@ -14,7 +14,7 @@ How the engine is built, which parts are frozen, and which test protects what. C
        └─ MotionStore.publish(raw, observation)
             ├─ TrackingFrameBuilder (src/output) → public TrackingFrame       [consumer-facing; never a model input]
             ├─ BodyActionRuntime.push(observation)  ── tick() every 33 ms ──→ ONNX worker (Body Actions V1)
-            └─ HandGestureRuntime.push(raw)         ── tick() every 33 ms ──→ ONNX worker (Hand Gestures V1)
+            └─ HandGestureRuntime.push(raw)         ── tick() every 33 ms ──→ ONNX worker (Hand Gestures V2)
 MotionEngine (src/engine) owns lifecycle, sources, TrackingModeStore, modules, events, errors.
 ```
 
@@ -29,6 +29,7 @@ MotionEngine (src/engine) owns lifecycle, sources, TrackingModeStore, modules, e
 | Body Actions V1: T = 30, stride 2 (15 Hz), 64 features, 17 classes | `src/perception/bodyActions/model/` | `bodyActionInput.test.ts`, `bodyActionOnnxGolden.test.ts`, browser worker parity |
 | Body readiness (all 15 joints + root, enter 400 ms, exit 300 ms) | `src/perception/bodyActions/runtime/bodyReadiness.ts` | `bodyReadiness.test.ts` |
 | Body decision presets (responsive = enter 0.6 / retain 0.5 / 1 confirmation / release 200 ms / cooldown 100 ms; conservative = 0.85 / 0.65 / 3 / 600 / 500) | `src/perception/bodyActions/model/decision.ts` | `bodyActionDecision.test.ts`, `bodyRuntimeRegression.test.ts` |
+| Hand Gestures V2 model: same R1 / F = 92 input, 17-class contract (classesVersion 1) and embedded normalization as V1; provenance (Stage 1 A1-FINAL) in its sidecar `provenance` | `assets/models/hand-gestures/hand_gesture_mlp_v2.*` | `handGestureOnnxGolden.test.ts`, `handGestureRuntime.test.ts` |
 | Hand R1 static features, F = 92 (2 × 43 slot + 6 pair) | `src/perception/handGestures/model/` | golden `tests/fixtures/hand-r1-features-v1/`, `hand2DFoundation.test.ts` |
 | Hand A / B / Pair batching (slot A = smaller wrist image x), 12 Hz cadence | `src/perception/handGestures/runtime/HandGestureRuntime.ts` | `handGestureRuntime.test.ts`, `handGestureOnnxGolden.test.ts` |
 
@@ -59,6 +60,8 @@ under any base URL. `bin/motion-engine-sdk.mjs copy-assets` installs it in a con
 
 ## Known open issues
 
+- **Hand viewpoint ambiguity (2D input):** with R1 / F = 92, a fist with the knuckles toward the camera or upward and a
+  point aimed at the camera can map to nearly the same features; Hand Gestures V2 occasionally reads such a fist as point.
 - **Two-hand routing:** the pair hypothesis is closed-set; arbitrary two-hand poses tend to become a two-hand class
   (no "two hands, no gesture" class exists). Hence raw/experimental only.
 - **pose_landmarker_full.task** is only available from MediaPipe's `latest` URL; staging fails loudly if those bytes ever

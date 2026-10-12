@@ -1,9 +1,9 @@
 {
  "model": "hand-gesture-mlp",
- "modelVersion": "1.0.0",
- "onnx": "hand_gesture_mlp_v1.onnx",
- "onnxSha256": "fbf42b4b3e4a2f9c9da559b01d5e273028a5e2a70f5552d85034622ad3b6f231",
- "checkpointSha256": "1a575eb9b74a618abc13467e3f1cd6c09c6580ebb1b947b4232000b012bb4e20",
+ "modelVersion": "2.0.0",
+ "onnx": "hand_gesture_mlp_v2.onnx",
+ "onnxSha256": "872b94fe66c85f13c78078ecedf5b3e8f504391714c6b08e6b0df767ff8f9802",
+ "checkpointSha256": "002bf6430677d6b660f56e4d85d1af1404a37806f8d03a2eabe75861476baa66",
  "opset": 17,
  "input": {
   "name": "features",
@@ -456,6 +456,13 @@
     "eligibleUsers": 4074,
     "selectedUsers": 4074
    }
+  },
+  "custom": {
+   "artifact": "custom-domain-v1",
+   "artifactJsonSha256": "ab97c57e03502d21ebfbf07895b66e8fc82e021aef475adb11b0dc0b17b7372c",
+   "fold": "FINAL",
+   "rho": 0.05,
+   "rmax": 10
   }
  },
  "modelConfig": {
@@ -474,12 +481,11 @@
    1.161834242728283
   ]
  },
- "valMacroF1": 0.9947612247823836,
- "testMacroF1": 0.9953521919389964,
+ "valMacroF1": 0.9949601714463984,
  "parity": {
   "n": 1500,
   "max_abs_diff": 3.814697265625e-06,
-  "mean_abs_diff": 3.929191905172047e-07,
+  "mean_abs_diff": 3.932066476863838e-07,
   "prediction_agreement": 1.0,
   "tolerance": 0.0001,
   "passed": true,
@@ -487,6 +493,34 @@
    "one_hand_gesture": 500,
    "two_hand": 500,
    "no_gesture": 500
+  }
+ },
+ "provenance": {
+  "model": "Hand Gestures V2",
+  "promotedFrom": "Hand V2 Stage 1 A1-FINAL",
+  "experimentalModelVersion": "2.0.0-exp.stage1.a1-final",
+  "experimentalOnnxName": "hand_gesture_mlp_v2exp_a1-final.onnx",
+  "stage1Run": "stage1-20261011-201919",
+  "stage1ResultsZipSha256": "5d2d63d2a0fc45d5ac0c467dbcbcaf15c4dbbbbb17e788144d7fab50983076e5",
+  "selection": "A1-FINAL winner (medium-conservative) selected by HaGRID VAL macro-F1",
+  "checkpointSha256": "002bf6430677d6b660f56e4d85d1af1404a37806f8d03a2eabe75861476baa66",
+  "representation": "F92 (V1 R1, unchanged)",
+  "trainingData": "HaGRID V2 annotations (hand-gestures-v1 train split) + custom POINT-domain rows (custom-domain-v1, fold FINAL: 451 rows; ~5% per epoch, rmax 10)",
+  "customData": {
+   "artifact": "custom-domain-v1",
+   "artifactJsonSha256": "ab97c57e03502d21ebfbf07895b66e8fc82e021aef475adb11b0dc0b17b7372c",
+   "fold": "FINAL",
+   "rho": 0.05,
+   "rmax": 10
+  },
+  "normalizationFittedOn": "HaGRID train only (identical to Hand Gestures V1)",
+  "hagridTestEvaluated": false,
+  "liveValidation": "2026-10-12, fun-project webcam test (Hand V1 vs A1-FINAL): accepted for promotion",
+  "knownLimitations": "2D (R1/F92) viewpoint ambiguity between fist and point: a fist with the knuckles toward the camera or upward can occasionally be read as point.",
+  "previous": {
+   "modelVersion": "1.0.0",
+   "onnx": "hand_gesture_mlp_v1.onnx",
+   "onnxSha256": "fbf42b4b3e4a2f9c9da559b01d5e273028a5e2a70f5552d85034622ad3b6f231"
   }
  }
 }

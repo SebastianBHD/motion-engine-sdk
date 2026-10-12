@@ -2,9 +2,9 @@
  * TrackingMode — what the camera is used for, held by one authoritative store (runtime/TrackingModeStore). In V1 it
  * decides which models may run (runtime/capabilities.ts); tracking itself is identical in every mode:
  *
- *   fullBody   Body Actions V1 allowed (readiness-gated) · Hand Gestures V1
- *   upperBody  Body Actions V1 off · Hand Gestures V1
- *   handsOnly  Body Actions V1 off · Hand Gestures V1 (pose still runs: it improves left/right hand assignment)
+ *   fullBody   Body Actions V1 allowed (readiness-gated) · Hand Gestures V2
+ *   upperBody  Body Actions V1 off · Hand Gestures V2
+ *   handsOnly  Body Actions V1 off · Hand Gestures V2 (pose still runs: it improves left/right hand assignment)
  *
  * Pure domain vocabulary: no tracker, renderer or runtime imports.
  */

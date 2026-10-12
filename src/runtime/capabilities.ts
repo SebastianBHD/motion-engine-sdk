@@ -2,7 +2,7 @@
  * Model capabilities, declared separately from the TrackingMode itself: the mode never changes what a model is fed,
  * it only decides whether the model may run at all.
  *
- *   mode        pose tracking  hand tracking  Body Actions V1                  Hand Gestures V1
+ *   mode        pose tracking  hand tracking  Body Actions V1                  Hand Gestures V2
  *   fullBody    on             on             on, only when Full Body ready    on whenever ≥ 1 valid hand
  *   upperBody   on             on             off (capability: Full Body)      on
  *   handsOnly   on (*)         on             off                              on
@@ -25,9 +25,9 @@ export const BODY_ACTION_V1_CAPABILITY = {
   model: "Body Actions V1", modes: ["fullBody"], requires: "Full Body", requiresFullBody: true,
 } as const satisfies ModelCapability & { requiresFullBody: true };
 
-/** Hand Gestures V1 needs at least one valid hand, in every mode. Body readiness never gates it. */
+/** Hand Gestures (V2) needs at least one valid hand, in every mode. Body readiness never gates it. */
 export const HAND_GESTURE_V1_CAPABILITY = {
-  model: "Hand Gestures V1", modes: TRACKING_MODES, requires: "≥ 1 valid hand", minValidHands: 1,
+  model: "Hand Gestures V2", modes: TRACKING_MODES, requires: "≥ 1 valid hand", minValidHands: 1,
 } as const satisfies ModelCapability & { minValidHands: 1 };
 
 export const modelEnabledIn = (capability: ModelCapability, mode: TrackingMode) => capability.modes.includes(mode);

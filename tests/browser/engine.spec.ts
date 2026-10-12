@@ -33,7 +33,7 @@ async function workerRun(page: Page, worker: "body" | "hand", init: Record<strin
       w.postMessage(msg);
     });
     try {
-      const model = new URL(`models/${worker === "body" ? "body-actions-v1/body_action_lstm_v1" : "hand-gestures/hand_gesture_mlp_v1"}.onnx`, base).href;
+      const model = new URL(`models/${worker === "body" ? "body-actions-v1/body_action_lstm_v1" : "hand-gestures/hand_gesture_mlp_v2"}.onnx`, base).href;
       await ask({ ...init, kind: "init", id: 1, modelUrl: model });
       const input = run.b64 ? Uint8Array.from(atob(run.b64 as string), (c) => c.charCodeAt(0)) : new Float32Array(run.rows as number[]);
       const out = await ask({ kind: "run", id: 2, input: new Float32Array(input.buffer), batch: run.batch });
@@ -50,7 +50,7 @@ test("both production ONNX workers reproduce the CPU reference logits from the c
     expect(out.dims).toEqual([1, 17]);
     expect(Math.max(...out.logits.map((v, i) => Math.abs(v - c.logits[i])))).toBeLessThanOrEqual(bodyLogits.tolerance);
   }
-  const handMeta = await (await page.request.get("/motion-engine/models/hand-gestures/hand_gesture_mlp_v1.metadata.json")).json();
+  const handMeta = await (await page.request.get("/motion-engine/models/hand-gestures/hand_gesture_mlp_v2.metadata.json")).json();
   const init = { modelSha256: handMeta.onnxSha256, inputName: "features", outputName: "logits", featureSize: 92, classCount: 17 };
   const rows = handFeatures.cases.map((c) => c.features);
   const out = await workerRun(page, "hand", init, { rows: rows.flat(), batch: rows.length });
