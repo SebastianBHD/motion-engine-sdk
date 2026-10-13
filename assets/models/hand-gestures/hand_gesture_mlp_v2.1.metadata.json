@@ -1,9 +1,9 @@
 {
  "model": "hand-gesture-mlp",
- "modelVersion": "2.0.0",
- "onnx": "hand_gesture_mlp_v2.onnx",
- "onnxSha256": "872b94fe66c85f13c78078ecedf5b3e8f504391714c6b08e6b0df767ff8f9802",
- "checkpointSha256": "002bf6430677d6b660f56e4d85d1af1404a37806f8d03a2eabe75861476baa66",
+ "modelVersion": "2.1.0",
+ "onnx": "hand_gesture_mlp_v2.1.onnx",
+ "onnxSha256": "ad9ddcb47d46764ace8e5a147c9951a4b85a7f0ccb8259f40e4408ffc6ca1416",
+ "checkpointSha256": "c0a1c99ef831058210bd8d6d56d0269ecc26005a8a154bed6117719b48240387",
  "opset": 17,
  "input": {
   "name": "features",
@@ -458,8 +458,8 @@
    }
   },
   "custom": {
-   "artifact": "custom-domain-v1",
-   "artifactJsonSha256": "ab97c57e03502d21ebfbf07895b66e8fc82e021aef475adb11b0dc0b17b7372c",
+   "artifact": "custom-domain-v2",
+   "artifactJsonSha256": "b41d07dea2b4f2780cba7dcee909e2261c372c66051c31976660e48b78d7b200",
    "fold": "FINAL",
    "rho": 0.05,
    "rmax": 10
@@ -467,9 +467,9 @@
  },
  "modelConfig": {
   "hidden": [
+   512,
    256,
-   128,
-   64
+   128
   ],
   "dropout": 0.1
  },
@@ -481,11 +481,11 @@
    1.161834242728283
   ]
  },
- "valMacroF1": 0.9949601714463984,
+ "valMacroF1": 0.9950261731509997,
  "parity": {
   "n": 1500,
-  "max_abs_diff": 3.814697265625e-06,
-  "mean_abs_diff": 3.932066476863838e-07,
+  "max_abs_diff": 5.7220458984375e-06,
+  "mean_abs_diff": 4.651041081160656e-07,
   "prediction_agreement": 1.0,
   "tolerance": 0.0001,
   "passed": true,
@@ -496,31 +496,40 @@
   }
  },
  "provenance": {
-  "model": "Hand Gestures V2",
-  "promotedFrom": "Hand V2 Stage 1 A1-FINAL",
-  "experimentalModelVersion": "2.0.0-exp.stage1.a1-final",
-  "experimentalOnnxName": "hand_gesture_mlp_v2exp_a1-final.onnx",
-  "stage1Run": "stage1-20261011-201919",
-  "stage1ResultsZipSha256": "5d2d63d2a0fc45d5ac0c467dbcbcaf15c4dbbbbb17e788144d7fab50983076e5",
-  "selection": "A1-FINAL winner (medium-conservative) selected by HaGRID VAL macro-F1",
-  "checkpointSha256": "002bf6430677d6b660f56e4d85d1af1404a37806f8d03a2eabe75861476baa66",
+  "model": "Hand Gestures V2.1",
+  "promotedFrom": "Hand V2 PALM cycle A2-FINAL",
+  "experimentalModelVersion": "2.1.0-exp.palm.a2-final",
+  "experimentalOnnxName": "hand_gesture_mlp_v2exp_a2-final.onnx",
+  "palmRun": "palm-20261013-003930",
+  "palmResultsZipSha256": "b7c590d30a245eeb55f50305cf5b630140cc9a5f6fb6049aa2cc8e8c121e304b",
+  "selection": "A2-FINAL winner (large-conservative) selected by HaGRID VAL macro-F1 (Stage 1 recipe, unchanged)",
+  "checkpointSha256": "c0a1c99ef831058210bd8d6d56d0269ecc26005a8a154bed6117719b48240387",
   "representation": "F92 (V1 R1, unchanged)",
-  "trainingData": "HaGRID V2 annotations (hand-gestures-v1 train split) + custom POINT-domain rows (custom-domain-v1, fold FINAL: 451 rows; ~5% per epoch, rmax 10)",
+  "recipe": "Stage 1 A1 (from scratch, HaGRID + custom draws), unchanged",
+  "trainingData": "HaGRID V2 annotations (hand-gestures-v1 train split) + custom-domain-v2 fold FINAL (1056 rows: Stage 1 POINT rows with relaxed_0 relabelled palm and relaxed_side dropped, plus two palm-v2 webcam takes of natural / fully / partially open PALM while moving and moving hard negatives; ~5% per epoch, rmax 10)",
   "customData": {
-   "artifact": "custom-domain-v1",
-   "artifactJsonSha256": "ab97c57e03502d21ebfbf07895b66e8fc82e021aef475adb11b0dc0b17b7372c",
+   "artifact": "custom-domain-v2",
+   "artifactJsonSha256": "b41d07dea2b4f2780cba7dcee909e2261c372c66051c31976660e48b78d7b200",
    "fold": "FINAL",
    "rho": 0.05,
-   "rmax": 10
+   "rmax": 10,
+   "trainTakes": [
+    "apuntar1d",
+    "apuntar2",
+    "toma1",
+    "toma2"
+   ]
   },
-  "normalizationFittedOn": "HaGRID train only (identical to Hand Gestures V1)",
+  "normalizationFittedOn": "HaGRID train only (identical to Hand Gestures V1 / V2.0)",
   "hagridTestEvaluated": false,
-  "liveValidation": "2026-10-12, fun-project webcam test (Hand V1 vs A1-FINAL): accepted for promotion",
-  "knownLimitations": "2D (R1/F92) viewpoint ambiguity between fist and point: a fist with the knuckles toward the camera or upward can occasionally be read as point.",
+  "offlineEvaluation": "held-out palm takes (leave-one-take-out): naturally open PALM raw 0.53-0.61 -> 0.99-1.00, partially open 0.36-0.52 -> 0.92-0.95; SDK-replay accepted PALM naturally open 0.48/0.55 -> 1.00/0.91; no PALM on grip / fist / one; HaGRID VAL macro-F1 0.99496 -> 0.99503",
+  "liveValidation": "2026-10-13, fun-project webcam test (A1-FINAL vs A2-FINAL): accepted for promotion by the user",
+  "knownLimitations": "A loosely half-closed relaxed hand can be read as palm (it was grip before). The 2D (R1/F92) fist/point viewpoint ambiguity of V2.0 remains.",
   "previous": {
-   "modelVersion": "1.0.0",
-   "onnx": "hand_gesture_mlp_v1.onnx",
-   "onnxSha256": "fbf42b4b3e4a2f9c9da559b01d5e273028a5e2a70f5552d85034622ad3b6f231"
+   "modelVersion": "2.0.0",
+   "onnx": "hand_gesture_mlp_v2.onnx",
+   "onnxSha256": "872b94fe66c85f13c78078ecedf5b3e8f504391714c6b08e6b0df767ff8f9802",
+   "provenance": "Hand V2 Stage 1 A1-FINAL"
   }
  }
 }

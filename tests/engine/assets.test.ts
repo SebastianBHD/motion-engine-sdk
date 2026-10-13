@@ -26,7 +26,7 @@ describe("asset URL resolution", () => {
   });
   it("relative, absolute and slash-less base URLs", () => {
     expect(resolveAssetUrls("static/me", "https://app.test/a/b.html").poseModel.lite).toBe("https://app.test/a/static/me/mediapipe/models/pose_landmarker_lite.task");
-    expect(resolveAssetUrls("https://cdn.test/x/").handModel).toBe("https://cdn.test/x/models/hand-gestures/hand_gesture_mlp_v2.onnx");
+    expect(resolveAssetUrls("https://cdn.test/x/").handModel).toBe("https://cdn.test/x/models/hand-gestures/hand_gesture_mlp_v2.1.onnx");
     expect(() => resolveAssetUrls("/relative-without-document")).toThrow(TypeError);
     expect(() => resolveAssetUrls("")).toThrow(TypeError);
   });
@@ -49,8 +49,22 @@ describe("staged assets (dist/assets)", () => {
     for (const f of manifest().files) expect(sha256(path.join(STAGED, f.path)), f.path).toBe(f.sha256);
     expect(sha256(path.join(STAGED, ASSET_PATHS.bodyModel))).toBe("179fba8015c9d6fef20c8e028160ab81428b33f04445d9eca365d7badf82a697");
     expect(sha256(path.join(STAGED, ASSET_PATHS.bodyMetadata))).toBe("56a3843790d6c53604a1e49470d9c59df55fc5bdba6c42abb01016b22fd1152e");
-    expect(sha256(path.join(STAGED, ASSET_PATHS.handModel))).toBe("872b94fe66c85f13c78078ecedf5b3e8f504391714c6b08e6b0df767ff8f9802");
-    expect(sha256(path.join(STAGED, ASSET_PATHS.handMetadata))).toBe("13457dcb096ac93ae89adbbc9025fc70244a606a09269fb2041f36fd3176dd70");
+    expect(sha256(path.join(STAGED, ASSET_PATHS.handModel))).toBe("ad9ddcb47d46764ace8e5a147c9951a4b85a7f0ccb8259f40e4408ffc6ca1416");
+    expect(sha256(path.join(STAGED, ASSET_PATHS.handMetadata))).toBe("5ea712ee122ea8969b0f0638d1c0c2306af1d580f368e2515aee8a0bc44ffb16");
+  });
+  it("ship exactly one hand model: the live-approved PALM A2 (2.1.0), never a previous hand model", () => {
+    const APPROVED = "ad9ddcb47d46764ace8e5a147c9951a4b85a7f0ccb8259f40e4408ffc6ca1416"; // Hand V2 PALM cycle A2-FINAL
+    const RETIRED = {
+      "2.0.0 (Stage 1 A1-FINAL)": "872b94fe66c85f13c78078ecedf5b3e8f504391714c6b08e6b0df767ff8f9802",
+      "1.0.0 (Hand Gestures V1)": "fbf42b4b3e4a2f9c9da559b01d5e273028a5e2a70f5552d85034622ad3b6f231",
+    };
+    const handOnnx = manifest().files.filter((f) => f.path.startsWith("models/hand-gestures/") && f.path.endsWith(".onnx"));
+    expect(handOnnx.map((f) => f.path)).toEqual([ASSET_PATHS.handModel]);
+    expect(handOnnx[0].sha256).toBe(APPROVED);
+    for (const [name, sha] of Object.entries(RETIRED)) expect(handOnnx[0].sha256, name).not.toBe(sha);
+    const meta = JSON.parse(readFileSync(path.join(STAGED, ASSET_PATHS.handMetadata), "utf8"));
+    expect([meta.modelVersion, meta.onnx, meta.onnxSha256, meta.provenance.promotedFrom]).toEqual(
+      ["2.1.0", path.basename(ASSET_PATHS.handModel), APPROVED, "Hand V2 PALM cycle A2-FINAL"]);
   });
   it("workers load ONNX Runtime relative to themselves (works under any base URL)", () => {
     for (const w of [ASSET_PATHS.bodyWorker, ASSET_PATHS.handWorker]) {

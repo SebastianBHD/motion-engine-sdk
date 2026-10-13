@@ -43,8 +43,8 @@ const MEDIAPIPE_MODELS = {
 const PRODUCTION_MODELS = {
   "body-actions-v1/body_action_lstm_v1.onnx": "179fba8015c9d6fef20c8e028160ab81428b33f04445d9eca365d7badf82a697",
   "body-actions-v1/body_action_lstm_v1.metadata.json": "56a3843790d6c53604a1e49470d9c59df55fc5bdba6c42abb01016b22fd1152e",
-  "hand-gestures/hand_gesture_mlp_v2.onnx": "872b94fe66c85f13c78078ecedf5b3e8f504391714c6b08e6b0df767ff8f9802",
-  "hand-gestures/hand_gesture_mlp_v2.metadata.json": "13457dcb096ac93ae89adbbc9025fc70244a606a09269fb2041f36fd3176dd70",
+  "hand-gestures/hand_gesture_mlp_v2.1.onnx": "ad9ddcb47d46764ace8e5a147c9951a4b85a7f0ccb8259f40e4408ffc6ca1416",
+  "hand-gestures/hand_gesture_mlp_v2.1.metadata.json": "5ea712ee122ea8969b0f0638d1c0c2306af1d580f368e2515aee8a0bc44ffb16",
 };
 
 const MEDIAPIPE_WASM = [

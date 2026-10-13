@@ -15,7 +15,7 @@ import type { TrackingMode } from "@/motion/trackingMode";
 import { TrackingModeStore } from "@/runtime/TrackingModeStore";
 
 export const BODY_METADATA = JSON.parse(readFileSync("assets/models/body-actions-v1/body_action_lstm_v1.metadata.json", "utf8"));
-const HAND_METADATA = JSON.parse(readFileSync("assets/models/hand-gestures/hand_gesture_mlp_v2.metadata.json", "utf8"));
+const HAND_METADATA = JSON.parse(readFileSync("assets/models/hand-gestures/hand_gesture_mlp_v2.1.metadata.json", "utf8"));
 
 /** Deterministic stand-in for the ONNX graph: logits are a fixed function of the exact input bytes. */
 export const fakeBodyBackend = (): BodyActionBackend & { inputs: Float32Array[] } => {

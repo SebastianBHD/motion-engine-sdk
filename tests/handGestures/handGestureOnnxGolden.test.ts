@@ -1,5 +1,5 @@
 /**
- * The REAL production Hand Gestures V2 graph (onnxruntime-web WASM under Node, same session options as the worker)
+ * The REAL production Hand Gestures V2.1 graph (onnxruntime-web WASM under Node, same session options as the worker)
  * against frozen logits from an independent reference (Python ONNX Runtime CPU, tests/fixtures/hand-gestures/golden-logits.json).
  * Inputs are the TS runtime's own R1 F = 92 rows (runtime-features.json). Protects actual model inference, batching
  * (the graph's dynamic batch axis is how A / B / Pair run together) and the class table.
@@ -10,8 +10,8 @@ import * as ort from "onnxruntime-web";
 import { beforeAll, describe, expect, it } from "vitest";
 import { HAND_GESTURES_V1_LABELS } from "@/perception/handGestures/model/contract";
 
-const MODEL = "assets/models/hand-gestures/hand_gesture_mlp_v2.onnx";
-const META = JSON.parse(readFileSync("assets/models/hand-gestures/hand_gesture_mlp_v2.metadata.json", "utf8"));
+const MODEL = "assets/models/hand-gestures/hand_gesture_mlp_v2.1.onnx";
+const META = JSON.parse(readFileSync("assets/models/hand-gestures/hand_gesture_mlp_v2.1.metadata.json", "utf8"));
 const FEATURES = JSON.parse(readFileSync("tests/fixtures/hand-gestures/runtime-features.json", "utf8")).cases as { name: string; features: number[] }[];
 const GOLDEN = JSON.parse(readFileSync("tests/fixtures/hand-gestures/golden-logits.json", "utf8")) as {
   modelSha256: string; tolerance: number; cases: { name: string; logits: number[]; top1: string }[];
