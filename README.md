@@ -8,8 +8,10 @@ The SDK reports *what it sees*. What a gesture *means* in your app is up to you.
 
 ## 1. Install
 
+From the [GitHub release](https://github.com/SebastianBHD/motion-engine-sdk/releases/latest) (not on the npm registry):
+
 ```bash
-npm install motion-engine-sdk
+npm install https://github.com/SebastianBHD/motion-engine-sdk/releases/download/v0.2.1/motion-engine-sdk-0.2.1.tgz
 ```
 
 ## 2. Copy the runtime assets (once, and after each SDK upgrade)
@@ -202,3 +204,19 @@ npm run typecheck && npm run lint
 ```
 
 Maintainer notes: [`docs/internals.md`](docs/internals.md).
+
+## License and credits
+
+The SDK source code is released under the [MIT License](LICENSE).
+
+The bundled ONNX models were trained on third-party datasets, and their use follows those datasets' terms:
+
+- **Body Actions V1** was trained on [NTU RGB+D](https://rose1.ntu.edu.sg/dataset/actionRecognition/) (ROSE Lab,
+  Nanyang Technological University), which is released for **non-commercial research use only**.
+- **Hand Gestures V2** was trained on [HaGRID](https://github.com/hukenovs/hagrid) (CC BY-SA 4.0) plus our own recordings.
+
+Because of this, **the bundled models are provided for non-commercial use**. If you need a commercial use, check the
+dataset licenses or train your own models on data you are licensed to use.
+
+Pose and hand landmarks come from [MediaPipe](https://github.com/google-ai-edge/mediapipe) (Apache 2.0), and inference
+uses [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) (MIT).

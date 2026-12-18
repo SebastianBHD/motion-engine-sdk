@@ -2,6 +2,12 @@
   "name": "motion-engine-sdk",
   "version": "0.2.1",
   "description": "Framework-agnostic browser SDK: webcam/video → MediaPipe tracking → Body Actions V1 + Hand Gestures V2, entirely on-device.",
+  "license": "MIT",
+  "author": "Sebastián Britos",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SebastianBHD/motion-engine-sdk.git"
+  },
   "private": true,
   "type": "module",
   "main": "./dist/index.js",
@@ -24,7 +30,8 @@
   "files": [
     "dist",
     "bin",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "sideEffects": false,
   "engines": {
